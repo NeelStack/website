@@ -1,7 +1,4 @@
-'use client'
-
 import Link from 'next/link'
-import { motion } from 'framer-motion'
 import {
   ArrowRight,
   ExternalLink,
@@ -64,17 +61,17 @@ const ENGINE_SERVICES = {
     'Docker Edge',
   ],
   specs: [
-    { label: 'Edge Latency', value: '< 20ms Global', icon: Zap, detail: 'Cloudflare / Docker Edge' },
+    { label: 'Edge Delivery', value: 'Global CDN Edge', icon: Zap, detail: 'AWS CloudFront & Containers' },
     { label: 'Agent Protocol', value: 'Model Context Protocol (MCP)', icon: Network, detail: 'Universal Agent Tooling' },
-    { label: 'Data Isolation', value: '100% Tenant-Sandboxed', icon: Lock, detail: 'Dynamic Schema Routing' },
+    { label: 'Data Isolation', value: 'Tenant-Sandboxed', icon: Lock, detail: 'Dynamic Schema Routing' },
     { label: 'Cloud Architecture', value: 'Multi-AZ High Availability', icon: ShieldCheck, detail: 'Fault-Tolerant Microservices' },
   ],
   pipelineSteps: [
     { step: '01', name: 'Event / Prompt Trigger' },
     { step: '02', name: 'LangGraph Multi-Agent Swarm' },
     { step: '03', name: 'MCP Tool & Sandbox Execution' },
-    { step: '04', name: 'Zero-Leak Schema DB' },
-    { step: '05', name: 'Sub-50ms Response' },
+    { step: '04', name: 'Tenant-Isolated Schema DB' },
+    { step: '05', name: 'Audited API Response' },
   ],
 }
 
@@ -83,7 +80,7 @@ const ENGINE_DHRUVAOS = {
   engineNumber: '// ENGINE 02',
   name: 'DhruvaOS',
   category: 'Institutional Operating System',
-  badge: 'BETA LIVE · FULL LAUNCH: 14 NOV 2026',
+  badge: 'BETA – EARLY ACCESS',
   description:
     'The modern institutional operating system powering school administration, automated student lifecycles, dynamic fee ledgers, and official multi-campus portals.',
   accentColor: 'text-violet-500 dark:text-violet-400',
@@ -142,61 +139,25 @@ export function ThreeEnginesBento() {
 
       <Container className="space-y-6 sm:space-y-8 relative z-10">
         {/* Section Header */}
-        <motion.div
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, margin: '-60px' }}
-          variants={{
-            hidden: {},
-            visible: { transition: { staggerChildren: 0.1 } },
-          }}
-          className="text-center max-w-3xl mx-auto space-y-4"
-        >
-          <motion.div
-            variants={{
-              hidden: { opacity: 0, y: 10 },
-              visible: { opacity: 1, y: 0, transition: { duration: 0.5, ease: [0.22, 1, 0.36, 1] } },
-            }}
-            className="inline-flex items-center gap-2 text-xs font-mono font-bold text-primary uppercase tracking-widest bg-primary/10 px-3.5 py-1 rounded-full border border-primary/25"
-          >
+        <div className="text-center max-w-3xl mx-auto space-y-4">
+          <div className="inline-flex items-center gap-2 text-xs font-mono font-bold text-primary uppercase tracking-widest bg-primary/10 px-3.5 py-1 rounded-full border border-primary/25">
             <Layers className="h-3.5 w-3.5" />
             [THE THREE CORE ENGINES]
-          </motion.div>
+          </div>
 
-          <motion.h2
-            variants={{
-              hidden: { opacity: 0, y: 16 },
-              visible: { opacity: 1, y: 0, transition: { duration: 0.6, ease: [0.22, 1, 0.36, 1] } },
-            }}
-            className="text-3xl sm:text-4xl md:text-5xl font-heading font-extrabold text-foreground tracking-tight text-balance"
-          >
+          <h2 className="text-3xl sm:text-4xl md:text-5xl font-heading font-extrabold text-foreground tracking-tight text-balance">
             Integrated Operating Model
-          </motion.h2>
+          </h2>
 
-          <motion.p
-            variants={{
-              hidden: { opacity: 0, y: 12 },
-              visible: { opacity: 1, y: 0, transition: { duration: 0.5, ease: [0.22, 1, 0.36, 1] } },
-            }}
-            className="text-sm sm:text-base text-muted-foreground leading-relaxed max-w-2xl mx-auto font-sans"
-          >
+          <p className="text-sm sm:text-base text-muted-foreground leading-relaxed max-w-2xl mx-auto font-sans">
             Three specialized, reinforcing divisions delivering enterprise AI consulting, proprietary SaaS infrastructure, and global developer tools.
-          </motion.p>
-        </motion.div>
+          </p>
+        </div>
 
         {/* Bento Grid Layout */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 max-w-6xl mx-auto">
-          {/* ══════════════════════════════════════════════════════════════════
-              CARD 1: ENGINE 01 — NEELSTACK SERVICES (SPAN 7)
-              Enriched Flagship Architecture & Zero Gaps
-             ══════════════════════════════════════════════════════════════════ */}
-          <motion.div
-            initial={{ opacity: 0, y: 24 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
-            className="lg:col-span-7 flex flex-col justify-between rounded-3xl border-2 border-border/90 bg-card/85 dark:bg-[#0c1222]/90 backdrop-blur-xl p-6 sm:p-8 mlh-card-chunky hover:border-blue-500/70 relative overflow-hidden group shadow-xl"
-          >
+          {/* Engine 01 card */}
+          <div className="lg:col-span-7 flex flex-col justify-between rounded-3xl border-2 border-border/90 bg-card/85 dark:bg-[#0c1222]/90 backdrop-blur-xl p-6 sm:p-8 mlh-card-chunky hover:border-blue-500/70 relative overflow-hidden group shadow-xl">
             <div className="space-y-6 relative z-10">
               {/* Header Badge & Category */}
               <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border/50 pb-4">
@@ -325,7 +286,7 @@ export function ThreeEnginesBento() {
               <div className="flex items-center gap-3">
                 <Button asChild variant="3d-secondary" size="sm" className="rounded-xl font-bold">
                   <Link href="/services">
-                    All 11 Services →
+                    All 16 Services →
                   </Link>
                 </Button>
                 <Link
@@ -336,20 +297,12 @@ export function ThreeEnginesBento() {
                 </Link>
               </div>
             </div>
-          </motion.div>
+          </div>
 
-          {/* ══════════════════════════════════════════════════════════════════
-              RIGHT COLUMN: ENGINE 02 & ENGINE 03 STACKED (SPAN 5)
-             ══════════════════════════════════════════════════════════════════ */}
+          {/* Right column stacked cards */}
           <div className="lg:col-span-5 flex flex-col gap-6">
             {/* Card 2: DhruvaOS */}
-            <motion.div
-              initial={{ opacity: 0, y: 24 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.6, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
-              className="flex-1 flex flex-col justify-between rounded-3xl border-2 border-border/90 bg-card/85 dark:bg-[#110c22]/90 backdrop-blur-xl p-6 sm:p-7 mlh-card-chunky hover:border-violet-500/70 relative overflow-hidden group shadow-xl"
-            >
+            <div className="flex-1 flex flex-col justify-between rounded-3xl border-2 border-border/90 bg-card/85 dark:bg-[#110c22]/90 backdrop-blur-xl p-6 sm:p-7 mlh-card-chunky hover:border-violet-500/70 relative overflow-hidden group shadow-xl">
               <div className="space-y-4 relative z-10">
                 <div className="flex flex-wrap items-center justify-between gap-2 border-b border-border/50 pb-3">
                   <span className="font-mono text-xs font-bold text-violet-600 dark:text-violet-400 bg-violet-500/10 px-2 py-0.5 rounded-md border border-violet-500/20">
@@ -424,16 +377,10 @@ export function ThreeEnginesBento() {
                   Pilots Active
                 </span>
               </div>
-            </motion.div>
+            </div>
 
             {/* Card 3: ToolVines */}
-            <motion.div
-              initial={{ opacity: 0, y: 24 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.6, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
-              className="flex-1 flex flex-col justify-between rounded-3xl border-2 border-border/90 bg-card/85 dark:bg-[#091815]/90 backdrop-blur-xl p-6 sm:p-7 mlh-card-chunky hover:border-emerald-500/70 relative overflow-hidden group shadow-xl"
-            >
+            <div className="flex-1 flex flex-col justify-between rounded-3xl border-2 border-border/90 bg-card/85 dark:bg-[#091815]/90 backdrop-blur-xl p-6 sm:p-7 mlh-card-chunky hover:border-emerald-500/70 relative overflow-hidden group shadow-xl">
               <div className="space-y-4 relative z-10">
                 <div className="flex flex-wrap items-center justify-between gap-2 border-b border-border/50 pb-3">
                   <span className="font-mono text-xs font-bold text-emerald-600 dark:text-emerald-400 bg-emerald-500/10 px-2 py-0.5 rounded-md border border-emerald-500/20">
@@ -509,7 +456,7 @@ export function ThreeEnginesBento() {
                   Architecture Overview →
                 </Link>
               </div>
-            </motion.div>
+            </div>
           </div>
         </div>
       </Container>

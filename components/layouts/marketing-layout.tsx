@@ -2,7 +2,6 @@ import { Header } from '@/components/navigation/header'
 import { Footer } from '@/components/navigation/footer'
 
 import { AnimatedBackground } from '@/components/ui/animated-background'
-import { FloatingConversionWidget } from '@/components/ui/floating-conversion-widget'
 import { SmoothScrollProvider } from '@/components/providers/smooth-scroll-provider'
 import { CookieConsent } from '@/components/ui/cookie-consent'
 import { cn } from '@/lib/utils'
@@ -17,8 +16,8 @@ interface MarketingLayoutProps {
  * MarketingLayout
  *
  * The primary layout for all public-facing marketing pages.
- * Includes smooth scroll, custom cursor, animated background, sticky header,
- * interactive mouse spotlight, floating conversion widget, and footer.
+ * Includes smooth scroll, animated background, sticky header,
+ * cookie preferences notice, and footer.
  */
 export function MarketingLayout({ children, className, showPreFooterCta = false }: MarketingLayoutProps) {
   return (
@@ -31,7 +30,6 @@ export function MarketingLayout({ children, className, showPreFooterCta = false 
           {children}
         </main>
         <Footer showPreFooterCta={showPreFooterCta} />
-        <FloatingConversionWidget />
         <CookieConsent />
       </div>
     </SmoothScrollProvider>

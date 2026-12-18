@@ -62,9 +62,9 @@ export function AccreditationBadges() {
               <span className="text-[10px] font-bold uppercase tracking-[0.2em] text-primary">
                 Global Enterprise Delivery
               </span>
-              <h3 className="font-heading text-lg font-bold text-foreground">
+              <h2 className="font-heading text-lg font-bold text-foreground">
                 Engineered in India &bull; Deployed Globally
-              </h3>
+              </h2>
             </div>
             <span className="text-xs text-muted-foreground bg-muted/80 px-3 py-1 rounded-full font-mono border border-border/60">
               Active across 4 Global Timezones
@@ -88,7 +88,7 @@ export function AccreditationBadges() {
                     </span>
                   </div>
                   <div>
-                    <h4 className="text-xs font-bold text-foreground">{pillar.title}</h4>
+                    <h3 className="text-xs font-bold text-foreground">{pillar.title}</h3>
                     <p className="text-[11px] text-muted-foreground leading-relaxed mt-0.5">{pillar.detail}</p>
                   </div>
                 </div>

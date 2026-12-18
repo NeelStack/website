@@ -2,13 +2,93 @@ export const DEFAULT_INDEXNOW_KEY = '4efb3296786e407f973201563accd273'
 export const INDEXNOW_API_ENDPOINT = 'https://api.indexnow.org/indexnow'
 export const BING_INDEXNOW_ENDPOINT = 'https://www.bing.com/indexnow'
 
+export const CORE_PUBLIC_PATHS = [
+  '/',
+  '/services',
+  '/products',
+  '/technologies',
+  '/blog',
+  '/case-studies',
+  '/about',
+  '/industries',
+  '/partnerships',
+  '/portfolio',
+  '/pricing',
+  '/training',
+  '/roadmap',
+  '/whitepapers',
+  '/whitepapers/ai-company-operating-system',
+  '/security',
+  '/careers',
+  '/government-solutions',
+  '/recruitment-staffing',
+  '/ai-data-operations',
+  '/research-innovation',
+  '/contact',
+  '/book-consultation',
+  '/request-quote',
+  '/support',
+  '/privacy',
+  '/terms',
+  '/refund-policy',
+]
+
+export const PRODUCT_SLUGS = ['dhruvaos', 'toolvines']
+
+export const INDUSTRY_SLUGS = [
+  'fashion-d2c',
+  'education',
+  'healthcare',
+  'pharmaceutical',
+  'government',
+  'retail',
+  'startups',
+]
+
+export const SERVICE_SLUGS = [
+  'ai-development',
+  'web-applications',
+  'custom-software',
+  'workflow-automation',
+  'enterprise-platforms',
+  'api-development',
+  'database-systems',
+  'devops-cloud',
+  'technology-consulting',
+  'mobile-development',
+  'ui-ux-design',
+  'legacy-modernisation',
+  'contract-engineering',
+  'dedicated-teams',
+  'ai-model-evaluation',
+  'ai-data-annotation',
+]
+
+export const BLOG_SLUGS = [
+  'building-scalable-multitenant-saas-applications',
+  'how-ai-is-transforming-government-information-access-in-india',
+  'erp-architecture-decisions-monolith-vs-microservices',
+  'standardizing-core-web-vitals',
+  'why-we-chose-nextjs-app-router',
+  'hidden-costs-of-custom-software-development',
+  'announcing-toolvines-browser-based-privacy-first-utility-platform',
+  'architecting-toolvines-client-side-utility-engine-nextjs-16',
+  'architecting-dhruvaos-foundation-schema-per-tenant-postgresql',
+  'autonomous-ai-agents-enterprise-software-beyond-rag',
+  'achieving-sub-50ms-api-latency-fastapi-redis-async-python',
+  'enterprise-security-compliance-dpdpa-2023-worm-audit-trails',
+  'agentic-ai-in-dhruvaos-autonomous-enterprise-erp-agi',
+  'best-software-development-company-india-agentic-ai-chatbots-gorakhpur',
+  'future-ai-workforce-infrastructure-multi-agent-orchestration-mcp',
+]
+
 export const PRIORITY_SERVICE_SLUGS = [
-  'autonomous-agents',
-  'fullstack-ai-engineering',
-  'llm-rag-integration',
-  'enterprise-chatbots',
-  'cloud-native-modernization',
-  'mvp-development',
+  'ai-development',
+  'web-applications',
+  'custom-software',
+  'workflow-automation',
+  'enterprise-platforms',
+  'devops-cloud',
 ]
 
 export const PRIORITY_PRODUCT_SLUGS = [
@@ -17,12 +97,12 @@ export const PRIORITY_PRODUCT_SLUGS = [
 ]
 
 export const PRIORITY_BLOG_SLUGS = [
-  'why-vertical-ai-operating-systems-beat-horizontal-saas',
-  'building-production-rag-pipelines-anti-patterns',
-  'dhruvaos-modern-education-infrastructure',
-  'autonomous-agent-swarms-langgraph-mcp',
-  'agentic-workflows-replacing-traditional-middleware',
-  'cost-optimization-strategies-frontier-llm-apis',
+  'best-software-development-company-india-agentic-ai-chatbots-gorakhpur',
+  'future-ai-workforce-infrastructure-multi-agent-orchestration-mcp',
+  'agentic-ai-in-dhruvaos-autonomous-enterprise-erp-agi',
+  'architecting-dhruvaos-foundation-schema-per-tenant-postgresql',
+  'autonomous-ai-agents-enterprise-software-beyond-rag',
+  'announcing-toolvines-browser-based-privacy-first-utility-platform',
 ]
 
 export interface IndexNowSubmitOptions {
@@ -47,7 +127,8 @@ export interface IndexNowResponse {
  * Returns the canonical base URL for the site.
  */
 export function getSiteUrl(): string {
-  return process.env.NEXT_PUBLIC_SITE_URL ?? 'https://neelstack.com'
+  const configured = process.env.NEXT_PUBLIC_SITE_URL?.trim().replace(/\/+$/, '')
+  return configured || 'https://neelstack.com'
 }
 
 /**
@@ -140,13 +221,15 @@ export function filterEligibleUrls(urls: string[], allowedHost?: string): string
  * Includes homepage, key service landing pages, products, whitepapers, and recent blog posts.
  */
 export function getPriorityUrls(): string[] {
-  const baseUrl = getSiteUrl().replace(/\/+$/, '')
+  const baseUrl = getSiteUrl()
 
   const priorityUrls: string[] = [
     `${baseUrl}/`,
     `${baseUrl}/services`,
     `${baseUrl}/products`,
     `${baseUrl}/technologies`,
+    `${baseUrl}/industries`,
+    `${baseUrl}/partnerships`,
     `${baseUrl}/blog`,
     `${baseUrl}/case-studies`,
     `${baseUrl}/about`,
@@ -174,47 +257,33 @@ export function getPriorityUrls(): string[] {
 }
 
 /**
- * Returns all public, indexable production URLs.
+ * Returns all public, indexable production URLs matching sitemap.xml.
  */
 export function getAllPublicUrls(): string[] {
-  const baseUrl = getSiteUrl().replace(/\/+$/, '')
+  const baseUrl = getSiteUrl()
 
-  const allUrls: string[] = [
-    `${baseUrl}/`,
-    `${baseUrl}/services`,
-    `${baseUrl}/products`,
-    `${baseUrl}/technologies`,
-    `${baseUrl}/blog`,
-    `${baseUrl}/case-studies`,
-    `${baseUrl}/about`,
-    `${baseUrl}/industries`,
-    `${baseUrl}/portfolio`,
-    `${baseUrl}/pricing`,
-    `${baseUrl}/training`,
-    `${baseUrl}/roadmap`,
-    `${baseUrl}/whitepapers`,
-    `${baseUrl}/whitepapers/ai-company-operating-system`,
-    `${baseUrl}/security`,
-    `${baseUrl}/careers`,
-    `${baseUrl}/contact`,
-    `${baseUrl}/book-consultation`,
-    `${baseUrl}/request-quote`,
-    `${baseUrl}/support`,
-    `${baseUrl}/privacy`,
-    `${baseUrl}/terms`,
-    `${baseUrl}/refund-policy`,
-  ]
+  const allUrls: string[] = CORE_PUBLIC_PATHS.map((routePath) => `${baseUrl}${routePath}`)
 
-  for (const slug of PRIORITY_BLOG_SLUGS) {
+  for (const slug of BLOG_SLUGS) {
     allUrls.push(`${baseUrl}/blog/${slug}`)
   }
 
-  for (const slug of PRIORITY_PRODUCT_SLUGS) {
+  for (const slug of PRODUCT_SLUGS) {
     allUrls.push(`${baseUrl}/products/${slug}`)
   }
 
-  for (const slug of PRIORITY_SERVICE_SLUGS) {
+  for (const slug of SERVICE_SLUGS) {
     allUrls.push(`${baseUrl}/services/${slug}`)
+  }
+
+  for (const slug of INDUSTRY_SLUGS) {
+    allUrls.push(`${baseUrl}/industries/${slug}`)
+  }
+
+  for (const serviceSlug of SERVICE_SLUGS) {
+    for (const industrySlug of INDUSTRY_SLUGS) {
+      allUrls.push(`${baseUrl}/services/${serviceSlug}/for/${industrySlug}`)
+    }
   }
 
   return filterEligibleUrls(allUrls)

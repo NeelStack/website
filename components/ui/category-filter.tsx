@@ -26,7 +26,8 @@ export function CategoryFilter({ categories, active }: CategoryFilterProps) {
     } else {
       params.set('category', cat)
     }
-    router.push(`/services?${params.toString()}`, { scroll: false })
+    const query = params.toString()
+    router.replace(query ? `/services?${query}` : '/services', { scroll: false })
   }
 
   return (

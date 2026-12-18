@@ -65,7 +65,7 @@ export function PageHero({
           <h1
             id="page-hero-heading"
             className={cn(
-              'font-heading text-2xl font-extrabold tracking-tight text-foreground sm:text-3xl md:text-4xl lg:text-5xl text-balance',
+              'font-heading text-2xl font-bold tracking-tight text-foreground sm:text-3xl md:text-4xl lg:text-5xl text-balance',
               centered && 'mx-auto max-w-3xl'
             )}
           >

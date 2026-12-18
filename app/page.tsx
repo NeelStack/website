@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import { MarketingLayout } from '@/components/layouts/marketing-layout'
 import { HeroSection } from '@/components/sections/hero-section'
 import { TrustStripSection } from '@/components/sections/telemetry-proof-bar'
+import { CompanyPillarsSection } from '@/components/sections/company-pillars-section'
 import { ServicesOverviewSection } from '@/components/sections/services-overview-section'
 import { BusinessProblemsSection } from '@/components/sections/business-problems-section'
 import { IndustriesOverviewSection } from '@/components/sections/industries-overview-section'
@@ -14,20 +15,46 @@ import { getSiteUrl } from '@/lib/site-url'
 import { SITE_CONFIG } from '@/constants/site'
 
 export const metadata: Metadata = {
-  title: 'NeelStack Solutions | AI Engineering, LLM Integration & Custom Software Development',
+  title: {
+    absolute: 'NeelStack | Technology. Products. Intelligence.',
+  },
   description:
-    'NeelStack builds AI-powered products, LLM/RAG pipelines, autonomous AI agents, chatbot integrations, and custom enterprise software. From AI product engineering to SaaS platforms and intelligent automation.',
+    'Indian technology company building proprietary platforms (DhruvaOS, ToolVines), enterprise AI systems, cloud engineering, AI data ops, and contract IT staffing.',
+  openGraph: {
+    type: 'website',
+    locale: 'en_US',
+    url: '/',
+    siteName: 'NeelStack',
+    title: 'NeelStack | Technology. Products. Intelligence.',
+    description:
+      'Indian technology company building proprietary platforms (DhruvaOS, ToolVines), enterprise AI systems, cloud engineering, AI data ops, and contract IT staffing.',
+    images: [
+      {
+        url: '/opengraph-image',
+        width: 1200,
+        height: 630,
+        alt: 'NeelStack | Technology. Products. Intelligence.',
+      },
+    ],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'NeelStack | Technology. Products. Intelligence.',
+    description:
+      'Indian technology company building proprietary platforms (DhruvaOS, ToolVines), enterprise AI systems, cloud engineering, AI data ops, and contract IT staffing.',
+    images: ['/twitter-image'],
+  },
   keywords: [
     'NeelStack Solutions',
-    'AI engineering company India',
-    'LLM integration services',
-    'RAG pipeline development',
-    'AI agent development',
-    'Chatbot integration services',
-    'Custom software development',
-    'AI product engineering',
-    'Enterprise AI solutions',
+    'Technology Products Intelligence',
     'DhruvaOS school operating system',
+    'ToolVines developer tools',
+    'AI engineering company India',
+    'LLM RAG AI agent development',
+    'IT contract staffing India',
+    'AI data operations annotation',
+    'Custom software development Gorakhpur',
+    'Enterprise AI solutions',
   ],
   alternates: {
     canonical: '/',
@@ -74,13 +101,16 @@ export default function HomePage() {
           },
         }}
       />
-      {/* 1. Hero: Kinetic capabilities & AI systems headline */}
+      {/* 1. Hero: Technology. Products. Intelligence. */}
       <HeroSection />
 
-      {/* 2. Trust Strip: Capabilities + registrations */}
+      {/* 2. Trust Strip: 4 Pillars + Verifiable Statutory Credentials */}
       <TrustStripSection />
 
-      {/* 3. Services: 6 core engineering disciplines */}
+      {/* 3. Company Blueprint: Four Connected Business Pillars & Buyer Pathways */}
+      <CompanyPillarsSection />
+
+      {/* 4. Services: Core Software, AI, Staffing & Data Operations */}
       <ServicesOverviewSection />
 
       {/* 4. Business Problems: Interactive Challenge-Solution Architecture */}

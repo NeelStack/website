@@ -1,4 +1,5 @@
 import { getSiteUrl } from '@/lib/site-url'
+import { buildBreadcrumbJsonLd, createPageMetadata } from '@/lib/seo'
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { BookOpen, Mail, MessageCircle, Phone } from 'lucide-react'
@@ -6,27 +7,18 @@ import { MarketingLayout } from '@/components/layouts/marketing-layout'
 import { PageHero } from '@/components/ui/page-hero'
 import { Container } from '@/components/ui/container'
 import { Button } from '@/components/ui/button'
+import { JsonLd } from '@/components/seo/json-ld'
 import { SITE_CONFIG } from '@/constants/site'
 
-export const metadata: Metadata = {
+export const metadata: Metadata = createPageMetadata({
   title: 'Support Center & Technical Assistance',
-  openGraph: {
-    title: 'Support Center & Technical Assistance | NeelStack',
-    description: 'Prompt technical support, documentation, and SLA assistance from the NeelStack engineering team.',
-    url: `${getSiteUrl()}/support`,
-    type: 'website',
-  },
-  twitter: {
-    card: 'summary_large_image',
-    title: 'Support Center & Technical Assistance | NeelStack',
-    description: 'Prompt technical support, documentation, and SLA assistance from the NeelStack engineering team.',
-  },
   description:
-    'Get prompt technical help, documentation, and enterprise SLAs from the NeelStack support engineering team in India.',
-  alternates: {
-    canonical: '/support',
-  },
-}
+    'Get prompt technical assistance, platform documentation, pilot support, and enterprise SLA guidance from our India engineering team.',
+  path: '/support',
+  ogTitle: 'Support Center & Technical Assistance | NeelStack',
+  ogDescription:
+    'Prompt technical support, documentation, and SLA assistance from our engineering team.',
+})
 
 const SUPPORT_OPTIONS = [
   {
@@ -43,23 +35,46 @@ const SUPPORT_OPTIONS = [
   },
   {
     icon: Phone,
-    title: 'Enterprise Support',
-    description: 'Enterprise clients receive a dedicated support channel with guaranteed response times.',
+    title: 'Enterprise SLA Desk',
+    description: 'Enterprise retainer clients receive a dedicated engineering escalation channel governed by a signed SLA.',
     action: { label: 'Contact Sales', href: '/contact' },
     badge: 'Enterprise',
   },
   {
     icon: BookOpen,
-    title: 'Documentation',
-    description: 'Browse our product documentation, integration guides, and API references.',
-    action: { label: 'Email for Docs', href: `mailto:${SITE_CONFIG.email.support}?subject=Documentation Request` },
-    badge: 'Coming Soon',
+    title: 'Architecture & Guides',
+    description: 'Explore technical architecture briefings, technology standards, and integration references online.',
+    action: { label: 'Browse Whitepapers', href: '/whitepapers' },
+    badge: 'Technical Docs',
   },
 ]
 
 export default function SupportPage() {
+  const siteUrl = getSiteUrl()
+
   return (
     <MarketingLayout>
+      <JsonLd
+        data={{
+          '@context': 'https://schema.org',
+          '@type': 'ContactPage',
+          name: 'NeelStack Support Center & Technical Assistance',
+          description:
+            'Technical support, product documentation requests, and enterprise SLA assistance from NeelStack Solutions.',
+          url: `${siteUrl}/support`,
+          publisher: {
+            '@type': 'Organization',
+            name: 'NeelStack Solutions Private Limited',
+            url: siteUrl,
+          },
+        }}
+      />
+      <JsonLd
+        data={buildBreadcrumbJsonLd([
+          { name: 'Home', path: '/' },
+          { name: 'Support', path: '/support' },
+        ])}
+      />
       <PageHero
         badge="Support center"
         title="How Can We Help?"
@@ -107,12 +122,10 @@ export default function SupportPage() {
           {/* SLA info */}
           <div className="mt-8 sm:mt-10 rounded-2xl border-2 border-border bg-card p-6 sm:p-8 text-center tactile-card-3d">
             <h2 className="font-heading text-xl font-semibold text-foreground mb-3">
-              Enterprise SLA
+              Support Windows &amp; Enterprise SLAs
             </h2>
-            <p className="text-sm text-muted-foreground max-w-xl mx-auto leading-relaxed">
-              Enterprise clients receive dedicated account managers, 24/7 priority support, guaranteed
-              response times of under 1 hour, and a dedicated Slack channel. Contact sales to learn
-              more about enterprise support plans.
+            <p className="text-sm text-muted-foreground max-w-2xl mx-auto leading-relaxed">
+              Standard engineering and product support operates Monday–Saturday, 9:00 AM–7:00 PM IST with a 1-business-day response guarantee. Dedicated priority incident SLAs and custom escalation channels are available under scoped Enterprise Retainer agreements.
             </p>
             <div className="mt-6 flex justify-center">
               <Button asChild variant="3d-yellow" size="lg" className="rounded-xl font-bold">

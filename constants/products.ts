@@ -6,11 +6,11 @@ import type { Product } from '@/types'
 
 export const PRODUCT_META: Record<string, { deployedLabel?: string; targetLaunch?: string }> = {
   dhruvaos: {
-    deployedLabel: 'Flagship Product · Beta Live',
-    targetLaunch: '14 November 2026',
+    deployedLabel: 'Flagship Platform · Education ERP in QA & Pilot Access',
+    targetLaunch: 'Pilot School Onboarding Open',
   },
   toolvines: {
-    deployedLabel: 'Live Product (WASM Utility Platform)',
+    deployedLabel: 'Live Product · Independent WASM Utility Platform',
   },
 }
 
@@ -18,22 +18,22 @@ export const PRODUCTS: Product[] = [
   {
     id: 'dhruvaos',
     name: 'DhruvaOS',
-    tagline: 'AI-Native School Operating System — Beta Live · Launching 14 November 2026',
+    tagline: 'Modular Institutional & Education Operating System — Education ERP in QA',
     description:
-      "DhruvaOS is NeelStack's flagship AI-native school operating system, currently onboarding early pilot educational institutions. Engineered to provide unified digital infrastructure for admissions, fee reconciliation, RFID attendance, parent communication, and automated school administration.",
+      "DhruvaOS is NeelStack's flagship modular platform. Its first vertical, EducationOS (School ERP), is actively in QA verification and accepting pilot educational institutions across admissions, fee reconciliation, attendance, exams, and tenant AI workflows before future planned vertical modules.",
     status: 'beta',
     icon: Zap,
     color: 'text-purple-500 dark:text-purple-400',
     bgColor: 'bg-purple-500/10',
     href: '/products/dhruvaos',
     features: [
-      { label: 'Institutional onboarding & administrative governance' },
-      { label: 'Automated fee reconciliation & online collections' },
+      { label: 'EducationOS ERP in QA · Institutional pilot onboarding open' },
+      { label: 'Automated fee reconciliation & GST-ready invoice ledgers' },
       { label: 'Academics, timetable constraint-solving & gradebooks' },
-      { label: 'Mobile apps for parents, students & teachers' },
-      { label: 'AI campus assistant & predictive institutional analytics' },
+      { label: 'Multi-tenant Role-Based Portals & Mobile Apps' },
+      { label: 'Planned future business verticals reserved strictly for roadmap' },
     ],
-    category: 'Flagship School Operating System',
+    category: 'Flagship Operating Platform',
   },
   {
     id: 'toolvines',

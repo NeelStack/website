@@ -42,7 +42,7 @@ export default function NotFound() {
 
             {/* Robot illustration — floats above the ghost text */}
             <Image
-              src="/images/illustrations/robot-404.png"
+              src="/images/illustrations/robot-404.webp"
               alt="Confused robot illustration"
               width={220}
               height={220}

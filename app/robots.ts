@@ -1,6 +1,8 @@
 import type { MetadataRoute } from 'next'
 import { getSiteUrl } from '@/lib/site-url'
 
+export const dynamic = 'force-static'
+
 /**
  * Next.js App Router dynamic robots.txt generator.
  * Permissively permits indexation of all public routes while protecting

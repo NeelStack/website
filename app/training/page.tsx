@@ -17,27 +17,18 @@ import { Section, SectionHeader } from '@/components/ui/section'
 import { Button } from '@/components/ui/button'
 import { CTASection } from '@/components/ui/cta-section'
 import { JsonLd } from '@/components/seo/json-ld'
+import { createPageMetadata } from '@/lib/seo'
 import { getSiteUrl } from '@/lib/site-url'
 
-export const metadata: Metadata = {
+export const metadata: Metadata = createPageMetadata({
   title: 'Training & Fellowship Programs',
-  openGraph: {
-    title: 'Engineering Training & Fellowship Programs | NeelStack',
-    description: 'Hands-on engineering training in modern full-stack development, autonomous AI workflows, and cloud systems.',
-    url: `${getSiteUrl()}/training`,
-    type: 'website',
-  },
-  twitter: {
-    card: 'summary_large_image',
-    title: 'Engineering Training & Fellowship Programs | NeelStack',
-    description: 'Hands-on engineering training in modern full-stack development, autonomous AI workflows, and cloud systems.',
-  },
   description:
     'Industrial training, corporate workshops, faculty development programs, and hands-on engineering internships in AI, web architecture, and cloud systems.',
-  alternates: {
-    canonical: '/training',
-  },
-}
+  path: '/training',
+  ogTitle: 'Engineering Training & Fellowship Programs | NeelStack',
+  ogDescription:
+    'Hands-on engineering training in modern full-stack development, autonomous AI workflows, and cloud systems.',
+})
 
 const PROGRAMS = [
   {
@@ -85,7 +76,7 @@ const TECH_TRACKS = [
   { name: 'Agentic AI, MCP & GraphRAG', desc: 'LangGraph, PydanticAI, Model Context Protocol (MCP), NeMo Guardrails, Qdrant' },
   { name: 'Full-Stack Web & WebAssembly', desc: 'Next.js 16 App Router, React 19, TypeScript 5.5+, Rust WASM, Tailwind v4' },
   { name: 'Backend & Distributed Systems', desc: 'Python FastAPI, Go (Golang), gRPC, PostgreSQL 16, Redis 7' },
-  { name: 'Cloud Infrastructure & DevOps', desc: 'Docker, Kubernetes, AWS, Vercel Edge, Terraform, GitHub Actions' },
+  { name: 'Cloud Infrastructure & DevOps', desc: 'Docker, Kubernetes, AWS (S3, CloudFront, Route 53, ECS), Terraform, GitHub Actions' },
 ]
 
 export default function TrainingPage() {
@@ -164,7 +155,7 @@ export default function TrainingPage() {
                       <ul className="space-y-2.5" aria-label={`Highlights for ${prog.title}`}>
                         {prog.features.map((feat) => (
                           <li key={feat} className="flex items-start gap-2.5 text-xs text-muted-foreground">
-                            <CheckCircle2 className="h-4 w-4 text-emerald-400 shrink-0 mt-0.5" aria-hidden="true" />
+                            <CheckCircle2 className="h-4 w-4 text-emerald-600 dark:text-emerald-400 shrink-0 mt-0.5" aria-hidden="true" />
                             <span>{feat}</span>
                           </li>
                         ))}

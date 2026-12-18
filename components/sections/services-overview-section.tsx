@@ -1,7 +1,4 @@
-'use client'
-
 import Link from 'next/link'
-import { motion } from 'framer-motion'
 import {
   ArrowRight,
   Code2,
@@ -51,8 +48,8 @@ const SERVICES = [
     title: 'Legacy System Modernization',
     category: 'Refactoring & Migration',
     description:
-      'Deconstruct fragile legacy monoliths into scalable microservices and modern APIs with structured cutovers and zero business interruption.',
-    tags: ['Monolith Deconstruction', 'Zero-Downtime Migration', 'API Facades'],
+      'Deconstruct fragile legacy monoliths into scalable microservices and modern APIs with structured cutovers and rollback safeguards.',
+    tags: ['Monolith Deconstruction', 'Phased Cutover', 'API Facades'],
     icon: RefreshCw,
     href: '/services/legacy-modernisation',
     accent: 'text-indigo-500 dark:text-indigo-400',
@@ -66,8 +63,8 @@ const SERVICES = [
     title: 'Cloud Architecture & DevOps',
     category: 'Infrastructure & Scale',
     description:
-      'Resilient multi-cloud deployments, automated CI/CD release pipelines, Kubernetes clustering, Terraform IaC, and 24/7 telemetry monitoring.',
-    tags: ['AWS / GCP / Azure', 'Docker & K8s', 'CI/CD Automation'],
+      'Resilient AWS and multi-cloud deployments, automated CI/CD release pipelines, Kubernetes clustering, Terraform IaC, and automated health alerting.',
+    tags: ['AWS / CloudFront / K8s', 'Terraform IaC', 'CI/CD Automation'],
     icon: Cloud,
     href: '/services/devops-cloud',
     accent: 'text-amber-500 dark:text-amber-400',
@@ -78,13 +75,13 @@ const SERVICES = [
   {
     id: 'dedicated-teams',
     number: '05',
-    title: 'Dedicated Engineering Pods',
-    category: 'Turnkey Delivery Teams',
+    title: 'IT Staffing & Engineering Pods',
+    category: 'IT Talent & Contracting',
     description:
-      'Autonomous, self-managed software pods comprising Tech Leads, Senior Developers, and QA engineers dedicated exclusively to your deliverables.',
-    tags: ['Self-Managed Squads', 'Full-Time Allocation', 'Zero Onboarding Lag'],
+      'Vetted contract software engineers, managed agile pods, C2C/C2H placements, and IT recruitment partnerships aligned directly to your sprint roadmap.',
+    tags: ['Contract Engineers', 'Engineering Pods', 'IT Recruitment'],
     icon: Users,
-    href: '/services/dedicated-teams',
+    href: '/recruitment-staffing',
     accent: 'text-emerald-500 dark:text-emerald-400',
     iconBg: 'bg-emerald-500/10 border-emerald-500/30 text-emerald-500 dark:text-emerald-400',
     topGlow: 'from-emerald-500/10 to-transparent',
@@ -93,13 +90,13 @@ const SERVICES = [
   {
     id: 'ai-model-evaluation',
     number: '06',
-    title: 'AI Model Evaluation & Data Operations',
-    category: 'Quality Assurance & Alignment',
+    title: 'AI Model Evaluation & Data Ops',
+    category: 'Human-in-the-Loop QA',
     description:
-      'Human-in-the-loop validation, RLHF annotation, prompt red-teaming, and rigorous output scoring pipelines with auditable inter-annotator agreement.',
-    tags: ['RLHF Alignment', 'Red-Teaming', 'High-Throughput QA'],
+      'Human-in-the-loop LLM evaluation, Indian regional & code dataset annotation, RLHF preference ranking, and rubric-driven dual-review QA pipelines.',
+    tags: ['RLHF Alignment', 'Vernacular Data Ops', 'Rubric QA Audits'],
     icon: CheckCircle2,
-    href: '/services/ai-model-evaluation',
+    href: '/ai-data-operations',
     accent: 'text-cyan-500 dark:text-cyan-400',
     iconBg: 'bg-cyan-500/10 border-cyan-500/30 text-cyan-500 dark:text-cyan-400',
     topGlow: 'from-cyan-500/10 to-transparent',
@@ -122,70 +119,27 @@ export function ServicesOverviewSection() {
 
       <Container className="space-y-8 sm:space-y-12 relative z-10">
         {/* Section Header */}
-        <motion.div
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, margin: '-60px' }}
-          variants={{
-            hidden: {},
-            visible: { transition: { staggerChildren: 0.1 } },
-          }}
-          className="text-center max-w-3xl mx-auto space-y-3 sm:space-y-4"
-        >
-          <motion.span
-            variants={{
-              hidden: { opacity: 0, y: 10 },
-              visible: {
-                opacity: 1,
-                y: 0,
-                transition: { duration: 0.5, ease: [0.22, 1, 0.36, 1] },
-              },
-            }}
-            className="inline-flex items-center gap-2 text-xs font-bold text-primary uppercase tracking-widest bg-primary/10 px-3.5 py-1 rounded-full border border-primary/25"
-          >
+        <div className="text-center max-w-3xl mx-auto space-y-3 sm:space-y-4">
+          <span className="inline-flex items-center gap-2 text-xs font-bold text-primary uppercase tracking-widest bg-primary/10 px-3.5 py-1 rounded-full border border-primary/25">
             Engineering Capabilities
-          </motion.span>
+          </span>
 
-          <motion.h2
-            variants={{
-              hidden: { opacity: 0, y: 16 },
-              visible: {
-                opacity: 1,
-                y: 0,
-                transition: { duration: 0.6, ease: [0.22, 1, 0.36, 1] },
-              },
-            }}
-            className="text-3xl sm:text-4xl md:text-5xl font-heading font-extrabold text-foreground tracking-tight text-balance"
-          >
+          <h2 className="text-3xl sm:text-4xl md:text-5xl font-heading font-bold text-foreground tracking-tight text-balance">
             Our Core Software Engineering Services
-          </motion.h2>
+          </h2>
 
-          <motion.p
-            variants={{
-              hidden: { opacity: 0, y: 12 },
-              visible: {
-                opacity: 1,
-                y: 0,
-                transition: { duration: 0.5, ease: [0.22, 1, 0.36, 1] },
-              },
-            }}
-            className="text-sm sm:text-base md:text-lg text-muted-foreground leading-relaxed max-w-2xl mx-auto"
-          >
+          <p className="text-sm sm:text-base md:text-lg text-muted-foreground leading-relaxed max-w-2xl mx-auto">
             Senior engineering teams building AI-powered products, LLM integrations, autonomous agents, chatbots, and enterprise software tailored to your business.
-          </motion.p>
-        </motion.div>
+          </p>
+        </div>
 
         {/* Architectural Capabilities Matrix */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6 max-w-6xl mx-auto">
-          {SERVICES.map((service, idx) => {
+          {SERVICES.map((service) => {
             const Icon = service.icon
             return (
-              <motion.div
+              <div
                 key={service.id}
-                initial={{ opacity: 0, y: 16 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.4, delay: idx * 0.06 }}
                 className="group rounded-2xl p-5 sm:p-6 flex flex-col justify-between space-y-5 bg-card/70 dark:bg-[#0c1222]/70 hover:bg-card dark:hover:bg-[#0c1222] border border-border/70 hover:border-primary/40 backdrop-blur-sm transition-all duration-200 relative overflow-hidden shadow-xs hover:shadow-md h-full"
               >
                 <div className="space-y-3.5 relative z-10">
@@ -205,7 +159,7 @@ export function ServicesOverviewSection() {
                   </div>
 
                   {/* Title */}
-                  <h3 className="font-heading text-lg font-extrabold text-foreground group-hover:text-primary transition-colors leading-snug">
+                  <h3 className="font-heading text-lg font-bold text-foreground group-hover:text-primary transition-colors leading-snug">
                     {service.title}
                   </h3>
 
@@ -216,7 +170,7 @@ export function ServicesOverviewSection() {
 
                   {/* Deliverables */}
                   <div className="space-y-1.5 pt-1">
-                    <span className="text-[10px] font-bold uppercase tracking-wider text-muted-foreground/70 block">
+                    <span className="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground/75 block">
                       Core Deliverables
                     </span>
                     <div className="flex flex-wrap gap-1.5">
@@ -241,7 +195,7 @@ export function ServicesOverviewSection() {
                     Explore Service Details <ArrowRight className="h-3.5 w-3.5" />
                   </Link>
                 </div>
-              </motion.div>
+              </div>
             )
           })}
         </div>
@@ -253,7 +207,7 @@ export function ServicesOverviewSection() {
               asChild
               variant="3d-primary"
               size="lg"
-              className="h-12 px-8 font-extrabold rounded-xl shadow-lg"
+              className="h-12 px-8 font-bold rounded-xl shadow-lg"
             >
               <Link href="/services" className="gap-2 flex items-center justify-center">
                 Explore All 16 Services <ArrowRight className="h-4 w-4" />
@@ -265,8 +219,8 @@ export function ServicesOverviewSection() {
               size="lg"
               className="h-12 px-7 font-bold rounded-xl"
             >
-              <Link href="/contact" className="gap-2 flex items-center justify-center">
-                Start a Project <ArrowRight className="h-4 w-4" />
+              <Link href="/government-solutions" className="gap-2 flex items-center justify-center">
+                Gov &amp; Institutional Solutions <ArrowRight className="h-4 w-4" />
               </Link>
             </Button>
           </div>

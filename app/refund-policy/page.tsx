@@ -1,35 +1,51 @@
 import { getSiteUrl } from '@/lib/site-url'
+import { buildBreadcrumbJsonLd, createPageMetadata } from '@/lib/seo'
 import type { Metadata } from 'next'
 import { MarketingLayout } from '@/components/layouts/marketing-layout'
 import { PageHero } from '@/components/ui/page-hero'
 import { Container } from '@/components/ui/container'
+import { JsonLd } from '@/components/seo/json-ld'
 import { SITE_CONFIG } from '@/constants/site'
 
-export const metadata: Metadata = {
+export const metadata: Metadata = createPageMetadata({
   title: 'Refund and Cancellation Policy',
-  openGraph: {
-    title: 'Refund and Cancellation Policy | NeelStack Solutions',
-    description: 'Milestone delivery and refund terms for NeelStack software development and consulting services.',
-    url: `${getSiteUrl()}/refund-policy`,
-    type: 'website',
-  },
-  twitter: {
-    card: 'summary_large_image',
-    title: 'Refund and Cancellation Policy | NeelStack Solutions',
-    description: 'Milestone delivery and refund terms for NeelStack software development services.',
-  },
   description:
-    'Refund and cancellation policy for NeelStack Solutions Private Limited — terms governing service cancellations, consultations, and product refunds.',
-  alternates: {
-    canonical: '/refund-policy',
-  },
-}
+    'Terms governing milestone billing, consultation rescheduling, service cancellations, and software engagement refunds across client contracts.',
+  path: '/refund-policy',
+  ogTitle: 'Refund and Cancellation Policy | NeelStack',
+  ogDescription:
+    'Milestone billing, rescheduling, and refund terms for software development and consulting engagements.',
+  twitterDescription:
+    'Milestone billing and refund terms for software development engagements.',
+})
 
-const LAST_UPDATED = 'September 1, 2026'
+const LAST_UPDATED = 'December 17, 2026'
 
 export default function RefundPolicyPage() {
+  const siteUrl = getSiteUrl()
+
   return (
     <MarketingLayout>
+      <JsonLd
+        data={{
+          '@context': 'https://schema.org',
+          '@type': 'WebPage',
+          name: 'Refund and Cancellation Policy — NeelStack Solutions',
+          url: `${siteUrl}/refund-policy`,
+          dateModified: '2026-12-17',
+          publisher: {
+            '@type': 'Organization',
+            name: 'NeelStack Solutions Private Limited',
+            url: siteUrl,
+          },
+        }}
+      />
+      <JsonLd
+        data={buildBreadcrumbJsonLd([
+          { name: 'Home', path: '/' },
+          { name: 'Refund Policy', path: '/refund-policy' },
+        ])}
+      />
       <PageHero
         badge="Legal"
         title="Refund & Cancellation"
@@ -70,7 +86,7 @@ export default function RefundPolicyPage() {
               </p>
               <ul className="mt-3 space-y-2 list-disc list-inside">
                 <li>
-                  <strong className="text-foreground">Rescheduling:</strong> You may reschedule an session up to 24 hours prior to the scheduled start time without any fee.
+                  <strong className="text-foreground">Rescheduling:</strong> You may reschedule a session up to 24 hours prior to the scheduled start time without any fee.
                 </li>
                 <li>
                   <strong className="text-foreground">Cancellations & Refunds:</strong> Cancellation of paid consultation calls must be made at least 24 hours in advance to receive a full refund. Cancellations made less than 24 hours in advance, or failure to attend (no-show), are ineligible for refund.
@@ -81,7 +97,7 @@ export default function RefundPolicyPage() {
             <div>
               <h2 className="font-heading text-xl font-semibold text-foreground mb-3">4. Software-as-a-Service (SaaS) Products</h2>
               <p>
-                For subscriptions to our proprietary SaaS builds (e.g., ToolVines):
+                For institutional or commercial subscriptions to our SaaS platforms (such as future paid school plans on DhruvaOS; free utilities on ToolVines carry no subscription fee):
               </p>
               <ul className="mt-3 space-y-2 list-disc list-inside">
                 <li>

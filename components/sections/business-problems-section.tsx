@@ -53,9 +53,9 @@ const CHALLENGES = [
     solutionDetails: [
       'Gradual decoupling of legacy monoliths into standalone modern APIs and microservices.',
       'Automated integration test suites ensuring regression safety before code promotion.',
-      'Zero-downtime database migrations with automated dual-write synchronization.',
+      'Phased database migrations with dual-write synchronization and rollback safeguards.',
     ],
-    metric: 'Zero-Downtime Migration & Continuous Delivery',
+    metric: 'Phased Cutover & Continuous Delivery',
     serviceLink: '/services/legacy-modernisation',
     serviceLabel: 'Explore Legacy System Modernization',
   },
@@ -120,59 +120,20 @@ export function BusinessProblemsSection() {
 
       <Container className="space-y-8 sm:space-y-12 relative z-10">
         {/* Section Header */}
-        <motion.div
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, margin: '-60px' }}
-          variants={{
-            hidden: {},
-            visible: { transition: { staggerChildren: 0.1 } },
-          }}
-          className="text-center max-w-3xl mx-auto space-y-3 sm:space-y-4"
-        >
-          <motion.span
-            variants={{
-              hidden: { opacity: 0, y: 10 },
-              visible: {
-                opacity: 1,
-                y: 0,
-                transition: { duration: 0.5, ease: [0.22, 1, 0.36, 1] },
-              },
-            }}
-            className="inline-flex items-center gap-2 text-xs font-bold text-primary uppercase tracking-widest bg-primary/10 px-3.5 py-1 rounded-full border border-primary/25"
-          >
+        <div className="text-center max-w-3xl mx-auto space-y-3 sm:space-y-4">
+          <span className="inline-flex items-center gap-2 text-xs font-bold text-primary uppercase tracking-widest bg-primary/10 px-3.5 py-1 rounded-full border border-primary/25">
             <HelpCircle className="h-3.5 w-3.5" />
             Problem-Led Engineering
-          </motion.span>
+          </span>
 
-          <motion.h2
-            variants={{
-              hidden: { opacity: 0, y: 16 },
-              visible: {
-                opacity: 1,
-                y: 0,
-                transition: { duration: 0.6, ease: [0.22, 1, 0.36, 1] },
-              },
-            }}
-            className="text-3xl sm:text-4xl md:text-5xl font-heading font-extrabold text-foreground tracking-tight text-balance"
-          >
+          <h2 className="text-3xl sm:text-4xl md:text-5xl font-heading font-bold text-foreground tracking-tight text-balance">
             Real Business Challenges. Engineered Solutions.
-          </motion.h2>
+          </h2>
 
-          <motion.p
-            variants={{
-              hidden: { opacity: 0, y: 12 },
-              visible: {
-                opacity: 1,
-                y: 0,
-                transition: { duration: 0.5, ease: [0.22, 1, 0.36, 1] },
-              },
-            }}
-            className="text-sm sm:text-base md:text-lg text-muted-foreground leading-relaxed max-w-2xl mx-auto"
-          >
+          <p className="text-sm sm:text-base md:text-lg text-muted-foreground leading-relaxed max-w-2xl mx-auto">
             Select a critical operational bottleneck below to see how our engineering architecture resolves it.
-          </motion.p>
-        </motion.div>
+          </p>
+        </div>
 
         {/* Interactive Challenge -> Solution Architecture Split */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-6 lg:gap-8 max-w-6xl mx-auto items-stretch">
@@ -202,7 +163,7 @@ export function BusinessProblemsSection() {
 
                   <div className="space-y-1 flex-1">
                     <div className="flex items-center justify-between gap-2">
-                      <span className="text-[10px] font-bold uppercase tracking-wider text-muted-foreground/70">
+                      <span className="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground/75">
                         {challenge.badge}
                       </span>
                       {isActive && (
@@ -210,7 +171,7 @@ export function BusinessProblemsSection() {
                       )}
                     </div>
                     <h3
-                      className={`font-heading text-sm sm:text-base font-extrabold leading-snug ${
+                      className={`font-heading text-sm sm:text-base font-bold leading-snug ${
                         isActive ? 'text-foreground' : 'text-foreground/85'
                       }`}
                     >
@@ -227,7 +188,7 @@ export function BusinessProblemsSection() {
 
           {/* Right Column: Deep Solution Architecture Display */}
           <div className="lg:col-span-7">
-            <AnimatePresence mode="wait">
+            <AnimatePresence mode="wait" initial={false}>
               <motion.div
                 key={activeChallenge.id}
                 initial={{ opacity: 0, x: 16 }}
@@ -259,7 +220,7 @@ export function BusinessProblemsSection() {
                       >
                         <Zap className="h-4 w-4" />
                       </div>
-                      <h4 className="font-heading text-base sm:text-lg font-extrabold text-foreground">
+                      <h4 className="font-heading text-base sm:text-lg font-bold text-foreground">
                         {activeChallenge.solutionHeadline}
                       </h4>
                     </div>
@@ -275,11 +236,11 @@ export function BusinessProblemsSection() {
                   </div>
 
                   {/* Measurable Impact Metric */}
-                  <div className="rounded-xl border border-emerald-500/30 bg-emerald-500/10 px-4 py-3 flex items-center justify-between gap-3">
-                    <span className="text-xs font-bold text-emerald-600 dark:text-emerald-400 uppercase tracking-wider">
-                      Expected Business Impact:
+                  <div className="rounded-xl border border-emerald-500/30 bg-emerald-500/10 px-4 py-3 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1 sm:gap-4">
+                    <span className="text-[11px] font-semibold text-emerald-700 dark:text-emerald-400 uppercase tracking-wider shrink-0">
+                      Expected Impact
                     </span>
-                    <span className="font-mono text-xs sm:text-sm font-extrabold text-emerald-600 dark:text-emerald-400 text-right">
+                    <span className="font-mono text-xs sm:text-sm font-bold text-emerald-700 dark:text-emerald-300 sm:text-right">
                       {activeChallenge.metric}
                     </span>
                   </div>
@@ -289,7 +250,7 @@ export function BusinessProblemsSection() {
                 <div className="pt-4 border-t border-border/50 relative z-10 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
                   <Link
                     href={activeChallenge.serviceLink}
-                    className={`inline-flex items-center gap-1.5 text-xs sm:text-sm font-extrabold ${activeChallenge.accent} hover:gap-2.5 transition-all`}
+                    className={`inline-flex items-center gap-1.5 text-xs sm:text-sm font-bold ${activeChallenge.accent} hover:gap-2.5 transition-all`}
                   >
                     {activeChallenge.serviceLabel} <ArrowRight className="h-3.5 w-3.5" />
                   </Link>

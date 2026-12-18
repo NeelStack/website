@@ -1,33 +1,50 @@
 import { getSiteUrl } from '@/lib/site-url'
+import { buildBreadcrumbJsonLd, createPageMetadata } from '@/lib/seo'
 import type { Metadata } from 'next'
 import { MarketingLayout } from '@/components/layouts/marketing-layout'
 import { PageHero } from '@/components/ui/page-hero'
 import { Container } from '@/components/ui/container'
 import { QuoteForm } from '@/components/sections/quote-form'
+import { JsonLd } from '@/components/seo/json-ld'
 
-export const metadata: Metadata = {
-  title: 'Request a Project Quote & Proposal',
-  openGraph: {
-    title: 'Request a Project Quote & Architecture Proposal | NeelStack',
-    description: 'Get a comprehensive project estimate, technical specification, and development roadmap from NeelStack engineers.',
-    url: `${getSiteUrl()}/request-quote`,
-    type: 'website',
-  },
-  twitter: {
-    card: 'summary_large_image',
-    title: 'Request a Project Quote & Architecture Proposal | NeelStack',
-    description: 'Get a comprehensive project estimate, technical specification, and development roadmap.',
-  },
+export const metadata: Metadata = createPageMetadata({
+  title: 'Request a Project Quote',
   description:
-    'Get a free, no-obligation custom software estimate from NeelStack India. Base currency USD ($) with automatic local currency conversion (₹ INR, € EUR, £ GBP, AED). We respond within 1 business day.',
-  alternates: {
-    canonical: '/request-quote',
-  },
-}
+    'Request a scoped software or AI project estimate in USD with local INR, EUR, GBP, or AED conversion. Expect an engineering response within 1 day.',
+  path: '/request-quote',
+  ogTitle: 'Request a Project Quote | NeelStack',
+  ogDescription:
+    'Get a comprehensive project estimate, technical specification, and development roadmap from NeelStack engineers.',
+  twitterDescription:
+    'Get a comprehensive project estimate, technical specification, and development roadmap.',
+})
 
 export default function RequestQuotePage() {
+  const siteUrl = getSiteUrl()
+
   return (
     <MarketingLayout>
+      <JsonLd
+        data={{
+          '@context': 'https://schema.org',
+          '@type': 'WebPage',
+          name: 'Request a Project Quote — NeelStack Solutions',
+          description:
+            'Submit your software or AI project requirements to receive a scoping proposal and milestone estimate within 1 business day.',
+          url: `${siteUrl}/request-quote`,
+          publisher: {
+            '@type': 'Organization',
+            name: 'NeelStack Solutions Private Limited',
+            url: siteUrl,
+          },
+        }}
+      />
+      <JsonLd
+        data={buildBreadcrumbJsonLd([
+          { name: 'Home', path: '/' },
+          { name: 'Request a Quote', path: '/request-quote' },
+        ])}
+      />
       <PageHero
         badge="Global Software & AI Proposals • USD ($), EUR (€), GBP (£), AED, INR (₹)"
         title="Tell Us About Your Project"

@@ -146,7 +146,7 @@ export function AiNetworkBg() {
     if (!ctx) return
 
     let animationFrameId: number
-    const dpr = Math.min(typeof window !== 'undefined' ? window.devicePixelRatio || 1 : 1, 2)
+    const dpr = Math.min(typeof window !== 'undefined' ? window.devicePixelRatio || 1 : 1, 1.25)
 
     let width = (canvas.width = window.innerWidth * dpr)
     let height = (canvas.height = window.innerHeight * dpr)
@@ -573,10 +573,15 @@ export function AiNetworkBg() {
         return
       }
 
+      const w = window.innerWidth
+      if (w < 768 && currentTime - lastFrameTime < 40) {
+        animationFrameId = requestAnimationFrame(render)
+        return
+      }
+
       const dt = Math.min((currentTime - lastFrameTime) / 16.666, 2.0)
       lastFrameTime = currentTime
 
-      const w = window.innerWidth
       const h = window.innerHeight
 
       // ── CELESTIAL EARTHQUAKE CAMERA TREMOR SIMULATION ──
@@ -1143,25 +1148,12 @@ export function AiNetworkBg() {
           ctx.stroke()
         }
 
-        // 1. Radiant Starlight Aura (Gentle, soft, non-distracting)
+        // 1. Radiant Starlight Aura (cached-free lightweight soft halo)
         const glowRadius = r * (star.isHub ? 2.2 : 1.5)
-        const glow = ctx.createRadialGradient(
-          ps.screenX,
-          ps.screenY,
-          0,
-          ps.screenX,
-          ps.screenY,
-          glowRadius
-        )
-
-        glow.addColorStop(0, activeHex)
-        glow.addColorStop(0.55, activeHex)
-        glow.addColorStop(1, 'rgba(0,0,0,0)')
-
         ctx.beginPath()
         ctx.arc(ps.screenX, ps.screenY, glowRadius, 0, Math.PI * 2)
-        ctx.fillStyle = glow
-        ctx.globalAlpha = isDark ? (0.16 + star.energy * 0.10) * depthAlpha : (0.11 + star.energy * 0.08) * depthAlpha
+        ctx.fillStyle = activeHex
+        ctx.globalAlpha = isDark ? (0.08 + star.energy * 0.05) * depthAlpha : (0.06 + star.energy * 0.04) * depthAlpha
         ctx.fill()
 
         // 2. Prismatic 4-Point Starburst Diffraction Spike (JWST aesthetic, only on rare hub stars)
@@ -1191,14 +1183,42 @@ export function AiNetworkBg() {
         ctx.restore()
       })
 
+      if (!prefersReducedMotion) {
+        animationFrameId = requestAnimationFrame(render)
+      }
+    }
+
+    let startupTimer: ReturnType<typeof setTimeout> | undefined
+    let hasStarted = false
+
+    const startCosmosLoop = () => {
+      if (hasStarted) return
+      hasStarted = true
+      window.removeEventListener('pointerdown', startCosmosLoop)
+      window.removeEventListener('scroll', startCosmosLoop)
+      lastFrameTime = performance.now()
       animationFrameId = requestAnimationFrame(render)
     }
 
-    lastFrameTime = performance.now()
-    animationFrameId = requestAnimationFrame(render)
+    const scheduleAfterLoad = () => {
+      startupTimer = setTimeout(startCosmosLoop, 2600)
+    }
+
+    window.addEventListener('pointerdown', startCosmosLoop, { passive: true, once: true })
+    window.addEventListener('scroll', startCosmosLoop, { passive: true, once: true })
+
+    if (document.readyState === 'complete') {
+      scheduleAfterLoad()
+    } else {
+      window.addEventListener('load', scheduleAfterLoad, { once: true })
+    }
 
     return () => {
       cancelAnimationFrame(animationFrameId)
+      if (startupTimer !== undefined) clearTimeout(startupTimer)
+      window.removeEventListener('load', scheduleAfterLoad)
+      window.removeEventListener('pointerdown', startCosmosLoop)
+      window.removeEventListener('scroll', startCosmosLoop)
       window.removeEventListener('resize', handleResize)
       window.removeEventListener('mousemove', handleMouseMove)
       window.removeEventListener('mouseleave', handleMouseLeave)

@@ -8,22 +8,16 @@ import { Section, SectionHeader } from '@/components/ui/section'
 import { Button } from '@/components/ui/button'
 import { CTASection } from '@/components/ui/cta-section'
 import { JsonLd } from '@/components/seo/json-ld'
+import { createPageMetadata } from '@/lib/seo'
 import { getSiteUrl } from '@/lib/site-url'
 
-export const metadata: Metadata = {
-  title: 'Technical Whitepapers & Architectural Guides',
+export const metadata: Metadata = createPageMetadata({
+  title: 'Technical Whitepapers & Blueprints',
   description:
-    'Deep-dive technical whitepapers, system architecture blueprints, and AI readiness guides produced by NeelStack software architects in India.',
-  alternates: {
-    canonical: '/whitepapers',
-  },
-  openGraph: {
-    title: 'Technical Whitepapers & Architecture Guides | NeelStack India',
-    description:
-      'Deep-dive technical whitepapers, system architecture blueprints, and AI readiness guides produced by NeelStack software architects in India.',
-    type: 'website',
-  },
-}
+    'Technical whitepapers, system architecture blueprints, and AI governance charters authored by senior software architects in India.',
+  path: '/whitepapers',
+  ogTitle: 'Technical Whitepapers & Blueprints | NeelStack',
+})
 
 const WHITEPAPERS = [
   {
@@ -53,7 +47,7 @@ const WHITEPAPERS = [
     status: 'Available Online',
     readUrl: '/blog/architecting-dhruvaos-foundation-schema-per-tenant-postgresql',
     description:
-      'How DhruvaOS digitizes administrative workflows, eliminates database row locks with Row-Level Security (RLS) multi-tenancy, and introduces predictive analytics ahead of the November 14 Full Launch.',
+      'How DhruvaOS digitizes administrative workflows, eliminates database row locks with Row-Level Security (RLS) multi-tenancy, and introduces predictive analytics.',
     topics: ['EdOS Architecture Blueprint', 'PostgreSQL RLS Multi-Tenancy', 'AI RAG Gateway', 'GST e-Invoicing Adapter'],
   },
   {
@@ -64,7 +58,7 @@ const WHITEPAPERS = [
     readUrl: '/blog/achieving-sub-50ms-api-latency-fastapi-redis-async-python',
     description:
       'Lessons learned from deploying serverless Next.js frontends connected to asynchronous Python FastAPI backend clusters on edge networks with sub-50ms latency.',
-    topics: ['Serverless Edge Handlers', 'Async PostgreSQL Pools', 'Redis Cache Invalidation', 'Zero-Downtime CI/CD'],
+    topics: ['Serverless Edge Handlers', 'Async PostgreSQL Pools', 'Redis Cache Invalidation', 'Blue/Green CI/CD'],
   },
 ]
 

@@ -3,13 +3,21 @@
 import React, { useState, useRef, useEffect } from 'react'
 import { Button } from '@/components/ui/button'
 import { CheckCircle2, Mail, RefreshCw, AlertCircle } from 'lucide-react'
-import { isValidEmail } from '@/lib/validation'
+import { getEmailValidationError, isSpamSubmission } from '@/lib/validation'
+import { submitLeadForm } from '@/lib/form-submit'
+import { BotHoneypotField } from '@/components/ui/honeypot-field'
 
 export function NewsletterForm({ className }: { className?: string }) {
   const [email, setEmail] = useState('')
+  const [honeypot, setHoneypot] = useState('')
   const [status, setStatus] = useState<'idle' | 'loading' | 'success' | 'error'>('idle')
   const [message, setMessage] = useState('')
   const msgRef = useRef<HTMLDivElement>(null)
+  const mountedAtRef = useRef<number>(0)
+
+  useEffect(() => {
+    mountedAtRef.current = Date.now()
+  }, [])
 
   useEffect(() => {
     if (status === 'success' && msgRef.current) {
@@ -28,20 +36,22 @@ export function NewsletterForm({ className }: { className?: string }) {
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
-    if (!email || !isValidEmail(email)) {
+    if (isSpamSubmission(honeypot, mountedAtRef.current, 1500)) {
       setStatus('error')
-      setMessage('Please enter a valid email address (e.g. alex@company.com).')
+      setMessage('Please wait a moment before subscribing.')
+      return
+    }
+
+    const emailError = getEmailValidationError(email)
+    if (emailError) {
+      setStatus('error')
+      setMessage(emailError)
       return
     }
 
     setStatus('loading')
     try {
-      const res = await fetch('/api/newsletter', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ email: email.trim() }),
-      })
-      if (!res.ok) throw new Error()
+      await submitLeadForm({ type: 'newsletter', email: email.trim() })
       setStatus('success')
       setMessage('Subscribed! We will keep you updated.')
       setEmail('')
@@ -74,6 +84,7 @@ export function NewsletterForm({ className }: { className?: string }) {
         </div>
       ) : (
         <form onSubmit={handleSubmit} noValidate className="space-y-1.5">
+          <BotHoneypotField value={honeypot} onChange={setHoneypot} id="newsletter-website" />
           <div className="flex gap-2">
             <input
               type="email"

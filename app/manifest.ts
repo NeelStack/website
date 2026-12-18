@@ -1,5 +1,7 @@
 import type { MetadataRoute } from 'next'
 
+export const dynamic = 'force-static'
+
 /**
  * Web App Manifest generator for NeelStack Solutions.
  * Meets Google Search, Chrome PWA, and Android home screen icon standards.

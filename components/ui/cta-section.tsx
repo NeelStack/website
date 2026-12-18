@@ -18,7 +18,7 @@ interface CTASectionProps {
 
 export function CTASection({
   title = 'Ready to build something',
-  titleAccent = 'extraordinary?',
+  titleAccent,
   description = "Let's talk about your project. Our team of engineers, architects, and strategists is ready to help you design and ship world-class software.",
   primaryLabel = 'Get a Free Quote',
   primaryHref = '/request-quote',
@@ -27,6 +27,8 @@ export function CTASection({
   className,
   variant = 'default',
 }: CTASectionProps) {
+  const resolvedAccent = titleAccent !== undefined ? titleAccent : title === 'Ready to build something' ? 'extraordinary?' : undefined
+
   return (
     <section
       className={cn(
@@ -64,8 +66,13 @@ export function CTASection({
               id="cta-heading"
               className="font-heading text-3xl font-extrabold text-foreground md:text-4xl lg:text-5xl text-balance mx-auto max-w-3xl"
             >
-              {title}{' '}
-              <span className="text-gradient-brand">{titleAccent}</span>
+              {title}
+              {resolvedAccent ? (
+                <>
+                  {' '}
+                  <span className="text-gradient-brand">{resolvedAccent}</span>
+                </>
+              ) : null}
             </h2>
             <p className="mt-4 text-base text-muted-foreground leading-relaxed max-w-2xl mx-auto text-pretty md:text-lg">
               {description}

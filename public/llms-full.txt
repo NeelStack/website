@@ -11,27 +11,27 @@
 - Startup India Registration: DIPP278202 (Recognized)
 - MSME Registration: UDYAM-UP-32-0131171
 - Leadership:
-  - Shyam Chaurasiya — Founder & CEO
-  - Neelam Chaurasiya — Co-founder & Business Operations
+  - Shyam Sundar Chaurasiya — Founder & CEO
+  - Neelam Chaurasiya — Co-founder & Head of Operations
 - Headquarters: Gorakhpur, Uttar Pradesh, India (PIN: 273406)
 - Primary Email: contact@neelstack.com
 - Official Website: https://neelstack.com
 
 ### Workforce Delivery Model Transparency
-NeelStack delivers engineering solutions through a transparent, high-integrity hybrid model: direct core architects and engineers, supplemented by screened, contractually-engaged senior engineers and approved delivery partners under strict IP assignment, non-disclosure (NDA), and client confidentiality agreements.
+NeelStack focuses strictly on software engineering, AI systems, AI data operations, and IT contract staffing (we do not offer blue-collar manpower on neelstack.com). Engagements combine core architects with screened contract developers and approved partner specialists under explicit agreements and client IP assignment upon milestone/contract settlement per MSA.
 
-## 2. Division 1: Proprietary Software Products
+## 2. Pillar 1 & 2: Proprietary Software Products
 
-### DhruvaOS (Flagship AI-Native School Operating System)
-- Target: Schools, K-12 Academies, Colleges, Universities, and Educational Trusts
-- Launch Timeline: Beta Live with early pilot institutions · Full Public Launch November 14, 2026
-- Scope: School administration, online admissions, automated fee reconciliation, RFID & biometric campus attendance, academics & examinations, parent/student portals, mobile & desktop applications, and institutional analytics.
+### DhruvaOS (Flagship Modular Operating Platform)
+- First Vertical: EducationOS (Schools, K-12 Academies, Colleges, Educational Trusts)
+- Current Stage: Education ERP actively in QA testing & pilot school onboarding
+- Scope: Admissions, GST-ready fee reconciliation, attendance, academics, exams, multi-role portals, and tenant-isolated AI workflows. Future business verticals remain strictly on the planned roadmap.
 - URL: https://neelstack.com/products/dhruvaos (Dedicated portal: https://dhruvaos.com)
 
-### ToolVines (Browser-Native Developer Platform)
-- Target: Software engineers, DevOps architects, technical writers, and knowledge workers
+### ToolVines (Independent Live Browser Utility Platform)
+- Target: Software engineers, DevOps teams, technical writers, and productivity users
 - Status: Live Product in Production (https://toolvines.com)
-- Scope: Suite of client-side developer utilities, cryptography tools, PDF formatters, and media transcoders executing 100% in-browser via Rust WebAssembly with zero remote document storage.
+- Scope: Client-side Rust WebAssembly developer utilities, cryptography tools, PDF formatters, and media transcoders running locally in browser memory with zero remote document storage.
 - URL: https://neelstack.com/products/toolvines
 
 ## 3. Division 2: Enterprise Software & AI Engineering Services
@@ -45,7 +45,7 @@ NeelStack delivers engineering solutions through a transparent, high-integrity h
 ## 4. Division 3: Specialist Engineering & AI Workforce
 
 - Contract Software Developers: Individual senior engineers across Next.js/React, Python FastAPI, Java, and Cloud DevOps for staff augmentation.
-- Dedicated Engineering Pods: Managed cross-functional squads (3–8 specialists) governed by agile sprint retainers with 100% client code ownership upon milestone delivery.
+- Dedicated Engineering Pods: Managed cross-functional squads (3–8 specialists) governed by agile sprint retainers with client code ownership upon milestone settlement per MSA/SOW.
 - AI Model Evaluation: Human-in-the-loop (HITL) evaluation, RLHF preference ranking, prompt-response accuracy benchmarking, and hallucination reduction.
 - AI Data Annotation & QA: Multilingual Indian vernacular validation, code review benchmarking, and domain data curation.
 - Vendor Partnerships: Structured subcontracting and delivery partnerships for global IT system integrators and technology consulting firms (https://neelstack.com/partnerships).

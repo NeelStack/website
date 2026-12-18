@@ -1,4 +1,4 @@
-name: CI — Lint, Type-Check & Build
+name: CI — Test, Lint, Type-Check & Static Build
 
 on:
   push:
@@ -6,50 +6,35 @@ on:
   pull_request:
     branches: [main, dev]
 
-# Explicitly limit GITHUB_TOKEN permissions to read-only (CodeQL & OpenSSF Best Practice)
 permissions:
   contents: read
 
 jobs:
   ci:
-    name: Lint, Type-check & Build
+    name: Test, Lint, Type-check & Static Build
     runs-on: ubuntu-latest
     timeout-minutes: 15
 
     steps:
-      # 1. Checkout source
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      # 2. Set up pnpm
       - name: Set up pnpm
         uses: pnpm/action-setup@v4
 
-      # 3. Set up Node.js (match your local version)
       - name: Set up Node.js
         uses: actions/setup-node@v4
         with:
           node-version: '22'
           cache: 'pnpm'
 
-      # 4. Install dependencies
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
 
-      # 5. Lint
-      - name: Run ESLint
-        run: pnpm run lint
-
-      # 6. Type-check (without emitting files)
-      - name: TypeScript type-check
-        run: pnpm exec tsc --noEmit
-
-      # 7. Build (proves the site compiles correctly)
-      #    Uses secrets for env vars — add these in GitHub repo settings
-      - name: Build Next.js
+      - name: Run Tests, ESLint, Type-check & Static Export Build
         env:
-          NEXT_PUBLIC_SITE_URL: ${{ secrets.NEXT_PUBLIC_SITE_URL }}
-          RESEND_API_KEY: ${{ secrets.RESEND_API_KEY }}
-          CONTACT_RECEIVER_EMAIL: ${{ secrets.CONTACT_RECEIVER_EMAIL }}
-          CONTACT_SENDER_EMAIL: ${{ secrets.CONTACT_SENDER_EMAIL }}
-        run: pnpm run build
+          NEXT_PUBLIC_SITE_URL: ${{ vars.NEXT_PUBLIC_SITE_URL || 'https://neelstack.com' }}
+          NEXT_PUBLIC_FORM_ENDPOINT: ${{ vars.NEXT_PUBLIC_FORM_ENDPOINT }}
+          NEXT_PUBLIC_WEB3FORMS_KEY: ${{ vars.NEXT_PUBLIC_WEB3FORMS_KEY }}
+          GOOGLE_SITE_VERIFICATION: ${{ vars.GOOGLE_SITE_VERIFICATION }}
+        run: pnpm run ci-check

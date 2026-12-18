@@ -6,6 +6,7 @@ import { Section } from '@/components/ui/section'
 import { FAQAccordion } from '@/components/ui/faq-accordion'
 import { Breadcrumb } from '@/components/navigation/breadcrumb'
 import { JsonLd } from '@/components/seo/json-ld'
+import { createPageMetadata } from '@/lib/seo'
 import { getSiteUrl } from '@/lib/site-url'
 import { Button } from '@/components/ui/button'
 import {
@@ -39,21 +40,16 @@ import {
   ShieldAlert,
 } from 'lucide-react'
 
-export const metadata: Metadata = {
-  title: 'ToolVines — 320+ Client-Side Developer Tools',
-  openGraph: {
-    title: 'ToolVines — 320+ Browser-Native Developer & Productivity Tools',
-    description: 'High-performance suite of 320+ developer utilities running 100% client-side via Rust WebAssembly. Zero server uploads, zero data retention.',
-    url: `${getSiteUrl()}/products/toolvines`,
-    type: 'website',
-  },
-  twitter: {
-    card: 'summary_large_image',
-    title: 'ToolVines — 320+ Browser-Native Developer & Productivity Tools',
-    description: 'High-performance suite of 320+ developer utilities running 100% client-side via Rust WebAssembly.',
-  },
+export const metadata: Metadata = createPageMetadata({
+  title: 'ToolVines — 320+ Developer Tools',
   description:
-    'ToolVines is NeelStack’s live browser-native productivity platform with 320+ developer utilities running 100% client-side via Rust WebAssembly. Zero server uploads, zero telemetry, instant offline processing.',
+    'Live browser-native productivity suite featuring 320+ developer and utility tools running 100% client-side via Rust WebAssembly with zero retention.',
+  path: '/products/toolvines',
+  ogTitle: 'ToolVines — 320+ Developer Tools | NeelStack',
+  ogDescription:
+    'High-performance suite of 320+ developer utilities running 100% client-side via Rust WebAssembly. Zero server uploads, zero data retention.',
+  twitterDescription:
+    'High-performance suite of 320+ developer utilities running 100% client-side via Rust WebAssembly.',
   keywords: [
     'ToolVines',
     'Browser-native developer tools',
@@ -64,10 +60,7 @@ export const metadata: Metadata = {
     'Zero telemetry tools',
     'NeelStack Products',
   ],
-  alternates: {
-    canonical: '/products/toolvines',
-  },
-}
+})
 
 // 8 Comprehensive Tool Taxonomy Categories (48+ Tools)
 const TOOL_CATEGORIES = [

@@ -6,7 +6,9 @@ import { Button } from '@/components/ui/button'
 import { CopyEmailButton } from '@/components/ui/copy-email-button'
 import { CheckCircle2, AlertCircle, RefreshCw } from 'lucide-react'
 import { useCurrency } from '@/components/providers/currency-provider'
-import { validateQuoteForm, isValidEmail } from '@/lib/validation'
+import { validateQuoteForm, isValidEmail, isValidPhone, isSpamSubmission } from '@/lib/validation'
+import { submitLeadForm } from '@/lib/form-submit'
+import { BotHoneypotField } from '@/components/ui/honeypot-field'
 
 const PROJECT_TYPES = [
   'Custom Software & ERP Development',
@@ -30,7 +32,13 @@ function QuoteFormInner() {
   const [success, setSuccess] = useState(false)
   const [error, setError] = useState<string | null>(null)
   const [fieldErrors, setFieldErrors] = useState<Record<string, string>>({})
+  const [honeypot, setHoneypot] = useState('')
+  const mountedAtRef = useRef<number>(0)
   const { config } = useCurrency()
+
+  useEffect(() => {
+    mountedAtRef.current = Date.now()
+  }, [])
 
   const [formDataState, setFormDataState] = useState({
     firstName: '',
@@ -148,7 +156,12 @@ function QuoteFormInner() {
     setFormDataState((prev) => ({ ...prev, [field]: value }))
 
     if (fieldErrors[field]) {
-      const isFieldNowValid = field === 'email' ? isValidEmail(value) : value.trim().length > 0
+      const isFieldNowValid =
+        field === 'email'
+          ? isValidEmail(value)
+          : field === 'phone'
+            ? !value.trim() || isValidPhone(value)
+            : value.trim().length > 0
       if (isFieldNowValid) {
         setFieldErrors((prev) => {
           const next = { ...prev }
@@ -166,6 +179,11 @@ function QuoteFormInner() {
     e.preventDefault()
     setError(null)
 
+    if (isSpamSubmission(honeypot, mountedAtRef.current)) {
+      setError('Please take a moment to review your project details before submitting.')
+      return
+    }
+
     const validationResult = validateQuoteForm(formDataState)
 
     if (!validationResult.isValid) {
@@ -173,7 +191,7 @@ function QuoteFormInner() {
       const firstErrorField = Object.keys(validationResult.errors)[0]
       setError('Please fill in all mandatory fields highlighted below.')
 
-      const invalidElement = formRef.current?.querySelector<HTMLElement>(`[name="${firstErrorField === 'firstName' ? 'first-name' : firstErrorField === 'lastName' ? 'last-name' : firstErrorField === 'projectType' ? 'project-type' : firstErrorField}"]`)
+      const invalidElement = formRef.current?.querySelector<HTMLElement>(`[name="${firstErrorField}"]`)
       if (invalidElement) {
         invalidElement.focus({ preventScroll: false })
         invalidElement.scrollIntoView({ behavior: 'smooth', block: 'center' })
@@ -190,32 +208,23 @@ function QuoteFormInner() {
       : formDataState.budget || 'Flexible'
 
     try {
-      const response = await fetch('/api/contact', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          type: 'quote',
-          name: `${formDataState.firstName.trim()} ${formDataState.lastName.trim()}`,
-          email: formDataState.email.trim(),
-          company: formDataState.company.trim() || 'Not provided',
-          projectType: formDataState.projectType.trim(),
-          budget: budgetLabel,
-          currency: config.code,
-          timeline: formDataState.timeline || 'Flexible',
-          description: formDataState.description.trim(),
-        }),
+      await submitLeadForm({
+        type: 'quote',
+        name: `${formDataState.firstName.trim()} ${formDataState.lastName.trim()}`,
+        email: formDataState.email.trim(),
+        company: formDataState.company.trim() || 'Not provided',
+        phone: formDataState.phone.trim() || 'Not specified',
+        projectType: formDataState.projectType.trim(),
+        budget: budgetLabel,
+        currency: config.code,
+        timeline: formDataState.timeline || 'Flexible',
+        description: formDataState.description.trim(),
       })
-
-      const data = await response.json().catch(() => ({}))
-
-      if (!response.ok) {
-        throw new Error(data.error || 'Failed to submit quote request.')
-      }
 
       setSuccess(true)
     } catch (err: any) {
       console.error(err)
-      setError(err?.message || 'Failed to submit via API. You can still email us directly at contact@neelstack.com.')
+      setError(err?.message || 'Failed to submit via form. You can still email us directly at contact@neelstack.com.')
     } finally {
       setSubmitting(false)
     }
@@ -249,7 +258,7 @@ function QuoteFormInner() {
         className="rounded-2xl border border-emerald-500/30 bg-emerald-500/10 p-8 text-center space-y-4 shadow-xl backdrop-blur-md outline-none animate-in fade-in zoom-in-95 duration-300"
       >
         <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-emerald-500/20 border border-emerald-500/30">
-          <CheckCircle2 className="h-7 w-7 text-emerald-400" />
+          <CheckCircle2 className="h-7 w-7 text-emerald-600 dark:text-emerald-400" />
         </div>
         <h3 className="font-heading text-xl font-bold text-foreground">Quote Request Received!</h3>
         <p className="text-sm text-muted-foreground max-w-md mx-auto leading-relaxed">
@@ -395,12 +404,19 @@ function QuoteFormInner() {
                   id="q-company"
                   name="company"
                   type="text"
+                  aria-invalid={!!fieldErrors.company}
                   value={formDataState.company}
                   onChange={(e) => handleFieldChange('company', e.target.value)}
                   autoComplete="organization"
                   placeholder="e.g. Acme Tech Solutions"
                   className={getInputClass('company')}
                 />
+                {fieldErrors.company && (
+                  <p className="text-xs text-red-500 font-medium flex items-center gap-1.5 mt-1.5 animate-in fade-in duration-200">
+                    <AlertCircle className="h-3.5 w-3.5 shrink-0" />
+                    <span>{fieldErrors.company}</span>
+                  </p>
+                )}
               </div>
               <div>
                 <label htmlFor="q-phone" className="block text-sm font-medium text-foreground mb-1.5">
@@ -410,12 +426,19 @@ function QuoteFormInner() {
                   id="q-phone"
                   name="phone"
                   type="tel"
+                  aria-invalid={!!fieldErrors.phone}
                   value={formDataState.phone}
                   onChange={(e) => handleFieldChange('phone', e.target.value)}
                   autoComplete="tel"
                   placeholder="e.g. +1 (555) 019-2834"
                   className={getInputClass('phone')}
                 />
+                {fieldErrors.phone && (
+                  <p className="text-xs text-red-500 font-medium flex items-center gap-1.5 mt-1.5 animate-in fade-in duration-200">
+                    <AlertCircle className="h-3.5 w-3.5 shrink-0" />
+                    <span>{fieldErrors.phone}</span>
+                  </p>
+                )}
               </div>
             </div>
           </div>
@@ -516,6 +539,8 @@ function QuoteFormInner() {
             </div>
           </div>
         </fieldset>
+
+        <BotHoneypotField value={honeypot} onChange={setHoneypot} id="q-company-website" />
 
         {/* SLA Guarantee callout */}
         <div className="flex items-center gap-3 rounded-xl border border-emerald-500/30 bg-emerald-500/10 px-4 py-3 text-xs sm:text-sm text-emerald-400 font-medium">

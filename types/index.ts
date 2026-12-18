@@ -80,6 +80,8 @@ export interface ServiceKeyCapability {
 export interface Service {
   id: string
   name: string
+  /** Optional concise <= 24 char service name for matrix SEO titles */
+  shortName?: string
   description: string
   icon: LucideIcon
   color: string
@@ -114,6 +116,8 @@ export interface Service {
 export interface Industry {
   id: string
   name: string
+  /** Optional concise <= 20 char industry name for matrix SEO titles */
+  shortName?: string
   description: string
   icon: LucideIcon
   color: string
@@ -168,6 +172,8 @@ export interface BlogPost {
   id: string
   slug: string
   title: string
+  /** Concise <= 48 char SERP title so rendered <title> stays <= 60 chars */
+  seoTitle?: string
   excerpt: string
   content?: string
   category: string
@@ -178,6 +184,7 @@ export interface BlogPost {
   image?: string
   href: string
   featured?: boolean
+  relatedLinks?: Array<{ label: string; href: string }>
 }
 
 export interface BlogAuthor {

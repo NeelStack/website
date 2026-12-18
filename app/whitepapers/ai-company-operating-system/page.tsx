@@ -30,12 +30,14 @@ import { Container } from '@/components/ui/container'
 import { Button } from '@/components/ui/button'
 import { Breadcrumb } from '@/components/navigation/breadcrumb'
 import { JsonLd } from '@/components/seo/json-ld'
+import { createPageMetadata } from '@/lib/seo'
 import { getSiteUrl } from '@/lib/site-url'
 
-export const metadata: Metadata = {
-  title: 'The AI Company Operating System — Strategic Architectural Charter | NeelStack India',
+export const metadata: Metadata = createPageMetadata({
+  title: 'AI Company Operating System Charter',
   description:
-    'A Strategic Architectural Charter for Next-Generation Autonomous Technology Enterprises. We build enterprise AI solutions across LLMs, RAG, autonomous multi-agent systems, LangChain, LangGraph, and Model Context Protocol (MCP).',
+    'Architectural charter for autonomous enterprise systems built on LLMs, GraphRAG, multi-agent orchestration, LangGraph, and Model Context Protocol.',
+  path: '/whitepapers/ai-company-operating-system',
   keywords: [
     'AI Company Operating System',
     'Enterprise AI Solutions',
@@ -43,23 +45,20 @@ export const metadata: Metadata = {
     'Autonomous Multi-Agent Architecture',
     'LangChain LangGraph MCP',
     'NeelStack Whitepaper',
-    'Shyam Chaurasiya',
+    'Shyam Sundar Chaurasiya',
     'Autonomous Multi-Agent Architecture',
     'Model Context Protocol',
     'DhruvaOS',
     'Enterprise AI Agents India',
   ],
-  alternates: {
-    canonical: '/whitepapers/ai-company-operating-system',
-  },
-  openGraph: {
-    title: 'The AI Company Operating System — Strategic Architectural Charter | NeelStack Solutions',
-    description:
-      'A Strategic Architectural Charter for Next-Generation Autonomous Technology Enterprises. Authored by Founder & CEO Shyam Chaurasiya with NeelStack AI Engineering & Research Lab.',
-    type: 'article',
-    url: `${getSiteUrl()}/whitepapers/ai-company-operating-system`,
-  },
-}
+  ogTitle: 'The AI Company Operating System — Strategic Architectural Charter | NeelStack Solutions',
+  ogDescription:
+    'A Strategic Architectural Charter for Next-Generation Autonomous Technology Enterprises. Authored by Founder & CEO Shyam Sundar Chaurasiya with NeelStack AI Engineering & Research Lab.',
+  ogType: 'article',
+  publishedTime: '2026-09-01',
+  modifiedTime: '2026-12-17',
+  authors: ['Shyam Sundar Chaurasiya'],
+})
 
 export default function AiCompanyOperatingSystemWhitepaperPage() {
   return (
@@ -75,7 +74,7 @@ export default function AiCompanyOperatingSystemWhitepaperPage() {
           author: [
             {
               '@type': 'Person',
-              name: 'Shyam Chaurasiya',
+              name: 'Shyam Sundar Chaurasiya',
               jobTitle: 'Founder & CEO',
             },
             {
@@ -89,7 +88,7 @@ export default function AiCompanyOperatingSystemWhitepaperPage() {
             url: getSiteUrl(),
           },
           datePublished: '2026-09-01',
-          dateModified: '2026-09-18',
+          dateModified: '2026-12-17',
         }}
       />
 
@@ -140,7 +139,7 @@ export default function AiCompanyOperatingSystemWhitepaperPage() {
               </div>
               <div>
                 <p className="text-[10px] font-mono uppercase tracking-wider text-muted-foreground">Founder &amp; CEO</p>
-                <p className="text-xs font-bold text-foreground mt-0.5">Shyam Chaurasiya</p>
+                <p className="text-xs font-bold text-foreground mt-0.5">Shyam Sundar Chaurasiya</p>
                 <p className="text-[11px] text-muted-foreground">Accountable Human Decision-Maker</p>
               </div>
               <div>
@@ -208,7 +207,7 @@ export default function AiCompanyOperatingSystemWhitepaperPage() {
                   <span className="text-[10px] font-bold uppercase tracking-wider text-purple-500">Engine 2</span>
                   <h3 className="text-base font-bold text-foreground">DhruvaOS</h3>
                   <p className="text-xs text-muted-foreground leading-relaxed">
-                    Unified School Operating System (Beta live · full launch 14 November 2026), engineered as a multi-tenant B2B SaaS platform and active proving ground for multi-agent coordination.
+                    Unified School Operating System (Active Beta · Institutional Pilot Onboarding), engineered as a multi-tenant B2B SaaS platform and active proving ground for multi-agent coordination.
                   </p>
                 </div>
                 <div className="p-5 rounded-2xl border border-cyan-500/30 bg-cyan-500/5 space-y-2">
@@ -317,14 +316,18 @@ export default function AiCompanyOperatingSystemWhitepaperPage() {
               </p>
               
               <div className="p-5 rounded-2xl border border-border bg-card/90 space-y-3 not-prose my-6 font-mono text-xs">
-                <p className="text-primary font-bold uppercase tracking-wider">{"// Multi-Agent Analytical Validation Protocol"}</p>
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <p className="text-primary font-bold uppercase tracking-wider">{"// Illustrative Simulation Example (Hypothetical Architecture Walkthrough)"}</p>
+                  <span className="rounded bg-amber-500/10 border border-amber-500/25 px-2 py-0.5 text-[10px] text-amber-600 dark:text-amber-400">
+                    Hypothetical Scenario
+                  </span>
+                </div>
                 <div className="space-y-2 text-muted-foreground">
-                  <p><strong className="text-foreground">Architecture Agent:</strong> Foundation is modular and containerized; 3-week pilot delivery is feasible with current Next.js/Turborepo stack.</p>
-                  <p><strong className="text-foreground">Commercial Pipeline Agent:</strong> Validated demand from enterprise pipeline prospects representing immediate pilot conversion potential.</p>
-                  <p><strong className="text-foreground">Market Strategy Agent:</strong> Competitive density in target segment is elevated; acquisition cost will experience upward pressure.</p>
-                  <p><strong className="text-foreground">Financial Modeling Agent:</strong> Reserve capital is healthy, but immediate unhedged hiring would contract runway buffer from 18 to 11 months.</p>
-                  <p><strong className="text-foreground">Operations Agent:</strong> Current core engineering bandwidth is 89% allocated toward flagship DhruvaOS milestone commitments.</p>
-                  <p className="text-emerald-500 font-bold"><strong className="text-foreground">Synthesized Recommendation:</strong> RECOMMENDATION: DEFER GENERAL HIRING. Execute paid pilot contracts utilizing existing modular infrastructure and contract talent pods before expanding fixed overhead.</p>
+                  <p><strong className="text-foreground">Architecture Agent:</strong> Core platform schema is modular and containerized; an isolated education pilot module can share identity, audit logs, and RBAC primitives.</p>
+                  <p><strong className="text-foreground">Delivery Risk Agent:</strong> Splitting QA attention across an unvalidated second sector before current Education ERP verification is signed off increases regression risk.</p>
+                  <p><strong className="text-foreground">Resource Governance Agent:</strong> Fixed payroll commitments should remain conservative until pilot onboarding feedback and commercial service milestones confirm repeatable demand.</p>
+                  <p><strong className="text-foreground">Operations Agent:</strong> Engineering priority should remain anchored on completing core DhruvaOS QA while funding R&amp;D responsibly via scoped engineering contracts.</p>
+                  <p className="text-emerald-600 dark:text-emerald-400 font-bold"><strong className="text-foreground">Synthesized Recommendation:</strong> DEFER HORIZONTAL EXPANSION. Complete EducationOS QA, validate initial school pilots, and retain vertical extensions strictly inside the planned modular roadmap.</p>
                 </div>
               </div>
               <p className="text-sm font-semibold text-foreground">
@@ -367,7 +370,7 @@ export default function AiCompanyOperatingSystemWhitepaperPage() {
                 ].map((item) => (
                   <div key={item.level} className="p-4 rounded-xl border border-border bg-card/70 space-y-1.5">
                     <span className="text-[10px] font-mono font-bold uppercase text-primary">{item.level}</span>
-                    <h4 className="text-sm font-bold text-foreground">{item.title}</h4>
+                    <h3 className="text-sm font-bold text-foreground">{item.title}</h3>
                     <p className="text-xs text-muted-foreground leading-relaxed">{item.desc}</p>
                   </div>
                 ))}
@@ -411,17 +414,17 @@ export default function AiCompanyOperatingSystemWhitepaperPage() {
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 not-prose my-6">
                 <div className="p-5 rounded-2xl border border-purple-500/30 bg-purple-500/10 space-y-1">
                   <span className="text-3xl font-black text-purple-500">80%</span>
-                  <h4 className="text-sm font-bold text-foreground">DhruvaOS Platform</h4>
+                  <h3 className="text-sm font-bold text-foreground">DhruvaOS Platform</h3>
                   <p className="text-xs text-muted-foreground">Primary product focus. Unified School Operating System, recurring SaaS revenue, and our living AI laboratory.</p>
                 </div>
                 <div className="p-5 rounded-2xl border border-blue-500/30 bg-blue-500/10 space-y-1">
                   <span className="text-3xl font-black text-blue-500">15%</span>
-                  <h4 className="text-sm font-bold text-foreground">NeelStack Services &amp; AI Infra</h4>
+                  <h3 className="text-sm font-bold text-foreground">NeelStack Services &amp; AI Infra</h3>
                   <p className="text-xs text-muted-foreground">High-velocity enterprise software delivery, custom agent development, and reusable multi-agent architecture.</p>
                 </div>
                 <div className="p-5 rounded-2xl border border-cyan-500/30 bg-cyan-500/10 space-y-1">
                   <span className="text-3xl font-black text-cyan-500">5%</span>
-                  <h4 className="text-sm font-bold text-foreground">ToolVines Platform</h4>
+                  <h3 className="text-sm font-bold text-foreground">ToolVines Platform</h3>
                   <p className="text-xs text-muted-foreground">Zero-retention browser utilities, organic top-of-funnel discovery, and rapid developer tooling experiments.</p>
                 </div>
               </div>
@@ -453,15 +456,15 @@ export default function AiCompanyOperatingSystemWhitepaperPage() {
                     desc: 'Deployment of full synchronized C-suite executive councils, multi-tenant agent execution networks, and enterprise compliance certifications.',
                   },
                   {
-                    stage: 'Horizon 4 (2030+)',
-                    title: 'Global Enterprise Infrastructure',
-                    desc: 'Worldwide platform enabling thousands of enterprises to create, operate, and scale autonomously with coordinated AI workforces.',
+                    stage: 'Horizon 4 (2029–2030 Roadmap)',
+                    title: 'Modular Business & Institutional Ecosystem',
+                    desc: 'Disciplined expansion of validated platform primitives and tenant AI workflows into adjacent business and institutional software verticals.',
                   },
                 ].map((item) => (
                   <div key={item.stage} className="p-4 rounded-xl border border-border/70 bg-card/60 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                     <div>
                       <span className="text-xs font-bold text-primary">{item.stage}</span>
-                      <h4 className="text-sm font-bold text-foreground">{item.title}</h4>
+                      <h3 className="text-sm font-bold text-foreground">{item.title}</h3>
                       <p className="text-xs text-muted-foreground mt-0.5">{item.desc}</p>
                     </div>
                   </div>

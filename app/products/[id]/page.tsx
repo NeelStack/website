@@ -5,6 +5,8 @@ interface PageProps {
   params: Promise<{ id: string }>
 }
 
+export const dynamicParams = false
+
 const ALIAS_MAP: Record<string, string> = {
   'naukari-mitra': '/products',
   'naukarimitra': '/products',

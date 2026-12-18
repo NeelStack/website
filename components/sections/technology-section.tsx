@@ -1,8 +1,5 @@
-'use client'
-
-import { motion } from 'framer-motion'
 import { Container } from '@/components/ui/container'
-import { Laptop, Server, Cloud, Bot, Cpu, Database, CheckCircle2 } from 'lucide-react'
+import { Laptop, Server, Cloud, Bot } from 'lucide-react'
 
 const TECH_LAYERS = [
   {
@@ -33,7 +30,7 @@ const TECH_LAYERS = [
     badge: 'Scale & Resilience',
     icon: Cloud,
     technologies: ['AWS', 'GCP', 'Azure', 'Docker', 'Kubernetes', 'Terraform IaC', 'CI/CD'],
-    capabilities: 'Multi-region redundancy, automated deployment pipelines, and 24/7 uptime.',
+    capabilities: 'Multi-AZ deployment patterns, automated CI/CD pipelines, and monitored availability.',
     accent: 'text-amber-500 dark:text-amber-400',
     iconBg: 'bg-amber-500/10 border-amber-500/30 text-amber-500 dark:text-amber-400',
     borderHover: 'hover:border-amber-500/50',
@@ -56,70 +53,27 @@ export function TechnologySection() {
     <section id="technologies" className="py-10 sm:py-14 md:py-16 lg:py-20 relative overflow-hidden bg-transparent border-t border-border/60">
       <Container className="space-y-8 sm:space-y-12 relative z-10">
         {/* Section Header */}
-        <motion.div
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, margin: '-60px' }}
-          variants={{
-            hidden: {},
-            visible: { transition: { staggerChildren: 0.1 } },
-          }}
-          className="text-center max-w-3xl mx-auto space-y-3 sm:space-y-4"
-        >
-          <motion.span
-            variants={{
-              hidden: { opacity: 0, y: 10 },
-              visible: {
-                opacity: 1,
-                y: 0,
-                transition: { duration: 0.5, ease: [0.22, 1, 0.36, 1] },
-              },
-            }}
-            className="inline-block text-xs font-bold text-primary uppercase tracking-widest bg-primary/10 px-3.5 py-1 rounded-full border border-primary/25"
-          >
+        <div className="text-center max-w-3xl mx-auto space-y-3 sm:space-y-4">
+          <span className="inline-block text-xs font-bold text-primary uppercase tracking-widest bg-primary/10 px-3.5 py-1 rounded-full border border-primary/25">
             Technology Architecture
-          </motion.span>
+          </span>
 
-          <motion.h2
-            variants={{
-              hidden: { opacity: 0, y: 16 },
-              visible: {
-                opacity: 1,
-                y: 0,
-                transition: { duration: 0.6, ease: [0.22, 1, 0.36, 1] },
-              },
-            }}
-            className="text-3xl sm:text-4xl md:text-5xl font-heading font-extrabold text-foreground tracking-tight text-balance"
-          >
+          <h2 className="text-3xl sm:text-4xl md:text-5xl font-heading font-bold text-foreground tracking-tight text-balance">
             Modern Stack. Enterprise Architecture.
-          </motion.h2>
+          </h2>
 
-          <motion.p
-            variants={{
-              hidden: { opacity: 0, y: 12 },
-              visible: {
-                opacity: 1,
-                y: 0,
-                transition: { duration: 0.5, ease: [0.22, 1, 0.36, 1] },
-              },
-            }}
-            className="text-sm sm:text-base text-muted-foreground leading-relaxed max-w-2xl mx-auto"
-          >
+          <p className="text-sm sm:text-base text-muted-foreground leading-relaxed max-w-2xl mx-auto">
             We select battle-tested, modern tools tailored to performance, maintainability, and scale.
-          </motion.p>
-        </motion.div>
+          </p>
+        </div>
 
         {/* 4 Connected Technology Layers in 2x2 Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6 max-w-5xl mx-auto">
-          {TECH_LAYERS.map((layer, idx) => {
+          {TECH_LAYERS.map((layer) => {
             const Icon = layer.icon
             return (
-              <motion.div
+              <div
                 key={layer.id}
-                initial={{ opacity: 0, y: 14 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.4, delay: idx * 0.06 }}
                 className="group rounded-2xl border border-border/70 bg-card/70 dark:bg-[#0c1222]/70 hover:bg-card dark:hover:bg-[#0c1222] hover:border-primary/40 backdrop-blur-sm p-5 sm:p-6 space-y-4 transition-all duration-200 shadow-xs hover:shadow-md h-full flex flex-col justify-between"
               >
                 <div className="space-y-3.5">
@@ -130,10 +84,10 @@ export function TechnologySection() {
                         <Icon className="h-5 w-5" />
                       </div>
                       <div>
-                        <span className="text-[10px] font-mono font-bold text-muted-foreground uppercase tracking-wider">
+                        <span className="text-[11px] font-mono font-semibold text-muted-foreground uppercase tracking-wider">
                           {layer.badge}
                         </span>
-                        <h3 className="font-heading text-base font-extrabold text-foreground group-hover:text-primary transition-colors">
+                        <h3 className="font-heading text-base font-bold text-foreground group-hover:text-primary transition-colors">
                           {layer.title}
                         </h3>
                       </div>
@@ -157,7 +111,7 @@ export function TechnologySection() {
                     ))}
                   </div>
                 </div>
-              </motion.div>
+              </div>
             )
           })}
         </div>

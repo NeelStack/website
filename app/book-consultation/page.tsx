@@ -6,27 +6,18 @@ import { Breadcrumb } from '@/components/navigation/breadcrumb'
 import { ConsultationForm } from '@/components/sections/consultation-form'
 import { TrustBarSection } from '@/components/sections/trust-bar-section'
 import { JsonLd } from '@/components/seo/json-ld'
+import { createPageMetadata } from '@/lib/seo'
 import { getSiteUrl } from '@/lib/site-url'
 
-export const metadata: Metadata = {
-  title: 'Book a Strategy & Engineering Consultation',
-  openGraph: {
-    title: 'Book a Strategy & Engineering Consultation | NeelStack',
-    description: 'Schedule a free technical consultation with NeelStack senior engineers to discuss AI workflows, software architecture, and system design.',
-    url: `${getSiteUrl()}/book-consultation`,
-    type: 'website',
-  },
-  twitter: {
-    card: 'summary_large_image',
-    title: 'Book a Strategy & Engineering Consultation | NeelStack',
-    description: 'Schedule a free technical consultation with NeelStack senior engineers to discuss AI workflows, software architecture, and system design.',
-  },
+export const metadata: Metadata = createPageMetadata({
+  title: 'Book Strategy & Engineering Call',
   description:
-    'Schedule a 100% free 20-minute strategy call with NeelStack technical leads. Understand requirements, discuss project goals, and explore the ideal architecture solution.',
-  alternates: {
-    canonical: '/book-consultation',
-  },
-}
+    'Schedule a free 20-minute strategy call with senior engineers to align on requirements, project goals, and the right technical architecture.',
+  path: '/book-consultation',
+  ogTitle: 'Book Strategy & Engineering Call | NeelStack',
+  ogDescription:
+    'Schedule a free technical consultation to discuss AI workflows, software architecture, and system design.',
+})
 
 const CONSULTATION_AGENDA = [
   'In-depth analysis of your business requirements & technical challenges',
@@ -110,7 +101,7 @@ export default function BookConsultationPage() {
                     <span>Google Meet</span>
                   </div>
                   <p className="text-[11px] text-muted-foreground leading-snug">
-                    Direct calendar link sent instantly
+                    Link confirmed in 1 business day
                   </p>
                 </div>
 
@@ -120,7 +111,7 @@ export default function BookConsultationPage() {
                     <span>Global Slots</span>
                   </div>
                   <p className="text-[11px] text-muted-foreground leading-snug">
-                    Mon – Sat (9 AM – 8 PM IST)
+                    Mon – Sat (9 AM – 7 PM IST)
                   </p>
                 </div>
               </div>
@@ -143,7 +134,7 @@ export default function BookConsultationPage() {
               {/* Confidentiality & Verified Entity Badge */}
               <div className="flex items-center gap-2.5 p-3.5 rounded-2xl border border-border/60 bg-muted/30 text-xs text-muted-foreground font-mono">
                 <ShieldCheck className="h-4 w-4 text-primary shrink-0" />
-                <span>100% Confidential Under Mutual NDA &bull; MCA &amp; DPIIT Verified</span>
+                <span>Mutual NDA Available Upon Request &bull; MCA &amp; DPIIT Registered</span>
               </div>
             </div>
 
