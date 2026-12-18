@@ -40,8 +40,9 @@ const DHRUVA_INSTITUTION_TYPES = [
 ]
 
 import { validateContactForm, isValidEmail, isValidPhone, isSpamSubmission } from '@/lib/validation'
-import { submitLeadForm } from '@/lib/form-submit'
+import { buildMailtoUrl, submitLeadForm, type LeadSubmissionResult } from '@/lib/form-submit'
 import { BotHoneypotField } from '@/components/ui/honeypot-field'
+import { LeadSubmissionStatus } from '@/components/ui/lead-submission-status'
 
 function ContactFormInner() {
   const searchParams = useSearchParams()
@@ -51,7 +52,10 @@ function ContactFormInner() {
 
   const [mode, setMode] = useState<'general' | 'dhruvaos'>(isDhruvaParam ? 'dhruvaos' : 'general')
   const [submitting, setSubmitting] = useState(false)
-  const [success, setSuccess] = useState(false)
+  const [submissionState, setSubmissionState] = useState<{
+    mode: LeadSubmissionResult['mode']
+    mailtoUrl?: string
+  } | null>(null)
   const [error, setError] = useState<string | null>(null)
   const [fieldErrors, setFieldErrors] = useState<Record<string, string>>({})
   const [honeypot, setHoneypot] = useState('')
@@ -156,7 +160,7 @@ function ContactFormInner() {
 
   // Auto-scroll to success message when submitted
   useEffect(() => {
-    if (success && successCardRef.current) {
+    if (submissionState && successCardRef.current) {
       const timer = setTimeout(() => {
         const headerOffset = 110
         const elementPosition = successCardRef.current?.getBoundingClientRect().top ?? 0
@@ -170,7 +174,7 @@ function ContactFormInner() {
       }, 60)
       return () => clearTimeout(timer)
     }
-  }, [success])
+  }, [submissionState])
 
   // Auto-scroll to error banner or first invalid field
   useEffect(() => {
@@ -276,8 +280,11 @@ function ContactFormInner() {
     }
 
     try {
-      await submitLeadForm(payload)
-      setSuccess(true)
+      const result = await submitLeadForm(payload)
+      setSubmissionState({
+        mode: result.mode,
+        mailtoUrl: result.mode === 'mailto' ? buildMailtoUrl(payload) : undefined,
+      })
     } catch (err: any) {
       console.error(err)
       setError(err?.message || 'Failed to submit via form. Please email us directly at contact@neelstack.com.')
@@ -304,40 +311,24 @@ function ContactFormInner() {
     } backdrop-blur-sm px-4 py-2.5 text-sm text-foreground transition-all duration-200 focus:outline-none focus:ring-2 focus:bg-card cursor-pointer shadow-sm font-medium hover:border-primary/30`
   }
 
-  if (success) {
+  if (submissionState) {
     return (
-      <div
-        ref={successCardRef}
-        tabIndex={-1}
-        role="status"
-        aria-live="polite"
-        className="rounded-2xl border border-emerald-500/30 bg-emerald-500/10 p-8 text-center space-y-4 shadow-xl backdrop-blur-md outline-none animate-in fade-in zoom-in-95 duration-300"
-      >
-        <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-emerald-500/20 border border-emerald-500/30">
-          <CheckCircle2 className="h-7 w-7 text-emerald-400" />
-        </div>
-        <h3 className="font-heading text-xl font-bold text-foreground">
-          {mode === 'dhruvaos' ? 'DhruvaOS Pilot Application Received!' : 'Message Received!'}
-        </h3>
-        <p className="text-sm text-muted-foreground max-w-md mx-auto leading-relaxed">
-          {mode === 'dhruvaos'
+      <LeadSubmissionStatus
+        cardRef={successCardRef}
+        mode={submissionState.mode}
+        mailtoUrl={submissionState.mailtoUrl}
+        successTitle={mode === 'dhruvaos' ? 'DhruvaOS Pilot Application Received!' : 'Message Received!'}
+        successDescription={
+          mode === 'dhruvaos'
             ? 'Thank you for applying. Our institutional solutions engineering team will review your campus details and reach out within 1 business day with architecture details and pilot onboarding steps.'
-            : 'Thank you for reaching out. We have logged your inquiry and our team will review the details and get back to you within 1 business day.'}
-        </p>
-        <div className="pt-2">
-          <Button
-            type="button"
-            variant="outline"
-            size="sm"
-            onClick={() => {
-              setSuccess(false)
-              focusFirstInput()
-            }}
-          >
-            {mode === 'dhruvaos' ? 'Submit another application' : 'Send another message'}
-          </Button>
-        </div>
-      </div>
+            : 'Thank you for reaching out. We have logged your inquiry and our team will review the details and get back to you within 1 business day.'
+        }
+        resetLabel={mode === 'dhruvaos' ? 'Submit another application' : 'Send another message'}
+        onReset={() => {
+          setSubmissionState(null)
+          focusFirstInput()
+        }}
+      />
     )
   }
 

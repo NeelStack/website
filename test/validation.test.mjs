@@ -9,6 +9,7 @@ import {
   validateContactForm,
   validateConsultationForm,
   validateQuoteForm,
+  validateLeadSubmissionPayload,
 } from '../lib/validation.ts'
 
 describe('Email & Phone Validation Helpers', () => {
@@ -175,5 +176,28 @@ describe('Quote Form Validation', () => {
     assert.ok(result.errors.company)
     assert.ok(result.errors.phone)
     assert.ok(result.errors.description)
+  })
+})
+
+describe('Normalized Lead Payload Server Validation', () => {
+  it('accepts valid general inquiry payloads with optional sentinel strings', () => {
+    const res = validateLeadSubmissionPayload({
+      type: 'general',
+      name: 'Riya Verma',
+      email: 'riya@acme.co.in',
+      company: 'Not provided',
+      phone: 'Not provided',
+      service: 'AI Systems, RAG & Autonomous Agents',
+      message: 'We need an internal knowledge assistant for 120 support agents.',
+    })
+    assert.equal(res.isValid, true)
+  })
+
+  it('rejects newsletter payloads with disposable or typo emails', () => {
+    const res = validateLeadSubmissionPayload({
+      type: 'newsletter',
+      email: 'spammer@yopmail.com',
+    })
+    assert.equal(res.isValid, false)
   })
 })

@@ -4,15 +4,19 @@ import React, { useState, useRef, useEffect, Suspense } from 'react'
 import { useSearchParams } from 'next/navigation'
 import { Button } from '@/components/ui/button'
 import { CopyEmailButton } from '@/components/ui/copy-email-button'
-import { CheckCircle2, AlertCircle, RefreshCw } from 'lucide-react'
+import { AlertCircle, RefreshCw } from 'lucide-react'
 import { validateConsultationForm, isValidEmail, isValidPhone, isSpamSubmission } from '@/lib/validation'
-import { submitLeadForm } from '@/lib/form-submit'
+import { buildMailtoUrl, submitLeadForm, type LeadSubmissionResult } from '@/lib/form-submit'
 import { BotHoneypotField } from '@/components/ui/honeypot-field'
+import { LeadSubmissionStatus } from '@/components/ui/lead-submission-status'
 
 function ConsultationFormInner() {
   const searchParams = useSearchParams()
   const [submitting, setSubmitting] = useState(false)
-  const [success, setSuccess] = useState(false)
+  const [submissionState, setSubmissionState] = useState<{
+    mode: LeadSubmissionResult['mode']
+    mailtoUrl?: string
+  } | null>(null)
   const [error, setError] = useState<string | null>(null)
   const [fieldErrors, setFieldErrors] = useState<Record<string, string>>({})
   const [honeypot, setHoneypot] = useState('')
@@ -70,7 +74,7 @@ function ConsultationFormInner() {
 
   // Auto-scroll to success message when submitted
   useEffect(() => {
-    if (success && successCardRef.current) {
+    if (submissionState && successCardRef.current) {
       const timer = setTimeout(() => {
         const headerOffset = 110
         const elementPosition = successCardRef.current?.getBoundingClientRect().top ?? 0
@@ -84,7 +88,7 @@ function ConsultationFormInner() {
       }, 60)
       return () => clearTimeout(timer)
     }
-  }, [success])
+  }, [submissionState])
 
   // Auto-scroll to error banner or first invalid field
   useEffect(() => {
@@ -143,16 +147,20 @@ function ConsultationFormInner() {
     setSubmitting(true)
     setFieldErrors({})
 
-    try {
-      await submitLeadForm({
-        type: 'consultation',
-        name: `${formDataState.firstName.trim()} ${formDataState.lastName.trim()}`,
-        email: formDataState.email.trim(),
-        phone: formDataState.phone.trim() || 'Not provided',
-        topic: formDataState.topic.trim(),
-      })
+    const payload = {
+      type: 'consultation',
+      name: `${formDataState.firstName.trim()} ${formDataState.lastName.trim()}`,
+      email: formDataState.email.trim(),
+      phone: formDataState.phone.trim() || 'Not provided',
+      topic: formDataState.topic.trim(),
+    }
 
-      setSuccess(true)
+    try {
+      const result = await submitLeadForm(payload)
+      setSubmissionState({
+        mode: result.mode,
+        mailtoUrl: result.mode === 'mailto' ? buildMailtoUrl(payload) : undefined,
+      })
     } catch (err: any) {
       console.error(err)
       setError(err?.message || 'Failed to submit via form. You can still email us directly at contact@neelstack.com.')
@@ -170,45 +178,35 @@ function ConsultationFormInner() {
     } backdrop-blur-sm px-4 py-2.5 text-sm text-foreground placeholder:text-muted-foreground/50 transition-all duration-200 focus:outline-none focus:ring-2 focus:bg-card shadow-sm hover:border-primary/30`
   }
 
-  if (success) {
+  if (submissionState) {
     return (
-      <div
-        ref={successCardRef}
-        tabIndex={-1}
-        role="status"
-        aria-live="polite"
-        className="rounded-2xl border border-emerald-500/30 bg-emerald-500/10 p-8 text-center space-y-4 shadow-xl backdrop-blur-md outline-none animate-in fade-in zoom-in-95 duration-300"
-      >
-        <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-emerald-500/20 border border-emerald-500/30">
-          <CheckCircle2 className="h-7 w-7 text-emerald-600 dark:text-emerald-400" />
-        </div>
-        <h3 className="font-heading text-xl font-bold text-foreground">Consultation Requested!</h3>
-        <p className="text-sm text-muted-foreground max-w-md mx-auto leading-relaxed">
-          Your request has been received. Our team will review the topic and reach out to you within 1 business day to confirm a time slot.
-        </p>
-        <div className="pt-2">
-          <Button
-            type="button"
-            variant="outline"
-            size="sm"
-            onClick={() => {
-              setSuccess(false)
-              setFormDataState({
-                firstName: '',
-                lastName: '',
-                email: '',
-                phone: '',
-                topic: '',
-              })
-              setTimeout(() => {
-                firstInputRef.current?.focus({ preventScroll: true })
-              }, 100)
-            }}
-          >
-            Book another session
-          </Button>
-        </div>
-      </div>
+      <LeadSubmissionStatus
+        cardRef={successCardRef}
+        mode={submissionState.mode}
+        mailtoUrl={submissionState.mailtoUrl}
+        successTitle="Consultation Requested!"
+        successDescription="Your request has been received. Our team will review the topic and reach out to you within 1 business day to confirm a time slot."
+        resetLabel="Book another session"
+        onEditDraft={() => {
+          setSubmissionState(null)
+          setTimeout(() => {
+            firstInputRef.current?.focus({ preventScroll: true })
+          }, 100)
+        }}
+        onReset={() => {
+          setSubmissionState(null)
+          setFormDataState({
+            firstName: '',
+            lastName: '',
+            email: '',
+            phone: '',
+            topic: '',
+          })
+          setTimeout(() => {
+            firstInputRef.current?.focus({ preventScroll: true })
+          }, 100)
+        }}
+      />
     )
   }
 

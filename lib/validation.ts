@@ -351,3 +351,104 @@ export function validateQuoteForm(data: QuoteValidationInput): {
     errors,
   }
 }
+
+const VALID_LEAD_TYPES = new Set(['general', 'dhruvaos', 'quote', 'consultation', 'newsletter'])
+const OPTIONAL_SENTINELS = new Set(['not provided', 'not specified'])
+
+function normalizeOptionalString(value: unknown): string {
+  const str = typeof value === 'string' ? value.trim() : ''
+  return OPTIONAL_SENTINELS.has(str.toLowerCase()) ? '' : str
+}
+
+/**
+ * Validates normalized lead-form JSON payloads sent to backend endpoints.
+ * Reuses the exact client validation rules so bots cannot bypass UI checks.
+ */
+export function validateLeadSubmissionPayload(raw: Record<string, unknown>): {
+  isValid: boolean
+  error?: string
+} {
+  const type = typeof raw.type === 'string' ? raw.type.trim() : ''
+  if (!VALID_LEAD_TYPES.has(type)) {
+    return { isValid: false, error: 'Unsupported inquiry type specified.' }
+  }
+
+  const email = typeof raw.email === 'string' ? raw.email.trim() : ''
+  const emailError = getEmailValidationError(email)
+  if (emailError) {
+    return { isValid: false, error: emailError }
+  }
+
+  if (type === 'newsletter') {
+    return { isValid: true }
+  }
+
+  const name = typeof raw.name === 'string' ? raw.name.trim() : ''
+  const nameError = getPersonNameError(name, 'Full name')
+  if (nameError) {
+    return { isValid: false, error: nameError }
+  }
+
+  const company = normalizeOptionalString(raw.company)
+  const companyError = getOrganizationNameError(company, 'Company or organization name', false)
+  if (companyError) {
+    return { isValid: false, error: companyError }
+  }
+
+  const phone = normalizeOptionalString(raw.phone)
+  if (phone && !isValidPhone(phone)) {
+    return { isValid: false, error: 'Please enter a valid phone number.' }
+  }
+
+  if (type === 'general') {
+    const service = typeof raw.service === 'string' ? raw.service.trim() : ''
+    if (!service || service.length > 200) {
+      return { isValid: false, error: 'Please select a valid service or requirement.' }
+    }
+    const msgError = getDetailsTextError(
+      typeof raw.message === 'string' ? raw.message : '',
+      'Please describe your project, timeline, or inquiries.'
+    )
+    if (msgError) return { isValid: false, error: msgError }
+  } else if (type === 'dhruvaos') {
+    const instError = getOrganizationNameError(
+      typeof raw.institutionName === 'string' ? raw.institutionName : '',
+      'School / College / Institution name',
+      true
+    )
+    if (instError) return { isValid: false, error: instError }
+
+    const city = normalizeOptionalString(raw.city)
+    if (!city || city.split(/\s+/).some((token) => isLikelyKeyboardMashToken(token))) {
+      return { isValid: false, error: 'Please enter a valid campus city or location.' }
+    }
+
+    if (!phone) {
+      return { isValid: false, error: 'Phone / WhatsApp number is required for institutional coordination.' }
+    }
+
+    const msgError = getDetailsTextError(
+      typeof raw.message === 'string' ? raw.message : '',
+      'Please provide campus requirements, current software, or migration questions.'
+    )
+    if (msgError) return { isValid: false, error: msgError }
+  } else if (type === 'quote') {
+    const projectType = typeof raw.projectType === 'string' ? raw.projectType.trim() : ''
+    if (!projectType || projectType.length > 200) {
+      return { isValid: false, error: 'Please select a primary project type.' }
+    }
+    const descError = getDetailsTextError(
+      typeof raw.description === 'string' ? raw.description : '',
+      'Please provide an overview of your project requirements.'
+    )
+    if (descError) return { isValid: false, error: descError }
+  } else if (type === 'consultation') {
+    const topicError = getDetailsTextError(
+      typeof raw.topic === 'string' ? raw.topic : '',
+      'Please provide details on what you want to discuss.'
+    )
+    if (topicError) return { isValid: false, error: topicError }
+  }
+
+  return { isValid: true }
+}
