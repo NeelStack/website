@@ -157,7 +157,7 @@ export function NeelStackLogo({
     >
       <LogoMark size={size} variant={variant} />
 
-      <div className="flex flex-col justify-center">
+      <div className="flex flex-col justify-center" aria-hidden="true">
         <div className="flex items-center gap-2">
           {/* Stylish Symmetrical Brand Wordmark */}
           <span className={cn('font-sans font-bold tracking-[-0.03em] leading-none', textSize)}>

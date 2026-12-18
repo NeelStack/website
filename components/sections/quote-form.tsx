@@ -7,6 +7,7 @@ import { CopyEmailButton } from '@/components/ui/copy-email-button'
 import { CheckCircle2, AlertCircle, RefreshCw } from 'lucide-react'
 import { useCurrency } from '@/components/providers/currency-provider'
 import { validateQuoteForm, isValidEmail } from '@/lib/validation'
+import { submitLeadForm } from '@/lib/form-submit'
 
 const PROJECT_TYPES = [
   'Custom Software & ERP Development',
@@ -173,7 +174,7 @@ function QuoteFormInner() {
       const firstErrorField = Object.keys(validationResult.errors)[0]
       setError('Please fill in all mandatory fields highlighted below.')
 
-      const invalidElement = formRef.current?.querySelector<HTMLElement>(`[name="${firstErrorField === 'firstName' ? 'first-name' : firstErrorField === 'lastName' ? 'last-name' : firstErrorField === 'projectType' ? 'project-type' : firstErrorField}"]`)
+      const invalidElement = formRef.current?.querySelector<HTMLElement>(`[name="${firstErrorField}"]`)
       if (invalidElement) {
         invalidElement.focus({ preventScroll: false })
         invalidElement.scrollIntoView({ behavior: 'smooth', block: 'center' })
@@ -190,32 +191,23 @@ function QuoteFormInner() {
       : formDataState.budget || 'Flexible'
 
     try {
-      const response = await fetch('/api/contact', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          type: 'quote',
-          name: `${formDataState.firstName.trim()} ${formDataState.lastName.trim()}`,
-          email: formDataState.email.trim(),
-          company: formDataState.company.trim() || 'Not provided',
-          projectType: formDataState.projectType.trim(),
-          budget: budgetLabel,
-          currency: config.code,
-          timeline: formDataState.timeline || 'Flexible',
-          description: formDataState.description.trim(),
-        }),
+      await submitLeadForm({
+        type: 'quote',
+        name: `${formDataState.firstName.trim()} ${formDataState.lastName.trim()}`,
+        email: formDataState.email.trim(),
+        company: formDataState.company.trim() || 'Not provided',
+        phone: formDataState.phone.trim() || 'Not specified',
+        projectType: formDataState.projectType.trim(),
+        budget: budgetLabel,
+        currency: config.code,
+        timeline: formDataState.timeline || 'Flexible',
+        description: formDataState.description.trim(),
       })
-
-      const data = await response.json().catch(() => ({}))
-
-      if (!response.ok) {
-        throw new Error(data.error || 'Failed to submit quote request.')
-      }
 
       setSuccess(true)
     } catch (err: any) {
       console.error(err)
-      setError(err?.message || 'Failed to submit via API. You can still email us directly at contact@neelstack.com.')
+      setError(err?.message || 'Failed to submit via form. You can still email us directly at contact@neelstack.com.')
     } finally {
       setSubmitting(false)
     }
@@ -249,7 +241,7 @@ function QuoteFormInner() {
         className="rounded-2xl border border-emerald-500/30 bg-emerald-500/10 p-8 text-center space-y-4 shadow-xl backdrop-blur-md outline-none animate-in fade-in zoom-in-95 duration-300"
       >
         <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-emerald-500/20 border border-emerald-500/30">
-          <CheckCircle2 className="h-7 w-7 text-emerald-400" />
+          <CheckCircle2 className="h-7 w-7 text-emerald-600 dark:text-emerald-400" />
         </div>
         <h3 className="font-heading text-xl font-bold text-foreground">Quote Request Received!</h3>
         <p className="text-sm text-muted-foreground max-w-md mx-auto leading-relaxed">

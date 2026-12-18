@@ -3,9 +3,9 @@ export const SITE_CONFIG = {
   shortName: 'NeelStack',
   fullName: 'NeelStack Solutions Private Limited',
   legalName: 'NeelStack Solutions Private Limited',
-  tagline: 'AI Engineering, LLM Integration & Custom Software Development',
+  tagline: 'Technology. Products. Intelligence.',
   description:
-    'NeelStack Solutions builds AI-powered products, LLM/RAG pipelines, autonomous AI agents, chatbot integrations, and custom enterprise software for modern businesses.',
+    'NeelStack Solutions is an Indian technology and product innovation company building proprietary platforms (DhruvaOS, ToolVines), enterprise AI & software engineering, AI data operations, and IT talent solutions.',
   url: 'https://neelstack.com',
   email: {
     general: 'contact@neelstack.com',

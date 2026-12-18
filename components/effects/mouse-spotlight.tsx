@@ -13,6 +13,7 @@ export function MouseSpotlight() {
     let animationFrameId: number | null = null
 
     const handlePointerMove = (e: PointerEvent) => {
+      if (e.pointerType === 'touch') return
       if (animationFrameId !== null) return
 
       animationFrameId = window.requestAnimationFrame(() => {

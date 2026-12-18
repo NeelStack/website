@@ -11,11 +11,14 @@ import { BlogShare } from '@/components/ui/blog-share'
 import { CTASection } from '@/components/ui/cta-section'
 import { JsonLd } from '@/components/seo/json-ld'
 import { BLOG_POSTS } from '@/constants/blog'
+import { buildBreadcrumbJsonLd, createPageMetadata, toIsoDate } from '@/lib/seo'
 import { getSiteUrl } from '@/lib/site-url'
 
 interface PageProps {
   params: Promise<{ slug: string }>
 }
+
+export const dynamicParams = false
 
 // ─────────────────────────────────────────────
 // Dynamic SEO Metadata Generation
@@ -32,39 +35,21 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     }
   }
 
-  const postUrl = `${getSiteUrl()}/blog/${post.slug}`
+  const metaTitle = post.seoTitle ?? post.title
 
-  return {
-    title: post.title,
+  return createPageMetadata({
+    title: metaTitle,
     description: post.excerpt,
+    path: `/blog/${post.slug}`,
     keywords: post.tags,
-    alternates: {
-      canonical: `/blog/${post.slug}`,
-    },
-    openGraph: {
-      title: `${post.title} | NeelStack`,
-      description: post.excerpt,
-      type: 'article',
-      url: postUrl,
-      publishedTime: post.publishedAt,
-      authors: [post.author.name],
-      tags: post.tags,
-      images: [
-        {
-          url: '/opengraph-image',
-          width: 1200,
-          height: 630,
-          alt: post.title,
-        },
-      ],
-    },
-    twitter: {
-      card: 'summary_large_image',
-      title: post.title,
-      description: post.excerpt,
-      images: ['/twitter-image'],
-    },
-  }
+    ogTitle: `${metaTitle} | NeelStack`,
+    ogType: 'article',
+    ogImageAlt: post.title,
+    twitterTitle: metaTitle,
+    publishedTime: toIsoDate(post.publishedAt),
+    authors: [post.author.name],
+    tags: post.tags,
+  })
 }
 
 // ─────────────────────────────────────────────
@@ -144,6 +129,18 @@ function MarkdownRenderer({ content }: { content: string }) {
         return subParts.map((sub, sIdx) => {
           const subTrimmed = sub.trim()
           if (!subTrimmed) return null
+
+          // H4 Subheading
+          if (subTrimmed.startsWith('#### ')) {
+            return (
+              <h4
+                key={`${idx}-${sIdx}`}
+                className="font-heading text-lg md:text-xl font-bold text-foreground mt-6 mb-3 tracking-tight"
+              >
+                {parseInlineFormatting(subTrimmed.slice(5))}
+              </h4>
+            )
+          }
 
           // H3 Heading
           if (subTrimmed.startsWith('### ')) {
@@ -262,6 +259,8 @@ export default async function BlogDetailPage({ params }: PageProps) {
 
   // Get related posts (exclude current post, limit to 2)
   const relatedPosts = BLOG_POSTS.filter((p) => p.slug !== slug).slice(0, 2)
+  const siteUrl = getSiteUrl()
+  const publishedIso = toIsoDate(post.publishedAt)
 
   return (
     <MarketingLayout className="pt-20 pb-12 sm:pt-22 sm:pb-14">
@@ -271,8 +270,9 @@ export default async function BlogDetailPage({ params }: PageProps) {
           '@type': 'BlogPosting',
           headline: post.title,
           description: post.excerpt,
-          url: `${getSiteUrl()}/blog/${post.slug}`,
-          datePublished: post.publishedAt,
+          url: `${siteUrl}/blog/${post.slug}`,
+          datePublished: publishedIso,
+          image: `${siteUrl}/opengraph-image`,
           author: {
             '@type': 'Person',
             name: post.author.name,
@@ -281,19 +281,26 @@ export default async function BlogDetailPage({ params }: PageProps) {
           publisher: {
             '@type': 'Organization',
             name: 'NeelStack Solutions Private Limited',
-            url: getSiteUrl(),
+            url: siteUrl,
             logo: {
               '@type': 'ImageObject',
-              url: `${getSiteUrl()}/icon.svg`,
+              url: `${siteUrl}/logo-mark.png`,
             },
           },
           mainEntityOfPage: {
             '@type': 'WebPage',
-            '@id': `${getSiteUrl()}/blog/${post.slug}`,
+            '@id': `${siteUrl}/blog/${post.slug}`,
           },
           keywords: post.tags.join(', '),
           articleSection: post.category,
         }}
+      />
+      <JsonLd
+        data={buildBreadcrumbJsonLd([
+          { name: 'Home', path: '/' },
+          { name: 'Blog', path: '/blog' },
+          { name: post.title, path: `/blog/${post.slug}` },
+        ])}
       />
       {/* Article Container */}
       <Container size="md" className="max-w-4xl">
@@ -369,6 +376,27 @@ export default async function BlogDetailPage({ params }: PageProps) {
             <p className="text-lg text-muted-foreground italic">No content available for this post.</p>
           )}
         </article>
+
+        {/* Contextual Related Capabilities CTA Strip */}
+        {post.relatedLinks && post.relatedLinks.length > 0 && (
+          <div className="mt-8 rounded-2xl border border-border/80 bg-muted/30 p-5 space-y-3">
+            <span className="text-[11px] font-mono font-bold uppercase tracking-wider text-primary block">
+              Related NeelStack Capabilities &amp; Platforms
+            </span>
+            <div className="flex flex-wrap gap-2.5">
+              {post.relatedLinks.map((item) => (
+                <Link
+                  key={item.href}
+                  href={item.href}
+                  className="inline-flex items-center gap-1.5 rounded-xl border border-border bg-card px-3.5 py-2 text-xs font-bold text-foreground hover:border-primary/50 hover:text-primary transition-colors"
+                >
+                  <span>{item.label}</span>
+                  <ChevronRight className="h-3.5 w-3.5 text-primary" />
+                </Link>
+              ))}
+            </div>
+          </div>
+        )}
 
         {/* Social Share Buttons */}
         <BlogShare title={post.title} slug={post.slug} />

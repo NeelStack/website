@@ -21,74 +21,68 @@ import { Container } from '@/components/ui/container'
 import { Section, SectionHeader } from '@/components/ui/section'
 import { CTASection } from '@/components/ui/cta-section'
 import { JsonLd } from '@/components/seo/json-ld'
+import { createPageMetadata } from '@/lib/seo'
 import { getSiteUrl } from '@/lib/site-url'
 
-export const metadata: Metadata = {
-  title: 'Public Product & Engineering Roadmap',
-  openGraph: {
-    title: 'Public Product & Engineering Roadmap | NeelStack',
-    description: 'Track real-time engineering milestones for DhruvaOS, ToolVines, and enterprise delivery capabilities.',
-    url: `${getSiteUrl()}/roadmap`,
-    type: 'website',
-  },
-  twitter: {
-    card: 'summary_large_image',
-    title: 'Public Product & Engineering Roadmap | NeelStack',
-    description: 'Track real-time engineering milestones for DhruvaOS and ToolVines.',
-  },
+export const metadata: Metadata = createPageMetadata({
+  title: 'Product & 2027–2030 Roadmap',
   description:
-    'Explore NeelStack’s active product and delivery roadmap: DhruvaOS school OS (beta), ToolVines developer platform (live), and specialized AI engineering workforce capacity.',
-  alternates: {
-    canonical: '/roadmap',
-  },
-}
+    'Transparent engineering roadmap: DhruvaOS Education ERP (in QA -> MVP -> modular verticals), ToolVines platform iterations, and AI delivery.',
+  path: '/roadmap',
+  ogTitle: 'Product & Engineering Roadmap (2026–2030) | NeelStack',
+  ogDescription:
+    'Track real development stages across DhruvaOS Education ERP QA, ToolVines product iterations, and IT/AI delivery capacity.',
+  twitterDescription:
+    'Track verified engineering milestones across DhruvaOS and ToolVines.',
+})
 
 const ROADMAP_ITEMS = [
   {
-    title: 'DhruvaOS',
-    category: 'Flagship Institutional OS',
-    status: 'Beta · Launching 14 Nov 2026',
+    title: 'DhruvaOS · Stage 1 (Now): Education ERP in QA',
+    category: 'Pillar 01 · Flagship Modular Platform',
+    status: 'In QA · Pilot Onboarding',
     statusBadge: 'bg-violet-500/10 text-violet-600 dark:text-violet-400 border-violet-500/25',
     icon: Zap,
-    desc: "NeelStack's flagship school operating system, currently in active beta onboarding early pilot schools. Features unified school onboarding, fee ledgers, CMS, parent & teacher apps, and AI workflows.",
+    desc: 'Active QA verification across EducationOS modules (admissions, GST-ready fee ledger, attendance, gradebooks, and tenant-isolated RAG copilot) ahead of full school MVP rollout and initial institutional pilots.',
     features: [
-      'Institutional onboarding & admin setup',
-      'Automated fee ledgers & receipts',
-      'Cross-platform mobile & web apps',
-      'Intelligent AI campus assistants',
+      'Now: Complete QA testing & stabilization across core EducationOS modules',
+      'Next (H1 2027): Release MVP & onboard initial pilot schools in UP / India',
+      'After Validation (H2 2027–2028): Expand shared workflow & AI automation engine',
+      'Long Term (2028–2030 Roadmap): Planned modular vertical apps (not live today)',
     ],
     link: '/products/dhruvaos',
     isExternal: false,
   },
   {
-    title: 'ToolVines',
-    category: 'Browser Productivity Platform',
-    status: 'Live in Production',
+    title: 'ToolVines · Independent Digital Product Family',
+    category: 'Pillar 02 · Browser Utility Platform',
+    status: 'Live Platform · Expanding',
     statusBadge: 'bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border-emerald-500/20',
     icon: FileText,
-    desc: 'Browser-native productivity platform providing 320+ developer utilities, document formatters, and converters with zero server-side storage and client-side WebAssembly compute.',
+    desc: 'Maintained on its own independent product cycle at toolvines.com — pairing Rust WebAssembly browser compute and zero server storage with dedicated technical SEO, usage analytics, and developer workflow iterations.',
     features: [
-      '320+ Client-side WebAssembly tools',
-      'Zero server-side file retention',
-      '100% in-browser private compute',
+      'Independent WASM tool roadmap & release cadence',
+      'Zero server-side document retention (in-browser compute)',
+      'Organic developer SEO & workflow analytics refinement',
+      'Future pro/team workspace experiments on top of free utilities',
     ],
-    link: 'https://toolvines.com',
-    isExternal: true,
+    link: '/products/toolvines',
+    isExternal: false,
   },
   {
-    title: 'Specialist AI & Engineering Workforce',
-    category: 'Enterprise Delivery Capacity',
-    status: 'Active & Partnering',
+    title: 'Services, Staffing, Gov & Innovation Tracks',
+    category: 'Pillars 03 & 04 · Commercial & Institutional',
+    status: 'Active Delivery · 2027 Focus',
     statusBadge: 'bg-blue-500/10 text-blue-600 dark:text-blue-400 border-blue-500/20',
     icon: Users,
-    desc: 'Scaling dedicated engineering delivery teams, contract developer placements, and AI data operations (annotation, review, RLHF labeling, and model evaluation) for enterprise partners.',
+    desc: 'Expanding B2B software engineering, AI agent integration, AI data operations, IT contract staffing, Startup India/regional grant deliverables, and GeM/institutional portal readiness.',
     features: [
-      'Dedicated engineering pods & squads',
-      'AI model evaluation & red-teaming',
-      'Ground-truth dataset annotation & review',
-      'B2B subcontracting & vendor onboarding',
+      'Dedicated IT engineering pods & contract staffing workflows',
+      'Pilot-calibrated AI data annotation & RLHF evaluation pipelines',
+      'Gorakhpur / UP technical internships & applied R&D collaborations',
+      'Separate grant vs procurement capability dossiers',
     ],
-    link: '/partnerships',
+    link: '/government-solutions',
     isExternal: false,
   },
 ]

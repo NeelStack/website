@@ -5,28 +5,19 @@ import { ProjectCard } from '@/components/ui/project-card'
 import { Container } from '@/components/ui/container'
 import { CTASection } from '@/components/ui/cta-section'
 import { JsonLd } from '@/components/seo/json-ld'
+import { createPageMetadata } from '@/lib/seo'
 import { getSiteUrl } from '@/lib/site-url'
 import type { Project } from '@/types'
 
-export const metadata: Metadata = {
-  title: 'Product Portfolio — Deployed Systems & Platforms',
-  openGraph: {
-    title: 'Product Portfolio — Deployed Software & AI Systems | NeelStack',
-    description: 'Explore proprietary software products, open developer utilities, and enterprise platforms engineered by NeelStack.',
-    url: `${getSiteUrl()}/portfolio`,
-    type: 'website',
-  },
-  twitter: {
-    card: 'summary_large_image',
-    title: 'Product Portfolio — Deployed Software & AI Systems | NeelStack',
-    description: 'Explore proprietary software products, open developer utilities, and enterprise platforms engineered by NeelStack.',
-  },
+export const metadata: Metadata = createPageMetadata({
+  title: 'Product Portfolio & Deployed Systems',
   description:
-    'Explore the NeelStack Solutions product portfolio — including DhruvaOS (flagship beta), ToolVines (live platform), and our specialist AI workforce engineering capabilities.',
-  alternates: {
-    canonical: '/portfolio',
-  },
-}
+    'Explore proprietary software platforms including DhruvaOS (Education ERP in QA), ToolVines (live), and enterprise AI engineering engagements.',
+  path: '/portfolio',
+  ogTitle: 'Product Portfolio — Deployed Software & AI Systems | NeelStack',
+  ogDescription:
+    'Explore proprietary software products, open developer utilities, and enterprise platforms engineered by NeelStack.',
+})
 
 const PORTFOLIO_PROJECTS: Project[] = [
   {

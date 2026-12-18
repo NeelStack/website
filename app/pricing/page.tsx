@@ -7,27 +7,18 @@ import { FAQAccordion } from '@/components/ui/faq-accordion'
 import { CTASection } from '@/components/ui/cta-section'
 import type { PricingPlan, FAQItem } from '@/types'
 import { JsonLd } from '@/components/seo/json-ld'
+import { createPageMetadata } from '@/lib/seo'
 import { getSiteUrl } from '@/lib/site-url'
 
-export const metadata: Metadata = {
+export const metadata: Metadata = createPageMetadata({
   title: 'Pricing — Transparent Engineering & Sprints',
-  openGraph: {
-    title: 'Pricing — Transparent Software Engineering & Sprints | NeelStack',
-    description: 'Transparent pricing for fixed-scope sprints, dedicated engineering pods, and enterprise modernization roadmaps.',
-    url: `${getSiteUrl()}/pricing`,
-    type: 'website',
-  },
-  twitter: {
-    card: 'summary_large_image',
-    title: 'Pricing — Transparent Software Engineering & Sprints | NeelStack',
-    description: 'Transparent pricing for fixed-scope sprints, dedicated engineering pods, and enterprise modernization roadmaps.',
-  },
   description:
-    'Transparent, flexible engineering pricing for every stage of your business. Choose from Starter, Professional, or Enterprise plans — or request a custom quote from NeelStack India.',
-  alternates: {
-    canonical: '/pricing',
-  },
-}
+    'Transparent engineering pricing for every growth stage: fixed-scope MVPs, Starter and Growth sprints, dedicated pods, and custom architecture retainers.',
+  path: '/pricing',
+  ogTitle: 'Pricing — Transparent Software Engineering & Sprints | NeelStack',
+  ogDescription:
+    'Transparent pricing for fixed-scope sprints, dedicated engineering pods, and enterprise modernization roadmaps.',
+})
 
 const PRICING_PLANS: PricingPlan[] = [
   {
@@ -45,7 +36,7 @@ const PRICING_PLANS: PricingPlan[] = [
       { label: 'Code repository access', included: true },
       { label: '30-day post-launch support', included: true },
       { label: 'SLA guarantee', included: false },
-      { label: '24/7 support', included: false },
+      { label: 'Priority incident SLA option', included: false },
       { label: 'Dedicated account manager', included: false },
     ],
     ctaLabel: 'Get a Quote',
@@ -61,12 +52,12 @@ const PRICING_PLANS: PricingPlan[] = [
       { label: '3–9 month engagements', included: true },
       { label: 'Dedicated project manager', included: true },
       { label: 'Full cross-functional team', included: true },
-      { label: 'Bi-weekly demos & reviews', included: true },
+      { label: 'Demos & reviews every two weeks', included: true },
       { label: 'Full UI/UX design system', included: true },
       { label: 'Code repository access', included: true },
       { label: '90-day post-launch support', included: true },
       { label: 'SLA guarantee', included: true },
-      { label: '24/7 support', included: false },
+      { label: 'Priority incident SLA option', included: false },
       { label: 'Dedicated account manager', included: true },
     ],
     ctaLabel: 'Get a Quote',
@@ -86,7 +77,7 @@ const PRICING_PLANS: PricingPlan[] = [
       { label: 'Source code ownership', included: true },
       { label: '12-month post-launch support', included: true },
       { label: 'SLA guarantee', included: true },
-      { label: '24/7 priority support', included: true },
+      { label: 'Priority SLA option (scoped per MSA)', included: true },
       { label: 'On-site visits available', included: true },
     ],
     ctaLabel: 'Contact Sales',
@@ -95,6 +86,11 @@ const PRICING_PLANS: PricingPlan[] = [
 ]
 
 const PRICING_FAQ: FAQItem[] = [
+  {
+    question: 'What are typical starting project or retainer ranges in INR and USD?',
+    answer:
+      'Fixed-scope discovery audits and targeted MVP sprints are scoped around deliverable complexity, while Dedicated Engineering Pods and contract specialists operate on transparent monthly retainers invoiced in INR (₹) for Indian clients or USD/EUR/GBP/AED internationally. Request a quote to receive a detailed itemized breakdown within 3–5 business days.',
+  },
   {
     question: 'Why is pricing listed as custom?',
     answer:
@@ -185,7 +181,7 @@ export default function PricingPage() {
 
       <CTASection
         title="Not sure which plan fits you?"
-        description="Book a free 30-minute consultation and we will help you figure out the right engagement model for your project."
+        description="Request a free 20-minute consultation and we will help you figure out the right engagement model for your project."
         primaryLabel="Book Free Consultation"
         primaryHref="/book-consultation"
         secondaryLabel="Contact Sales"

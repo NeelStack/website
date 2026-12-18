@@ -19,7 +19,6 @@ import {
   Rocket,
   ArrowRight,
 } from 'lucide-react'
-import Image from 'next/image'
 import { MarketingLayout } from '@/components/layouts/marketing-layout'
 import { LeadershipShowcase } from '@/components/sections/leadership-showcase'
 import { PageHero } from '@/components/ui/page-hero'
@@ -30,27 +29,20 @@ import { TrustBarSection } from '@/components/sections/trust-bar-section'
 import { AccreditationBadges } from '@/components/ui/accreditation-badges'
 import { SITE_CONFIG } from '@/constants/site'
 import { JsonLd } from '@/components/seo/json-ld'
+import { createPageMetadata } from '@/lib/seo'
 import { getSiteUrl } from '@/lib/site-url'
 
-export const metadata: Metadata = {
-  title: 'About Us — AI Engineering & Enterprise Software',
-  openGraph: {
-    title: 'About NeelStack Solutions — AI Engineering & Enterprise Software',
-    description: 'Learn about NeelStack Solutions — an AI engineering and custom software company incorporated in India in August 2026. We build LLM/RAG pipelines, autonomous AI agents, and enterprise software products.',
-    url: `${getSiteUrl()}/about`,
-    type: 'website',
-  },
-  twitter: {
-    card: 'summary_large_image',
-    title: 'About NeelStack Solutions — AI Engineering & Enterprise Software',
-    description: 'Learn about NeelStack Solutions — an AI engineering and custom software company building enterprise AI and digital products.',
-  },
+export const metadata: Metadata = createPageMetadata({
+  title: 'About Us — AI & Enterprise Software',
   description:
-    'Learn about NeelStack Solutions — an AI engineering and custom software company incorporated in India in August 2026. We build LLM/RAG pipelines, autonomous AI agents, chatbot integrations, and enterprise software products.',
-  alternates: {
-    canonical: '/about',
-  },
-}
+    'Indian technology company incorporated in August 2026 building DhruvaOS, ToolVines, enterprise LLM/RAG pipelines, AI agents, and cloud software.',
+  path: '/about',
+  ogTitle: 'About NeelStack — AI & Enterprise Software',
+  ogDescription:
+    'Indian technology company building DhruvaOS, ToolVines, enterprise LLM/RAG pipelines, autonomous AI agents, and custom cloud platforms.',
+  twitterDescription:
+    'Indian technology company building DhruvaOS, ToolVines, enterprise AI systems, and custom software.',
+})
 
 const VALUES = [
   { icon: Code, title: 'Engineering Excellence', description: 'We hold ourselves to the highest standards. Clean code, deterministic architecture, and maintainability are fundamental.' },
@@ -82,22 +74,28 @@ const WHY_NEELSTACK = [
 
 const JOURNEY = [
   {
-    name: 'DhruvaOS (dhruvaos.com · Beta Live · Launching 14 November 2026)',
+    name: 'DhruvaOS (dhruvaos.com) — Product Engineering & Platforms',
     status: 'launching',
-    label: 'Beta Live · Full Launch 14 November 2026',
-    detail: "NeelStack's flagship school operating system, currently in active beta and onboarding early pilot institutions. Features school onboarding, admin setup, dynamic fee ledgers, CMS, mobile apps, and intelligent AI campus workflows.",
+    label: 'Education ERP · In QA & Pilot Access',
+    detail: "NeelStack's flagship modular operating platform. The first vertical — EducationOS (School ERP) — is currently in QA verification and accepting early-access school pilots across admissions, fee ledgers, attendance, exams, and AI campus workflows. Future business verticals remain strictly on our planned modular roadmap.",
   },
   {
-    name: 'ToolVines (toolvines.com)',
+    name: 'ToolVines (toolvines.com) — Digital Products & Developer Tools',
     status: 'live',
     label: 'Live Platform',
-    detail: 'Browser-based productivity platform providing fast PDF, image, document, and developer utilities with zero server-side file retention and client-side WebAssembly processing.',
+    detail: 'Independent browser-native productivity and developer utilities platform built with Rust WebAssembly executing locally in browser memory with zero remote document retention.',
   },
   {
-    name: 'Engineering & AI Workforce Capacity',
+    name: 'Technology, AI & IT Talent Services',
     status: 'live',
-    label: 'Active Delivery',
-    detail: 'Deploying dedicated software pods, contract engineers, and specialized AI data operations (annotation, review, RLHF labeling, and model evaluation) for enterprise partners.',
+    label: 'Active Commercial Engine',
+    detail: 'Delivering custom software engineering, autonomous AI systems, cloud modernization, AI data operations & model evaluation, and IT contract staffing / recruitment partnerships.',
+  },
+  {
+    name: 'Innovation, Applied R&D & Digital Capacity Building',
+    status: 'dev',
+    label: 'Gorakhpur & UP Hub · Active',
+    detail: 'Conducting applied agentic AI R&D, student internships and fellowships, academic faculty workshops, institutional technology pilots, and Startup India / regional innovation initiatives.',
   },
 ]
 
@@ -197,9 +195,9 @@ export default function AboutPage() {
 
               {/* Founding Story & Location */}
               <div className="p-5 sm:p-6 rounded-2xl border border-border/70 bg-card/40 space-y-2">
-                <h3 className="font-heading text-xs font-bold text-muted-foreground uppercase tracking-wider">Company Background</h3>
+                <h3 className="font-heading text-xs font-bold text-muted-foreground uppercase tracking-wider">Four Connected Pillars · Gorakhpur HQ</h3>
                 <p className="text-sm text-muted-foreground leading-relaxed">
-                  Incorporated on <strong className="text-foreground">31 August 2026</strong> in India ({SITE_CONFIG.legalName}), NeelStack operates through three complementary business divisions: <strong className="text-foreground">Proprietary Products</strong> (DhruvaOS and ToolVines), <strong className="text-foreground">Enterprise Engineering Services</strong> (AI systems, custom software, and legacy modernization), and <strong className="text-foreground">Specialist Workforce Pods</strong> (dedicated engineering pods, contract developers, and AI model evaluation).
+                  Incorporated on <strong className="text-foreground">31 August 2026</strong> in Gorakhpur, Uttar Pradesh ({SITE_CONFIG.legalName}), NeelStack operates across four reinforcing pillars: <strong className="text-foreground">Product Engineering &amp; Platforms</strong> (DhruvaOS), <strong className="text-foreground">Digital Products &amp; Developer Tools</strong> (ToolVines), <strong className="text-foreground">Technology, AI &amp; IT Talent Services</strong> (software, AI agents, cloud, AI data operations, and contract staffing), and <strong className="text-foreground">Innovation, Research &amp; Digital Capacity Building</strong>.
                 </p>
               </div>
 

@@ -13,7 +13,6 @@ import {
   Bot,
   Cpu,
   Zap,
-  Shield,
   ExternalLink,
   Wrench,
   FileText,
@@ -108,8 +107,8 @@ const SERVICES_MENU: {
     },
   ],
   footer: {
-    text: 'Need a custom engineering solution for your business?',
-    ctaText: 'Explore All 6 Services',
+    text: 'Custom software, AI systems, cloud & institutional solutions',
+    ctaText: 'Explore All 16 Services',
     ctaHref: '/services',
   },
 }
@@ -119,11 +118,11 @@ const PRODUCTS_MENU = {
   flagships: [
     {
       title: 'DhruvaOS',
-      tag: 'School Operating System',
-      badge: 'Beta · 14 Nov 2026',
+      tag: 'EducationOS ERP (Modular OS)',
+      badge: 'In QA & Pilot',
       badgeColor: 'text-violet-600 dark:text-violet-400 bg-violet-500/10 border-violet-500/20',
       description:
-        'Unified AI-powered school operating system. Admissions, fees, exams, attendance & campus AI.',
+        'Modular institutional OS. EducationOS School ERP currently in QA testing & pilot school onboarding.',
       href: '/products/dhruvaos',
       icon: Zap,
       iconColor: 'text-violet-500 dark:text-violet-400',
@@ -132,13 +131,13 @@ const PRODUCTS_MENU = {
     },
     {
       title: 'ToolVines',
-      tag: 'Developer Tools Network',
+      tag: 'Live Browser Utility Platform',
       badge: 'Free & Live',
       badgeColor: 'text-emerald-600 dark:text-emerald-400 bg-emerald-500/10 border-emerald-500/20',
       description:
-        '320+ private, client-side WebAssembly developer formatters, encoders, and network utilities.',
-      href: 'https://toolvines.com',
-      isExternal: true,
+        'Private, client-side WebAssembly developer formatters, PDF workflows & cryptography tools.',
+      href: '/products/toolvines',
+      isExternal: false,
       icon: Wrench,
       iconColor: 'text-emerald-500 dark:text-emerald-400',
       iconBg: 'bg-emerald-500/10 border-emerald-500/30',
@@ -147,27 +146,27 @@ const PRODUCTS_MENU = {
   ],
   secondary: [
     {
-      title: 'Public Product Roadmap',
-      description: 'Track milestones, beta releases, and active deployment stages.',
+      title: '2026–2030 Product Roadmap',
+      description: 'Staged milestones from EducationOS QA to modular expansion.',
       href: '/roadmap',
       icon: Rocket,
     },
     {
-      title: 'DhruvaOS Pilot Program',
-      description: 'Request early institutional access & campus migration assistance.',
+      title: 'Book DhruvaOS Pilot',
+      description: 'Schedule a campus pilot evaluation & architecture walkthrough.',
       href: '/book-consultation',
       icon: Sparkles,
     },
     {
-      title: 'Products & Platforms Hub',
-      description: 'Explore all NeelStack software platforms and architecture.',
+      title: 'All Products Overview',
+      description: 'Compare DhruvaOS, ToolVines & shared platform architecture.',
       href: '/products',
       icon: Layers,
     },
   ],
   footer: {
     text: 'All platforms engineered & maintained by NeelStack',
-    ctaText: 'View Complete Portfolio',
+    ctaText: 'View All Products',
     ctaHref: '/products',
   },
 }
@@ -183,34 +182,43 @@ const COMPANY_MENU: {
     {
       title: 'About NeelStack',
       href: '/about',
-      description: 'Our mission, statutory credentials, engineering philosophy, and quality standards.',
+      description: 'Our vision, four pillars, statutory credentials & leadership team.',
       icon: Info,
       iconColor: 'text-blue-500 dark:text-cyan-400',
       iconBg: 'bg-blue-500/10 border-blue-500/20',
     },
     {
-      title: 'Leadership & Team',
-      href: '/about#leadership',
-      description: 'Meet the founders, software architects, and core engineering leads.',
+      title: 'Gov & Institutions',
+      href: '/government-solutions',
+      description: 'Grants, institutional digitization, GeM tenders & SI subcontracting.',
       icon: Users,
-      iconColor: 'text-emerald-500 dark:text-emerald-400',
-      iconBg: 'bg-emerald-500/10 border-emerald-500/20',
-    },
-    {
-      title: 'Careers & Talent Lab',
-      href: '/careers',
-      description: 'Join our engineering studio building high-performance systems and AI platforms.',
-      icon: Rocket,
       iconColor: 'text-amber-500 dark:text-amber-400',
       iconBg: 'bg-amber-500/10 border-amber-500/20',
-      badge: 'Hiring',
+      badge: 'Public',
+    },
+    {
+      title: 'Join Network / Careers',
+      href: '/careers',
+      description: 'Open tracks for engineers, AI evaluators, recruiters & fellows.',
+      icon: Rocket,
+      iconColor: 'text-emerald-500 dark:text-emerald-400',
+      iconBg: 'bg-emerald-500/10 border-emerald-500/20',
+      badge: 'Open',
     },
   ],
   column2: [
     {
+      title: 'Research & Innovation',
+      href: '/research-innovation',
+      description: 'Applied agentic AI R&D, WebAssembly engines & capacity building.',
+      icon: Bot,
+      iconColor: 'text-cyan-500 dark:text-cyan-400',
+      iconBg: 'bg-cyan-500/10 border-cyan-500/20',
+    },
+    {
       title: 'Strategic Whitepaper',
       href: '/whitepapers/ai-company-operating-system',
-      description: 'The AI Company Operating System — Version 1.0 architectural publication.',
+      description: 'The AI Company Operating System — Version 1.0 charter.',
       icon: FileText,
       iconColor: 'text-violet-500 dark:text-violet-400',
       iconBg: 'bg-violet-500/10 border-violet-500/20',
@@ -218,22 +226,22 @@ const COMPANY_MENU: {
     {
       title: 'Architecture Case Studies',
       href: '/case-studies',
-      description: 'Deep dives into our system topology, database schemas, and performance benchmarks.',
+      description: 'Reference system topologies & internal product studies.',
       icon: Briefcase,
-      iconColor: 'text-cyan-500 dark:text-cyan-400',
-      iconBg: 'bg-cyan-500/10 border-cyan-500/20',
+      iconColor: 'text-indigo-500 dark:text-indigo-400',
+      iconBg: 'bg-indigo-500/10 border-indigo-500/20',
     },
     {
       title: 'Engineering Blog',
       href: '/blog',
-      description: 'Technical articles, agent architectures, and lessons from high-scale deployments.',
+      description: 'Technical articles, agent architectures & systems notes.',
       icon: FileText,
       iconColor: 'text-rose-500 dark:text-rose-400',
       iconBg: 'bg-rose-500/10 border-rose-500/20',
     },
   ],
   footer: {
-    text: 'CIN: U62011UP2026PTC250857 · DPIIT Recognized Startup',
+    text: 'CIN: U62011UP2026PTC250857 · DPIIT DIPP278202',
     ctaText: 'Read Whitepaper',
     ctaHref: '/whitepapers/ai-company-operating-system',
   },
@@ -248,13 +256,21 @@ const WORKFORCE_MENU: {
   label: 'Workforce',
   column1: [
     {
+      title: 'IT Recruitment & Staffing',
+      href: '/recruitment-staffing',
+      description: 'Contract developers, C2C/C2H & technical recruitment partnerships.',
+      icon: Briefcase,
+      iconColor: 'text-emerald-500 dark:text-emerald-400',
+      iconBg: 'bg-emerald-500/10 border-emerald-500/20',
+      badge: 'IT Talent',
+    },
+    {
       title: 'Contract Developers',
       href: '/services/contract-engineering',
       description: 'Senior contract engineers in Next.js, Python, Java, and DevOps.',
       icon: Users,
       iconColor: 'text-blue-500 dark:text-cyan-400',
       iconBg: 'bg-blue-500/10 border-blue-500/20',
-      badge: '48h Match',
     },
     {
       title: 'Dedicated Engineering Pods',
@@ -265,44 +281,43 @@ const WORKFORCE_MENU: {
       iconBg: 'bg-cyan-500/10 border-cyan-500/20',
     },
     {
-      title: 'Vendor Subcontracting',
+      title: 'Vendor & SI Subcontracting',
       href: '/partnerships',
-      description: 'Structured IT subcontracting & delivery for enterprise system integrators.',
+      description: 'Structured IT subcontracting & delivery for system integrators.',
       icon: Handshake,
-      iconColor: 'text-emerald-500 dark:text-emerald-400',
-      iconBg: 'bg-emerald-500/10 border-emerald-500/20',
-      badge: 'B2B Partners',
+      iconColor: 'text-indigo-500 dark:text-indigo-400',
+      iconBg: 'bg-indigo-500/10 border-indigo-500/20',
     },
   ],
   column2: [
     {
-      title: 'AI Model Evaluation',
-      href: '/services/ai-model-evaluation',
-      description: 'Human-in-the-loop evaluation, RLHF preference ranking & benchmark suites.',
-      icon: CheckCircle2,
-      iconColor: 'text-violet-500 dark:text-violet-400',
-      iconBg: 'bg-violet-500/10 border-violet-500/20',
-      badge: 'RLHF',
-    },
-    {
-      title: 'AI Data Annotation & QA',
-      href: '/services/ai-data-annotation',
-      description: 'Multilingual Indian vernacular validation, code review & multimodal labeling.',
+      title: 'AI Data Operations Hub',
+      href: '/ai-data-operations',
+      description: 'Pilot-calibrated RLHF, vernacular annotation & code trace QA.',
       icon: FileCheck,
       iconColor: 'text-amber-500 dark:text-amber-400',
       iconBg: 'bg-amber-500/10 border-amber-500/20',
+      badge: 'Pilot QA',
     },
     {
-      title: 'Engineering Rates & Pricing',
-      href: '/pricing',
-      description: 'Transparent monthly sprint retainers and flexible pod engagements.',
+      title: 'AI Model Evaluation',
+      href: '/services/ai-model-evaluation',
+      description: 'Human-in-the-loop evaluation, RLHF preference ranking & rubrics.',
+      icon: CheckCircle2,
+      iconColor: 'text-violet-500 dark:text-violet-400',
+      iconBg: 'bg-violet-500/10 border-violet-500/20',
+    },
+    {
+      title: 'Training & Internships',
+      href: '/training',
+      description: 'Gorakhpur/UP technical internships, upskilling & FDPs.',
       icon: Rocket,
       iconColor: 'text-rose-500 dark:text-rose-400',
       iconBg: 'bg-rose-500/10 border-rose-500/20',
     },
   ],
   footer: {
-    text: 'Screened engineers under strict IP assignment and confidentiality agreements',
+    text: 'Focused strictly on software engineering, AI & IT talent delivery',
     ctaText: 'Explore Vendor Terms',
     ctaHref: '/partnerships',
   },
@@ -829,10 +844,19 @@ function DesktopNavbar() {
     [cancelClose]
   )
 
-  // Close when pathname changes
+  // Close when pathname changes or Escape is pressed
   useEffect(() => {
     setOpenMenu(null)
   }, [pathname])
+
+  useEffect(() => {
+    if (!openMenu) return
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setOpenMenu(null)
+    }
+    window.addEventListener('keydown', handleKeyDown)
+    return () => window.removeEventListener('keydown', handleKeyDown)
+  }, [openMenu])
 
   return (
     <nav
@@ -949,6 +973,8 @@ function DesktopNavbar() {
                 pathname.startsWith('/services/dedicated-teams') ||
                 pathname.startsWith('/services/ai-model-evaluation') ||
                 pathname.startsWith('/services/ai-data-annotation') ||
+                pathname === '/recruitment-staffing' ||
+                pathname === '/ai-data-operations' ||
                 pathname === '/partnerships') &&
                 'text-primary opacity-100',
               openMenu === 'Workforce' && 'rotate-180'
@@ -980,7 +1006,7 @@ function DesktopNavbar() {
             'flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-[13.5px] font-medium transition-all duration-150 select-none cursor-pointer',
             openMenu === 'Company'
               ? 'text-primary font-bold bg-primary/10'
-              : pathname === '/about' || pathname === '/careers' || pathname.startsWith('/case-studies') || pathname.startsWith('/blog') || pathname.startsWith('/whitepapers')
+              : pathname === '/about' || pathname === '/careers' || pathname === '/government-solutions' || pathname === '/research-innovation' || pathname.startsWith('/case-studies') || pathname.startsWith('/blog') || pathname.startsWith('/whitepapers')
                 ? 'text-primary font-bold bg-primary/10 border border-primary/20 shadow-2xs'
                 : 'text-muted-foreground hover:text-foreground hover:bg-slate-100/80 dark:hover:bg-white/[0.06]'
           )}
@@ -990,7 +1016,7 @@ function DesktopNavbar() {
           <ChevronDown
             className={cn(
               'h-3.5 w-3.5 opacity-60 transition-transform duration-200',
-              (openMenu === 'Company' || pathname === '/about' || pathname === '/careers' || pathname.startsWith('/case-studies') || pathname.startsWith('/blog') || pathname.startsWith('/whitepapers')) && 'text-primary opacity-100',
+              (openMenu === 'Company' || pathname === '/about' || pathname === '/careers' || pathname === '/government-solutions' || pathname === '/research-innovation' || pathname.startsWith('/case-studies') || pathname.startsWith('/blog') || pathname.startsWith('/whitepapers')) && 'text-primary opacity-100',
               openMenu === 'Company' && 'rotate-180'
             )}
           />
@@ -1040,214 +1066,14 @@ function DesktopNavbar() {
   )
 }
 
-// ─── AI Modal Dialog ─────────────────────────────────────────────────────────
-
-function AiExplorationDrawer({ isOpen, onClose }: { isOpen: boolean; onClose: () => void }) {
-  const [selectedTopic, setSelectedTopic] = useState<string>('agents')
-
-  useEffect(() => {
-    if (isOpen) {
-      const handleKeyDown = (e: KeyboardEvent) => {
-        if (e.key === 'Escape') onClose()
-      }
-      window.addEventListener('keydown', handleKeyDown)
-      const prevOverflow = document.body.style.overflow
-      document.body.style.overflow = 'hidden'
-      return () => {
-        window.removeEventListener('keydown', handleKeyDown)
-        document.body.style.overflow = prevOverflow
-      }
-    }
-  }, [isOpen, onClose])
-
-  if (!isOpen) return null
-
-  const TOPICS = [
-    {
-      id: 'agents',
-      title: 'Autonomous AI Agents',
-      tag: 'MCP & Multi-Agent Swarms',
-      desc: 'Task-executing multi-agent swarms connected to enterprise APIs, tool registries, and database pipelines with human-in-the-loop governance.',
-      icon: Bot,
-      iconColor: 'text-violet-500 dark:text-violet-400',
-      iconBg: 'bg-violet-500/10 border-violet-500/25',
-      tags: ['Model Context Protocol (MCP)', 'Subagents & Tool Calling', 'LangGraph / AutoGen'],
-    },
-    {
-      id: 'rag',
-      title: 'Enterprise Vector RAG',
-      tag: 'Semantic Search & Knowledge Graphs',
-      desc: 'Sub-second hybrid retrieval over corporate documentation, PDF repositories, and transactional databases with zero hallucinations.',
-      icon: Cpu,
-      iconColor: 'text-cyan-500 dark:text-cyan-400',
-      iconBg: 'bg-cyan-500/10 border-cyan-500/25',
-      tags: ['pgvector & Pinecone', 'Hybrid BM25 + Dense Search', 'Cross-Encoder Reranking'],
-    },
-    {
-      id: 'finetuning',
-      title: 'Domain Model Fine-Tuning',
-      tag: 'Private & Specialized Weights',
-      desc: 'Domain-adapted LLMs fine-tuned on proprietary business data with LoRA/QLoRA, deployed privately on isolated infrastructure.',
-      icon: Zap,
-      iconColor: 'text-amber-500 dark:text-amber-400',
-      iconBg: 'bg-amber-500/10 border-amber-500/25',
-      tags: ['Llama 3.3 / Mistral / DeepSeek', 'vLLM Fast Inference', 'Custom Prompt Caching'],
-    },
-    {
-      id: 'privacy',
-      title: 'Zero-Retention Enterprise VPC',
-      tag: 'Security & Compliance',
-      desc: 'Strict client-side encryption, private VPC execution, zero data retention agreements, and complete IP ownership for your business.',
-      icon: Shield,
-      iconColor: 'text-emerald-500 dark:text-emerald-400',
-      iconBg: 'bg-emerald-500/10 border-emerald-500/25',
-      tags: ['Air-Gapped Private Cloud', 'HIPAA / GDPR Ready', '100% Client Code & IP'],
-    },
-  ]
-
-  return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-2.5 sm:p-4 md:p-6 overflow-hidden">
-      {/* Blurred Backdrop */}
-      <motion.div
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        exit={{ opacity: 0 }}
-        onClick={onClose}
-        className="fixed inset-0 bg-black/60 dark:bg-black/85 backdrop-blur-md"
-      />
-
-      {/* Modal Card */}
-      <motion.div
-        initial={{ opacity: 0, scale: 0.94, y: 18 }}
-        animate={{ opacity: 1, scale: 1, y: 0 }}
-        exit={{ opacity: 0, scale: 0.94, y: 18 }}
-        transition={{ type: 'spring', stiffness: 420, damping: 28 }}
-        className="relative w-full max-w-2xl max-h-[92dvh] sm:max-h-[88vh] flex flex-col rounded-3xl border-2 border-slate-200/90 dark:border-cyan-500/30 bg-card/98 dark:bg-[#090e1a]/98 shadow-2xl backdrop-blur-2xl z-10 overflow-hidden"
-      >
-        {/* Top Header (Anchored) */}
-        <div className="shrink-0 p-4 sm:p-6 border-b border-border/60 flex items-start justify-between bg-card/95 dark:bg-[#090e1a]/95 backdrop-blur-xl">
-          <div className="space-y-1 sm:space-y-1.5 pr-2">
-            <div className="inline-flex items-center gap-2 px-2.5 py-0.5 rounded-full border border-cyan-500/40 bg-cyan-500/15 text-[10px] font-mono font-bold text-cyan-600 dark:text-cyan-300">
-              <span className="relative flex h-2 w-2">
-                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-cyan-400 opacity-75" />
-                <span className="relative inline-flex rounded-full h-2 w-2 bg-cyan-500" />
-              </span>
-              <span>AI ARCHITECT COPILOT ONLINE</span>
-            </div>
-            <h3 className="text-base sm:text-xl font-heading font-extrabold text-foreground tracking-tight">
-              NeelStack AI Architecture Advisory
-            </h3>
-            <p className="text-xs text-muted-foreground leading-relaxed">
-              Explore multi-agent workflows, enterprise RAG search, and private cloud deployment models.
-            </p>
-          </div>
-
-          <button
-            onClick={onClose}
-            aria-label="Close AI Modal"
-            className="rounded-full p-2 text-muted-foreground hover:bg-muted/80 hover:text-foreground transition-colors cursor-pointer shrink-0 -mt-1 -mr-1"
-          >
-            <X className="h-5 w-5" />
-          </button>
-        </div>
-
-        {/* Scrollable 4 Architecture Pillars Grid */}
-        <div className="flex-1 overflow-y-auto overscroll-contain p-4 sm:p-6 space-y-4 custom-scrollbar">
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-3.5">
-            {TOPICS.map((topic) => {
-              const Icon = topic.icon
-              const isSelected = selectedTopic === topic.id
-              return (
-                <div
-                  key={topic.id}
-                  onClick={() => setSelectedTopic(topic.id)}
-                  className={cn(
-                    'p-4 rounded-2xl border-2 transition-all duration-150 cursor-pointer relative overflow-hidden',
-                    isSelected
-                      ? 'border-cyan-500/50 dark:border-cyan-400/60 bg-cyan-500/5 dark:bg-cyan-500/10 shadow-sm'
-                      : 'border-slate-200/80 dark:border-white/[0.08] bg-muted/20 hover:border-slate-300 dark:hover:border-white/20 hover:bg-muted/40'
-                  )}
-                >
-                  <div className="flex items-center gap-2.5 mb-2">
-                    <div
-                      className={cn(
-                        'flex h-8 w-8 items-center justify-center rounded-xl border shrink-0',
-                        topic.iconBg,
-                        topic.iconColor
-                      )}
-                    >
-                      <Icon className="h-4 w-4" />
-                    </div>
-                    <div>
-                      <h4 className="text-xs font-bold text-foreground leading-tight">{topic.title}</h4>
-                      <span className="text-[10px] font-mono text-muted-foreground">{topic.tag}</span>
-                    </div>
-                  </div>
-
-                  <p className="text-[11px] text-muted-foreground leading-relaxed line-clamp-2 mb-2.5">
-                    {topic.desc}
-                  </p>
-
-                  <div className="flex flex-wrap gap-1">
-                    {topic.tags.map((t) => (
-                      <span
-                        key={t}
-                        className="text-[9.5px] font-mono px-1.5 py-0.5 rounded bg-muted/80 text-foreground/80 border border-border/40"
-                      >
-                        {t}
-                      </span>
-                    ))}
-                  </div>
-                </div>
-              )
-            })}
-          </div>
-        </div>
-
-        {/* Action Footer (Anchored) */}
-        <div className="shrink-0 p-4 sm:p-5 border-t border-border/60 bg-muted/20 dark:bg-[#060a12] flex flex-col sm:flex-row items-center justify-between gap-3">
-          <p className="text-xs text-muted-foreground text-center sm:text-left">
-            Ready to scope your AI system? <span className="text-foreground font-semibold">Talk directly with our software architects.</span>
-          </p>
-
-          <div className="flex items-center gap-2.5 w-full sm:w-auto justify-end shrink-0">
-            <Button
-              asChild
-              variant="outline"
-              size="sm"
-              className="flex-1 sm:flex-initial rounded-xl text-xs font-bold border-slate-300 dark:border-white/20"
-              onClick={onClose}
-            >
-              <Link href="/request-quote">Request Scope</Link>
-            </Button>
-            <Button
-              asChild
-              variant="3d-yellow"
-              size="sm"
-              className="flex-1 sm:flex-initial rounded-xl text-xs font-extrabold"
-              onClick={onClose}
-            >
-              <Link href="/book-consultation" className="gap-1.5 flex items-center justify-center">
-                Book AI Discovery <ArrowRight className="h-3.5 w-3.5" />
-              </Link>
-            </Button>
-          </div>
-        </div>
-      </motion.div>
-    </div>
-  )
-}
-
 // ─── Mobile Menu Drawer ───────────────────────────────────────────────────────
 
 function MobileMenu({
   isOpen,
   onClose,
-  onOpenAi,
 }: {
   isOpen: boolean
   onClose: () => void
-  onOpenAi: () => void
 }) {
   const pathname = usePathname()
   const [openSection, setOpenSection] = useState<string | null>('Services')
@@ -1300,29 +1126,6 @@ function MobileMenu({
 
         {/* Scrollable Navigation */}
         <div className="flex-1 overflow-y-auto overscroll-contain p-4 space-y-3 custom-scrollbar pb-6">
-          {/* Talk AI Banner */}
-          <button
-            type="button"
-            onClick={onOpenAi}
-            className="w-full text-left p-3.5 rounded-2xl border-2 border-cyan-500/40 bg-gradient-to-r from-cyan-500/10 via-blue-500/10 to-violet-500/10 hover:from-cyan-500/15 hover:to-violet-500/15 transition-all flex items-center justify-between cursor-pointer group shadow-sm"
-          >
-            <div className="flex items-center gap-2.5">
-              <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-cyan-500/20 text-cyan-600 dark:text-cyan-300 border border-cyan-500/30 group-hover:scale-105 transition-transform">
-                <Sparkles className="h-4 w-4 animate-pulse" />
-              </div>
-              <div>
-                <div className="flex items-center gap-1.5">
-                  <p className="text-xs font-bold text-foreground">Talk AI Architect</p>
-                  <span className="text-[9px] font-mono px-1.5 py-0.2 rounded-full bg-cyan-500/20 text-cyan-700 dark:text-cyan-300 font-bold border border-cyan-500/30">
-                    Live
-                  </span>
-                </div>
-                <p className="text-[10px] text-muted-foreground mt-0.5">Explore agents, RAG &amp; custom LLM models</p>
-              </div>
-            </div>
-            <ArrowRight className="h-4 w-4 text-cyan-600 dark:text-cyan-400 group-hover:translate-x-1 transition-transform" />
-          </button>
-
           {/* Accordion 1: Services */}
           <div className="rounded-2xl border border-slate-200/80 dark:border-white/[0.08] overflow-hidden bg-card/40">
             <button
@@ -1404,19 +1207,17 @@ function MobileMenu({
                         DhruvaOS
                       </span>
                       <span className="text-[9px] font-mono px-1.5 py-0.5 rounded bg-violet-500/15 text-violet-700 dark:text-violet-300 font-bold border border-violet-500/25 shrink-0">
-                        Beta · 14 Nov 2026
+                        In QA &amp; Pilot
                       </span>
                     </div>
                     <p className="text-[11px] font-medium text-muted-foreground mt-0.5">
-                      School Operating System &amp; Campus AI
+                      EducationOS ERP &amp; Modular Institutional OS
                     </p>
                   </div>
                 </Link>
 
-                <a
-                  href="https://toolvines.com"
-                  target="_blank"
-                  rel="noopener noreferrer"
+                <Link
+                  href="/products/toolvines"
                   onClick={onClose}
                   className="flex items-start gap-2.5 p-2.5 rounded-xl bg-emerald-500/5 hover:bg-emerald-500/10 border border-emerald-500/25 transition-colors"
                 >
@@ -1428,15 +1229,15 @@ function MobileMenu({
                       <span className="text-xs font-extrabold text-foreground tracking-tight">
                         ToolVines
                       </span>
-                      <span className="text-[9px] font-mono px-1.5 py-0.5 rounded bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 font-bold border border-emerald-500/25 shrink-0 flex items-center gap-1">
-                        Free &amp; Live <ExternalLink className="h-2.5 w-2.5" />
+                      <span className="text-[9px] font-mono px-1.5 py-0.5 rounded bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 font-bold border border-emerald-500/25 shrink-0">
+                        Free &amp; Live
                       </span>
                     </div>
                     <p className="text-[11px] font-medium text-muted-foreground mt-0.5">
-                      320+ Client-Side Developer Utilities
+                      Client-Side WebAssembly Utility Platform
                     </p>
                   </div>
-                </a>
+                </Link>
 
                 {PRODUCTS_MENU.secondary.map((prod) => {
                   const Icon = prod.icon
@@ -1601,8 +1402,8 @@ function MobileMenu({
               <ArrowRight className="h-4 w-4" />
             </Link>
           </Button>
-          <p className="text-center text-[10px] font-mono text-muted-foreground">
-            contact@neelstack.com · Response &lt;24h
+          <p className="text-center text-[11px] font-mono text-muted-foreground">
+            contact@neelstack.com · 1-Business-Day Reply
           </p>
         </div>
       </motion.div>
@@ -1615,7 +1416,6 @@ function MobileMenu({
 export function Header() {
   const [scrolled, setScrolled] = useState(false)
   const [mobileOpen, setMobileOpen] = useState(false)
-  const [aiModalOpen, setAiModalOpen] = useState(false)
   const pathname = usePathname()
 
   useEffect(() => {
@@ -1652,15 +1452,6 @@ export function Header() {
 
           {/* Desktop Right Action Strip */}
           <div className="hidden lg:flex items-center gap-3 shrink-0">
-            {/* Talk AI Pill */}
-            <button
-              onClick={() => setAiModalOpen(true)}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-cyan-500/40 dark:border-cyan-400/40 bg-gradient-to-r from-cyan-500/10 via-blue-500/10 to-violet-500/10 hover:from-cyan-500/20 hover:to-violet-500/20 text-cyan-700 dark:text-cyan-300 text-xs font-bold transition-all cursor-pointer shadow-2xs hover:shadow-[0_0_12px_rgba(6,182,212,0.25)] hover:-translate-y-0.5 active:translate-y-0"
-            >
-              <Sparkles className="h-3.5 w-3.5 text-cyan-500 dark:text-cyan-400 animate-pulse" />
-              <span>Talk AI</span>
-            </button>
-
             {/* Theme Toggle */}
             <ThemeToggle className="shrink-0" />
 
@@ -1669,24 +1460,14 @@ export function Header() {
               asChild
               variant="3d-yellow"
               size="sm"
-              className="rounded-xl px-4 text-xs font-extrabold shadow-sm hover:-translate-y-0.5 active:translate-y-0"
+              className="rounded-xl px-4 text-xs font-bold shadow-sm hover:-translate-y-0.5 active:translate-y-0"
             >
               <Link href="/book-consultation">Book Consultation</Link>
             </Button>
           </div>
 
           {/* Mobile Right Action Strip */}
-          <div className="flex items-center gap-1.5 sm:gap-2 lg:hidden">
-            {/* Mobile Talk AI Quick Trigger */}
-            <button
-              onClick={() => setAiModalOpen(true)}
-              aria-label="Open AI Copilot"
-              className="flex items-center gap-1 px-2.5 py-1.5 rounded-xl border border-cyan-500/30 dark:border-cyan-400/40 bg-cyan-500/10 dark:bg-cyan-500/15 text-cyan-700 dark:text-cyan-300 text-xs font-bold transition-all cursor-pointer shadow-2xs hover:bg-cyan-500/20 active:scale-95"
-            >
-              <Sparkles className="h-3.5 w-3.5 text-cyan-500 dark:text-cyan-400 animate-pulse" />
-              <span className="hidden xs:inline text-[11px]">Talk AI</span>
-            </button>
-
+          <div className="flex items-center gap-2 lg:hidden">
             {/* Theme Toggle */}
             <ThemeToggle />
 
@@ -1708,18 +1489,7 @@ export function Header() {
           <MobileMenu
             isOpen={mobileOpen}
             onClose={() => setMobileOpen(false)}
-            onOpenAi={() => {
-              setMobileOpen(false)
-              setAiModalOpen(true)
-            }}
           />
-        )}
-      </AnimatePresence>
-
-      {/* AI Exploration Modal */}
-      <AnimatePresence>
-        {aiModalOpen && (
-          <AiExplorationDrawer isOpen={aiModalOpen} onClose={() => setAiModalOpen(false)} />
         )}
       </AnimatePresence>
     </>

@@ -1,6 +1,3 @@
-'use client'
-
-import { motion } from 'framer-motion'
 import { Container } from '@/components/ui/container'
 import { Bot, Cloud, ShieldCheck, Sparkles } from 'lucide-react'
 
@@ -52,15 +49,11 @@ export function TrustBarSection() {
     <section className="relative overflow-hidden py-4 sm:py-5 border-y border-border/60 bg-card/40 backdrop-blur-sm">
       <Container className="relative z-10">
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 items-stretch">
-          {PILLARS.map((item, idx) => {
+          {PILLARS.map((item) => {
             const Icon = item.icon
             return (
-              <motion.div
+              <div
                 key={item.title}
-                initial={{ opacity: 0, y: 16 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: '-20px' }}
-                transition={{ duration: 0.4, delay: idx * 0.06, ease: [0.22, 1, 0.36, 1] }}
                 className={`group flex flex-col gap-2.5 p-4 rounded-2xl bg-card border border-border/70 transition-all duration-200 cursor-default ${item.glowColor} relative overflow-hidden`}
               >
                 {/* Card inner ambient glow on hover */}
@@ -81,9 +74,9 @@ export function TrustBarSection() {
                 </div>
 
                 <div>
-                  <h3 className="font-heading text-xs sm:text-sm font-bold text-foreground leading-tight">
+                  <h2 className="font-heading text-xs sm:text-sm font-bold text-foreground leading-tight">
                     {item.title}
-                  </h3>
+                  </h2>
                   <p className={`text-[11px] font-semibold mt-0.5 ${item.color}`}>
                     {item.subtitle}
                   </p>
@@ -91,7 +84,7 @@ export function TrustBarSection() {
                     {item.desc}
                   </p>
                 </div>
-              </motion.div>
+              </div>
             )
           })}
         </div>

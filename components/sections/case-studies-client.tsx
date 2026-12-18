@@ -41,18 +41,18 @@ const CASE_STUDIES: CaseStudy[] = [
   {
     id: 'dhruvaos-agentic-ai-operations',
     title: 'Agentic AI in DhruvaOS: Autonomous Goal-Driven Enterprise Workflows & AST Tool Calling',
-    subtitle: 'State-graph cognitive multi-agent orchestration replacing manual administrative form-filling ahead of November 14 Full Launch.',
+    subtitle: 'State-graph cognitive multi-agent orchestration replacing manual administrative form-filling.',
     systemProfile: 'DhruvaOS Autonomous Cognitive Engine (Proprietary SaaS)',
     industry: 'Enterprise AI & Autonomous Operations',
     category: 'ai',
     categoryLabel: 'Agentic AI & Agent Systems',
-    timeframe: 'In Production · Beta Live · Full Launch November 14, 2026',
+    timeframe: 'EducationOS ERP · In QA & Pilot Onboarding',
     blogUrl: '/blog/agentic-ai-in-dhruvaos-autonomous-enterprise-erp-agi',
     blogReadTime: '14 min read',
     metrics: [
       { value: '100%', label: 'AST Type Safety', desc: 'Zero unparameterized SQL or unsafe AST execution' },
-      { value: '< 350ms', label: 'Cognitive Parsing', desc: 'Sub-second multi-agent intent routing' },
-      { value: '84%', label: 'Time Reduction', desc: 'Manual operational reviews automated via LangGraph' },
+      { value: 'Validated', label: 'Schema Constraints', desc: 'Deterministic Pydantic v2 & approval gates' },
+      { value: 'HITL', label: 'Human Oversight', desc: 'Threshold-gated AI workflows audited by humans' },
       { value: '7-Year', label: 'WORM Retention', desc: 'Immutable audit trails mirrored to S3 Object Lock' },
     ],
     challenge:
@@ -71,19 +71,19 @@ const CASE_STUDIES: CaseStudy[] = [
   {
     id: 'dhruvaos-multitenant-erp-architecture',
     title: 'DhruvaOS Foundation: Shared Schema Multi-Tenancy with PostgreSQL Row-Level Security',
-    subtitle: 'Enforcing institutional data isolation with database-native Row-Level Security (RLS) and sub-10ms Zitadel OIDC authorization.',
+    subtitle: 'Enforcing institutional data isolation with database-native Row-Level Security (RLS) and local JWT OIDC verification.',
     systemProfile: 'DhruvaOS Cloud ERP Foundation Architecture',
     industry: 'Enterprise Cloud ERP',
     category: 'erp',
     categoryLabel: 'Enterprise ERP',
-    timeframe: 'Foundation v2.6 · Full Launch November 14, 2026',
+    timeframe: 'Foundation Architecture · EducationOS QA',
     blogUrl: '/blog/architecting-dhruvaos-foundation-schema-per-tenant-postgresql',
     blogReadTime: '13 min read',
     metrics: [
-      { value: '99.6%', label: 'Latency Reduction', desc: 'p95 API response maintained under 42ms' },
-      { value: '99.98%', label: 'SLA Availability', desc: 'High-throughput concurrency with zero row locks' },
-      { value: '100%', label: 'Tenant Isolation', desc: 'Kernel-enforced PostgreSQL Row-Level Security' },
-      { value: 'Zero', label: 'Data Leak Surface', desc: 'Transaction-local tenant session binding per request' },
+      { value: 'JWKS Cache', label: 'Local Token Check', desc: 'Eliminates per-request remote IdP lookup overhead' },
+      { value: 'Multi-AZ', label: 'HA Architecture', desc: 'Isolated connection pooling and async workers' },
+      { value: 'RLS Enforced', label: 'Tenant Isolation', desc: 'Database-level PostgreSQL Row-Level Security' },
+      { value: 'Scoped RLS', label: 'Session Binding', desc: 'Transaction-local tenant session binding per request' },
     ],
     challenge:
       'Multi-tenant enterprise ERPs require absolute data isolation, sub-second query performance, and atomic migrations. Traditional schema-per-tenant approaches cause migration bottlenecks and connection pool bloat, while naive application-layer WHERE filters risk catastrophic data leaks if a filter is omitted.',
@@ -91,7 +91,7 @@ const CASE_STUDIES: CaseStudy[] = [
       'NeelStack engineered the DhruvaOS Foundation 9-component topology using a unified Shared Schema with forced PostgreSQL 16 Row-Level Security (RLS). Database transactions dynamically set app.current_tenant_id from verified Zitadel OIDC JWTs. Heavy background tasks (report cards, payroll, fee receipt exports) are offloaded to Celery worker clusters backed by Redis 7.',
     architectureHighlights: [
       'PostgreSQL 16 Shared Schema RLS isolation with dynamic session context routing',
-      'FastAPI async core engine capable of processing 12,000 requests/second per container pod',
+      'FastAPI async core engine designed for high-concurrency worker pooling per container pod',
       'Stateless Zitadel enterprise identity provider with background in-memory JWKS cache',
       'Direct NIC GST e-Invoicing integration with automated digital signature verification',
     ],
@@ -110,15 +110,15 @@ const CASE_STUDIES: CaseStudy[] = [
     blogUrl: '/blog/architecting-toolvines-client-side-utility-engine-nextjs-16',
     blogReadTime: '11 min read',
     metrics: [
-      { value: '94%', label: 'Server Cost Saved', desc: 'Shifted 95% of document compute to client browser' },
+      { value: 'Zero Upload', label: 'Server File Storage', desc: 'Documents execute locally inside client browser memory' },
       { value: '100%', label: 'Client Data Privacy', desc: 'Zero document retention on remote cloud storage' },
-      { value: '< 120ms', label: 'Processing Latency', desc: 'Local memory image resizing and format conversion' },
-      { value: '100/100', label: 'Core Web Vitals', desc: 'Lighthouse score across 100+ intent landing routes' },
+      { value: 'WASM', label: 'Local Execution', desc: 'In-browser image resizing and format conversion' },
+      { value: 'Static Edge', label: 'Global Delivery', desc: 'Engineered for fast Core Web Vitals via CDN edge caching' },
     ],
     challenge:
       'Traditional online file converter sites upload confidential user documents to remote cloud servers, creating severe compliance and privacy vulnerabilities under GDPR and India\'s DPDPA 2023, while generating substantial ongoing server compute and storage overhead. The engineering objective was to provide instant image compression, PDF editing, and conversion workflows without ever retaining private user files on a remote server.',
     solution:
-      'NeelStack architected ToolVines on a browser-native execution model. Using WebAssembly (WASM), HTML5 OffscreenCanvas, and disposable Web Workers, file operations execute inside the visitor\'s browser memory buffer and are garbage-collected immediately upon completion. A hybrid AI provider using Google Gemini 1.5 Flash streams tokens in sub-500ms with Upstash Redis edge rate limiting.',
+      'NeelStack architected ToolVines on a browser-native execution model. Using WebAssembly (WASM), HTML5 OffscreenCanvas, and disposable Web Workers, file operations execute inside the visitor\'s browser memory buffer and are garbage-collected immediately upon completion. Server-assisted tools remain stateless and rate-limited at the edge.',
     architectureHighlights: [
       'Browser-native WASM and OffscreenCanvas execution eliminating server-side file uploads',
       'Next.js 16 App Router manifest-driven routing across 100+ programmatically generated tools',
@@ -140,15 +140,15 @@ const CASE_STUDIES: CaseStudy[] = [
     blogUrl: '/blog/achieving-sub-50ms-api-latency-fastapi-redis-async-python',
     blogReadTime: '10 min read',
     metrics: [
-      { value: '38ms', label: 'p95 Latency', desc: 'Sub-50ms response under sustained high-volume load' },
-      { value: '82%', label: 'Serialization Speedup', desc: 'Achieved with Pydantic v2 Rust core' },
-      { value: '100%', label: 'WORM Compliance', desc: 'Immutable audit logs mirrored to S3 Object Lock' },
-      { value: '< 0.001%', label: 'Error Rate', desc: 'Fault-tolerant connection pooling with asyncpg' },
+      { value: 'Load-Tested', label: 'Async Pipeline', desc: 'Benchmarked with k6, uvloop, and asyncpg pools' },
+      { value: 'Pydantic v2', label: 'Rust Serialization', desc: 'High-throughput typed schema validation core' },
+      { value: 'WORM', label: 'Audit Retention', desc: 'Immutable audit trails mirrored to S3 Object Lock' },
+      { value: 'Pooled', label: 'Fault Tolerance', desc: 'Tuned asyncpg pooling with cache-stampede protection' },
     ],
     challenge:
-      'Enterprise transaction systems handling thousands of concurrent requests often suffer from slow serialization latency in Python, database connection exhaustion, and cache stampede cascades when hot keys expire. Additionally, statutory compliance mandates under RBI, SEBI, and India\'s DPDPA require immutable, tamper-evident audit logs that cannot be overwritten.',
+      'Python transaction systems handling high concurrency often suffer from serialization overhead, connection pool exhaustion, and cache stampede cascades when hot keys expire. Additionally, statutory compliance workflows under RBI, SEBI, and India\'s DPDPA require immutable, tamper-evident audit logs.',
     solution:
-      'We standardized on FastAPI with uvloop replacing the default asyncio event loop, yielding a 3x throughput gain. Pydantic v2 with its Rust-based validation core reduced serialization overhead by 82%. We implemented tuned asyncpg connection pools with stamped-lock Redis caching to eliminate stampedes, and streamed all state mutations to AWS S3 Object Lock in Compliance Mode.',
+      'We standardized on FastAPI with uvloop replacing the default asyncio event loop for higher async throughput, combined with Pydantic v2 Rust-backed validation, tuned asyncpg connection pools with stamped-lock Redis caching, and S3 Object Lock WORM audit log retention.',
     architectureHighlights: [
       'uvloop Cython event loop integration providing Node/Go level request handling throughput',
       'Pydantic v2 Rust serialization engine eliminating CPU parsing bottlenecks',
@@ -156,7 +156,7 @@ const CASE_STUDIES: CaseStudy[] = [
       'WORM (Write Once Read Many) immutable audit trails locked under statutory retention rules',
     ],
     technologies: ['Python FastAPI', 'uvloop', 'Pydantic v2', 'asyncpg', 'Redis Cluster', 'AWS S3 Object Lock'],
-    statutoryCompliance: ['India DPDPA 2023 Section 9', 'WORM Immutable Audit Log Mandate', 'SOC2 / HIPAA Standards'],
+    statutoryCompliance: ['India DPDPA 2023 Alignment', 'WORM Immutable Audit Logs', 'Role-Based Access Controls'],
   },
 ]
 
@@ -182,23 +182,23 @@ export function CaseStudiesClient() {
         {/* Executive Trust & Engineering Benchmark Bar */}
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 p-6 sm:p-7 rounded-3xl border-2 border-border/80 bg-card/80 backdrop-blur-xl shadow-lg tactile-card-3d">
           <div className="space-y-1">
-            <span className="text-2xl sm:text-3xl font-heading font-black text-primary">100% Valid</span>
-            <p className="text-xs font-bold text-foreground">Defensible Systems</p>
-            <p className="text-[11px] text-muted-foreground">Real production architectures only</p>
+            <span className="text-2xl sm:text-3xl font-heading font-black text-primary">Reference</span>
+            <p className="text-xs font-bold text-foreground">Product &amp; System Studies</p>
+            <p className="text-[11px] text-muted-foreground">Built across internal &amp; pilot systems</p>
           </div>
           <div className="space-y-1">
-            <span className="text-2xl sm:text-3xl font-heading font-black text-cyan-600 dark:text-cyan-400">&lt; 50ms</span>
-            <p className="text-xs font-bold text-foreground">p95 API Latency Standard</p>
-            <p className="text-[11px] text-muted-foreground">FastAPI + Redis caching benchmarks</p>
+            <span className="text-2xl sm:text-3xl font-heading font-black text-cyan-600 dark:text-cyan-400">Load-Tested</span>
+            <p className="text-xs font-bold text-foreground">FastAPI + Redis Benchmarks</p>
+            <p className="text-[11px] text-muted-foreground">Async pooling &amp; cached query patterns</p>
           </div>
           <div className="space-y-1">
-            <span className="text-2xl sm:text-3xl font-heading font-black text-emerald-600 dark:text-emerald-400">100%</span>
-            <p className="text-xs font-bold text-foreground">Statutory Compliance</p>
-            <p className="text-[11px] text-muted-foreground">GST, DPDPA 2023 &amp; WORM audit readiness</p>
+            <span className="text-2xl sm:text-3xl font-heading font-black text-emerald-600 dark:text-emerald-400">DPDP 2023</span>
+            <p className="text-xs font-bold text-foreground">Regulatory Alignment</p>
+            <p className="text-[11px] text-muted-foreground">GST, audit logging &amp; privacy controls</p>
           </div>
           <div className="space-y-1">
-            <span className="text-2xl sm:text-3xl font-heading font-black text-violet-600 dark:text-violet-400">Zero</span>
-            <p className="text-xs font-bold text-foreground">Data Leak Vulnerability</p>
+            <span className="text-2xl sm:text-3xl font-heading font-black text-violet-600 dark:text-violet-400">RLS Enforced</span>
+            <p className="text-xs font-bold text-foreground">Multi-Tenant Boundary</p>
             <p className="text-[11px] text-muted-foreground">Shared schema PostgreSQL RLS isolation</p>
           </div>
         </div>

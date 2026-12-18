@@ -337,6 +337,11 @@ export function ParticleLogoCanvas({
     let isDisposed = false
     let imageObj: HTMLImageElement | null = null
 
+    // Check prefers-reduced-motion early so checkTheme can redraw static frame cleanly
+    const prefersReducedMotion = window.matchMedia(
+      '(prefers-reduced-motion: reduce)'
+    ).matches
+
     // Initialize theme detector
     const checkTheme = () => {
       if (typeof document !== 'undefined') {
@@ -352,6 +357,16 @@ export function ParticleLogoCanvas({
             p.targetG = target.g
             p.targetB = target.b
           }
+          if (prefersReducedMotion && particlesRef.current.length > 0) {
+            const rect = container.getBoundingClientRect()
+            ctx.clearRect(0, 0, Math.floor(rect.width) || 400, Math.floor(rect.height) || 400)
+            for (const p of particlesRef.current) {
+              ctx.fillStyle = `rgb(${Math.round(p.targetR)}, ${Math.round(p.targetG)}, ${Math.round(p.targetB)})`
+              ctx.beginPath()
+              ctx.arc(p.originX, p.originY, p.size, 0, Math.PI * 2)
+              ctx.fill()
+            }
+          }
         }
       }
     }
@@ -366,11 +381,6 @@ export function ParticleLogoCanvas({
       attributes: true,
       attributeFilter: ['class'],
     })
-
-    // Check prefers-reduced-motion
-    const prefersReducedMotion = window.matchMedia(
-      '(prefers-reduced-motion: reduce)'
-    ).matches
 
     // Resize handler
     const setupCanvas = () => {
@@ -391,6 +401,16 @@ export function ParticleLogoCanvas({
       particlesRef.current = sampleParticles(imageObj, w, h)
       setIsLoaded(true)
       onReady?.()
+
+      if (prefersReducedMotion) {
+        ctx.clearRect(0, 0, w, h)
+        for (const p of particlesRef.current) {
+          ctx.fillStyle = `rgb(${Math.round(p.targetR)}, ${Math.round(p.targetG)}, ${Math.round(p.targetB)})`
+          ctx.beginPath()
+          ctx.arc(p.originX, p.originY, p.size, 0, Math.PI * 2)
+          ctx.fill()
+        }
+      }
     }
 
     // Load Image or Text
@@ -420,26 +440,49 @@ export function ParticleLogoCanvas({
     })
     resizeObserver.observe(container)
 
-    // Viewport IntersectionObserver to pause loop off-screen
+    const startLoop = () => {
+      if (isDisposed || prefersReducedMotion || animIdRef.current !== null) return
+      if (!isVisibleRef.current || document.visibilityState === 'hidden') return
+      lastTime = performance.now()
+      animIdRef.current = requestAnimationFrame(animate)
+    }
+
+    // Viewport IntersectionObserver to pause/resume RAF loop off-screen
     const intersectionObserver = new IntersectionObserver(
       (entries) => {
         const entry = entries[0]
-        isVisibleRef.current = entry ? entry.isIntersecting : true
+        const nowVisible = entry ? entry.isIntersecting : true
+        isVisibleRef.current = nowVisible
+        if (nowVisible) {
+          startLoop()
+        } else if (animIdRef.current !== null) {
+          cancelAnimationFrame(animIdRef.current)
+          animIdRef.current = null
+        }
       },
       { threshold: 0.05 }
     )
     intersectionObserver.observe(container)
 
+    const handleVisibilityChange = () => {
+      if (document.visibilityState === 'hidden') {
+        if (animIdRef.current !== null) {
+          cancelAnimationFrame(animIdRef.current)
+          animIdRef.current = null
+        }
+      } else {
+        startLoop()
+      }
+    }
+    document.addEventListener('visibilitychange', handleVisibilityChange)
+
     // Main animation loop
     let lastTime = performance.now()
 
     const animate = (currentTime: number) => {
-      if (isDisposed) return
-
-      if (!isVisibleRef.current) {
-        animIdRef.current = requestAnimationFrame(animate)
-        return
-      }
+      animIdRef.current = null
+      if (isDisposed || prefersReducedMotion) return
+      if (!isVisibleRef.current || document.visibilityState === 'hidden') return
 
       const dt = Math.min((currentTime - lastTime) / 1000, 0.1)
       lastTime = currentTime
@@ -585,10 +628,14 @@ export function ParticleLogoCanvas({
         ctx.fill()
       }
 
-      animIdRef.current = requestAnimationFrame(animate)
+      if (!prefersReducedMotion && isVisibleRef.current) {
+        animIdRef.current = requestAnimationFrame(animate)
+      }
     }
 
-    animIdRef.current = requestAnimationFrame(animate)
+    if (!prefersReducedMotion && document.visibilityState !== 'hidden') {
+      animIdRef.current = requestAnimationFrame(animate)
+    }
 
     // Pointer Event Handlers
     const updatePointer = (clientX: number, clientY: number) => {
@@ -672,6 +719,7 @@ export function ParticleLogoCanvas({
       themeObserver.disconnect()
       resizeObserver.disconnect()
       intersectionObserver.disconnect()
+      document.removeEventListener('visibilitychange', handleVisibilityChange)
       container.removeEventListener('pointermove', handlePointerMove)
       container.removeEventListener('pointerleave', handlePointerLeave)
       container.removeEventListener('pointerdown', handlePointerDown)

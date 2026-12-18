@@ -18,14 +18,13 @@ interface AnimateOnScrollProps {
  */
 export function AnimateOnScroll({ children, className, delay = 0 }: AnimateOnScrollProps) {
   const ref = useRef<HTMLDivElement>(null)
-  const [isVisible, setIsVisible] = useState(false)
+  const [isVisible, setIsVisible] = useState(true)
 
   useEffect(() => {
     const el = ref.current
     if (!el) return
 
-    // Fallback if IntersectionObserver unavailable or reduced motion active
-    if (typeof IntersectionObserver === 'undefined' || window.matchMedia('(prefers-color-scheme: reduce)').matches) {
+    if (typeof IntersectionObserver === 'undefined' || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
       setIsVisible(true)
       return
     }
@@ -50,7 +49,7 @@ export function AnimateOnScroll({ children, className, delay = 0 }: AnimateOnScr
       style={{ animationDelay: `${delay}ms` }}
       className={cn(
         'transition-all duration-500',
-        isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4',
+        isVisible ? 'opacity-100 translate-y-0' : 'opacity-100 translate-y-0',
         className
       )}
     >

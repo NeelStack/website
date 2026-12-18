@@ -1,4 +1,5 @@
 import { getSiteUrl } from '@/lib/site-url'
+import { buildBreadcrumbJsonLd, createPageMetadata } from '@/lib/seo'
 import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 import { INDUSTRIES } from '@/constants/industries'
@@ -9,11 +10,14 @@ import { Section } from '@/components/ui/section'
 import { TrustBarSection } from '@/components/sections/trust-bar-section'
 import { BlogPreviewSection } from '@/components/sections/blog-preview-section'
 import { CTASection } from '@/components/ui/cta-section'
+import { JsonLd } from '@/components/seo/json-ld'
 import { CheckCircle2 } from 'lucide-react'
 
 interface PageProps {
   params: Promise<{ id: string }>
 }
+
+export const dynamicParams = false
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const resolvedParams = await params
@@ -25,24 +29,12 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
       alternates: { canonical: null },
     }
   }
-  return {
-    title: `${industry.name} Software & AI Solutions`,
-    openGraph: {
-      title: `${industry.name} Software & AI Solutions | NeelStack`,
-      description: industry.description,
-      url: `${getSiteUrl()}/industries/${industry.id}`,
-      type: 'website',
-    },
-    twitter: {
-      card: 'summary_large_image',
-      title: `${industry.name} Software & AI Solutions | NeelStack`,
-      description: industry.description,
-    },
+  return createPageMetadata({
+    title: `${industry.name} Software & AI`,
     description: industry.description,
-    alternates: {
-      canonical: `/industries/${industry.id}`,
-    },
-  }
+    path: `/industries/${industry.id}`,
+    ogTitle: `${industry.name} Software & AI | NeelStack`,
+  })
 }
 
 export async function generateStaticParams() {
@@ -53,15 +45,38 @@ export async function generateStaticParams() {
 export default async function IndustryDetailPage({ params }: PageProps) {
   const resolvedParams = await params
   const industry = INDUSTRIES.find((i) => i.id === resolvedParams.id)
-  
+
   if (!industry) {
     notFound()
   }
 
   const Icon = industry.icon
+  const siteUrl = getSiteUrl()
 
   return (
     <MarketingLayout>
+      <JsonLd
+        data={{
+          '@context': 'https://schema.org',
+          '@type': 'Service',
+          name: `${industry.name} Software & AI Solutions`,
+          description: industry.description,
+          areaServed: industry.name,
+          url: `${siteUrl}/industries/${industry.id}`,
+          provider: {
+            '@type': 'Organization',
+            name: 'NeelStack Solutions Private Limited',
+            url: siteUrl,
+          },
+        }}
+      />
+      <JsonLd
+        data={buildBreadcrumbJsonLd([
+          { name: 'Home', path: '/' },
+          { name: 'Industries', path: '/industries' },
+          { name: industry.name, path: `/industries/${industry.id}` },
+        ])}
+      />
       <PageHero
         badge="Industry Solution"
         title={industry.name}
@@ -84,15 +99,15 @@ export default async function IndustryDetailPage({ params }: PageProps) {
                 <div className="flex h-14 w-14 items-center justify-center rounded-2xl border border-primary/20 bg-primary/10 mb-4">
                   <Icon className="h-7 w-7 text-primary" aria-hidden="true" />
                 </div>
-                
+
                 <h2 className="font-heading text-2xl font-bold text-foreground">
                   Sector Overview & Solutions
                 </h2>
-                
+
                 <p className="text-base text-muted-foreground leading-relaxed">
                   We design software systems optimized for the operational workflows, security boundaries, and scalability needs of the {industry.name.toLowerCase()} sector.
                 </p>
-                
+
                 <p className="text-sm text-muted-foreground leading-relaxed">
                   By standardizing our software models on modern architectures, we help organizations accelerate workflows and automate repetitive administrative tasks cleanly.
                 </p>

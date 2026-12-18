@@ -1,7 +1,6 @@
-import { Analytics } from '@vercel/analytics/next'
 import Script from 'next/script'
 import type { Metadata, Viewport } from 'next'
-import { Inter, Plus_Jakarta_Sans, Space_Grotesk, Geist, Geist_Mono } from 'next/font/google'
+import { Inter, Plus_Jakarta_Sans, Geist_Mono } from 'next/font/google'
 import './globals.css'
 import { getSiteUrl } from '@/lib/site-url'
 import { JsonLd } from '@/components/seo/json-ld'
@@ -16,21 +15,9 @@ const inter = Inter({
   display: 'swap',
 })
 
-const spaceGrotesk = Space_Grotesk({
-  subsets: ['latin'],
-  variable: '--font-space-grotesk',
-  display: 'swap',
-})
-
 const jakarta = Plus_Jakarta_Sans({
   subsets: ['latin'],
   variable: '--font-jakarta',
-  display: 'swap',
-})
-
-const geist = Geist({
-  subsets: ['latin'],
-  variable: '--font-geist',
   display: 'swap',
 })
 
@@ -43,11 +30,11 @@ const geistMono = Geist_Mono({
 export const metadata: Metadata = {
   metadataBase: new URL(getSiteUrl()),
   title: {
-    default: 'NeelStack Solutions | Software Products & AI Systems',
-    template: '%s | NeelStack Solutions',
+    default: 'NeelStack | Technology. Products. Intelligence.',
+    template: '%s | NeelStack',
   },
   description:
-    'NeelStack Solutions builds software products, AI systems and digital platforms, including ToolVines and DhruvaOS.',
+    'Indian technology and product innovation company building intelligent platforms (DhruvaOS, ToolVines), enterprise AI systems, and IT engineering services.',
   keywords: [
     'NeelStack Solutions',
     'Software products India',
@@ -70,10 +57,10 @@ export const metadata: Metadata = {
     type: 'website',
     locale: 'en_US',
     url: getSiteUrl(),
-    siteName: 'NeelStack Solutions',
-    title: 'NeelStack Solutions | Software Products & AI Systems',
+    siteName: 'NeelStack',
+    title: 'NeelStack | Technology. Products. Intelligence.',
     description:
-      'NeelStack Solutions builds software products, AI systems and digital platforms, including ToolVines and DhruvaOS.',
+      'Indian technology and product innovation company building intelligent platforms (DhruvaOS, ToolVines), enterprise AI systems, and IT engineering services.',
     images: [
       {
         url: '/opengraph-image',
@@ -150,7 +137,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${inter.variable} ${jakarta.variable} ${spaceGrotesk.variable} ${geist.variable} ${geistMono.variable} bg-background text-foreground`}
+      className={`${inter.variable} ${jakarta.variable} ${geistMono.variable} bg-background text-foreground`}
       data-scroll-behavior="smooth"
       suppressHydrationWarning
     >
@@ -190,9 +177,9 @@ export default function RootLayout({
         {/* Google Analytics */}
         <Script
           src="https://www.googletagmanager.com/gtag/js?id=G-4LKMDMPC3J"
-          strategy="afterInteractive"
+          strategy="lazyOnload"
         />
-        <Script id="google-analytics" strategy="afterInteractive">
+        <Script id="google-analytics" strategy="lazyOnload">
           {`
             window.dataLayer = window.dataLayer || [];
             function gtag(){dataLayer.push(arguments);}
@@ -311,7 +298,6 @@ export default function RootLayout({
             {children}
           </NavigationProgressProvider>
         </CurrencyProvider>
-        {process.env.NODE_ENV === 'production' && <Analytics />}
       </body>
     </html>
   )

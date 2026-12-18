@@ -18,6 +18,7 @@ export const INDUSTRIES: Industry[] = [
   {
     id: 'fashion-d2c',
     name: 'Fashion, Apparel & D2C Brands',
+    shortName: 'Fashion & D2C',
     description:
       'Designing high-aesthetic Next.js storefronts, 3D interactive lookbooks, AI size estimation, and social commerce integrations for clothing brands.',
     icon: Shirt,
@@ -34,6 +35,7 @@ export const INDUSTRIES: Industry[] = [
   {
     id: 'education',
     name: 'Education & Academia',
+    shortName: 'Education',
     description:
       'Transforming educational institutions with custom portals, administration platforms, and personalized testing guides.',
     icon: BookOpen,
@@ -50,6 +52,7 @@ export const INDUSTRIES: Industry[] = [
   {
     id: 'healthcare',
     name: 'Healthcare Providers',
+    shortName: 'Healthcare',
     description:
       'Designing web applications and operational tools tailored for clinics, laboratories, and health services.',
     icon: HeartPulse,
@@ -66,6 +69,7 @@ export const INDUSTRIES: Industry[] = [
   {
     id: 'pharmaceutical',
     name: 'Pharmaceutical Systems',
+    shortName: 'Pharma',
     description:
       'Helping pharmaceutical brand developers manage distribution, inventory tracking, CMS interfaces, and third-party manufacturing checks.',
     icon: FlaskConical,
@@ -82,6 +86,7 @@ export const INDUSTRIES: Industry[] = [
   {
     id: 'government',
     name: 'Government & Public Sector',
+    shortName: 'Government',
     description:
       'Providing citizen assistance utilities, conversational schemes search algorithms, and guidelines tools.',
     icon: Building2,
@@ -98,6 +103,7 @@ export const INDUSTRIES: Industry[] = [
   {
     id: 'retail',
     name: 'Retail & Digital Commerce',
+    shortName: 'Retail & Commerce',
     description:
       'Empowering book stores, retailers, and distributors with point of sale, billing, and stock analytics platforms.',
     icon: ShoppingCart,
@@ -114,6 +120,7 @@ export const INDUSTRIES: Industry[] = [
   {
     id: 'startups',
     name: 'Startups & SaaS Projects',
+    shortName: 'Startups & SaaS',
     description:
       'Accelerating early-stage businesses with high-fidelity React frontends, robust Python backends, and cloud hosting setups.',
     icon: Rocket,

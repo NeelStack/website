@@ -1,35 +1,49 @@
 import { getSiteUrl } from '@/lib/site-url'
+import { buildBreadcrumbJsonLd, createPageMetadata } from '@/lib/seo'
 import type { Metadata } from 'next'
 import { MarketingLayout } from '@/components/layouts/marketing-layout'
 import { PageHero } from '@/components/ui/page-hero'
 import { Container } from '@/components/ui/container'
+import { JsonLd } from '@/components/seo/json-ld'
 import { SITE_CONFIG } from '@/constants/site'
 
-export const metadata: Metadata = {
+export const metadata: Metadata = createPageMetadata({
   title: 'Terms of Service',
-  openGraph: {
-    title: 'Terms of Service | NeelStack Solutions',
-    description: 'Terms of service and software development engagement guidelines of NeelStack Solutions Private Limited.',
-    url: `${getSiteUrl()}/terms`,
-    type: 'website',
-  },
-  twitter: {
-    card: 'summary_large_image',
-    title: 'Terms of Service | NeelStack Solutions',
-    description: 'Terms of service and software development engagement guidelines of NeelStack Solutions Private Limited.',
-  },
   description:
-    'Terms of Service for NeelStack Solutions Private Limited — the rules and conditions governing use of our website and services.',
-  alternates: {
-    canonical: '/terms',
-  },
-}
+    'Terms of Service governing access, acceptable use, intellectual property, and service engagements across our software and platform ecosystem.',
+  path: '/terms',
+  ogTitle: 'Terms of Service | NeelStack',
+  ogDescription:
+    'Terms of service and software development engagement guidelines.',
+})
 
-const LAST_UPDATED = 'September 1, 2026'
+const LAST_UPDATED = 'December 17, 2026'
 
 export default function TermsOfServicePage() {
+  const siteUrl = getSiteUrl()
+
   return (
     <MarketingLayout>
+      <JsonLd
+        data={{
+          '@context': 'https://schema.org',
+          '@type': 'WebPage',
+          name: 'Terms of Service — NeelStack Solutions',
+          url: `${siteUrl}/terms`,
+          dateModified: '2026-12-17',
+          publisher: {
+            '@type': 'Organization',
+            name: 'NeelStack Solutions Private Limited',
+            url: siteUrl,
+          },
+        }}
+      />
+      <JsonLd
+        data={buildBreadcrumbJsonLd([
+          { name: 'Home', path: '/' },
+          { name: 'Terms of Service', path: '/terms' },
+        ])}
+      />
       <PageHero
         badge="Legal"
         title="Terms of Service"
@@ -63,7 +77,10 @@ export default function TermsOfServicePage() {
                 All content on this website, including text, graphics, logos, and code, is the property of NeelStack and is protected by applicable intellectual property laws.
               </p>
               <p className="mt-3">
-                For client engagements, intellectual property ownership is governed by the specific agreement or SOW. Unless otherwise agreed in writing, source code and deliverables created for a client are transferred to the client upon full payment.
+                For client engagements, intellectual property ownership is governed by the specific Master Services Agreement (MSA) or SOW. Unless otherwise agreed in writing, custom source code and deliverables created for a client transfer to the client upon settlement of the corresponding milestone invoices or full contract payment, excluding NeelStack pre-existing tools and open-source third-party components licensed separately.
+              </p>
+              <p className="mt-3">
+                Contributors, contract engineers, and delivery partner agencies engaged through NeelStack operate under distinct written independent contractor, employment, or vendor partner agreements clarifying IP assignment, confidentiality, and engagement relationship.
               </p>
             </div>
 

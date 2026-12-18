@@ -4,6 +4,7 @@ import Image from 'next/image'
 import Link from 'next/link'
 import { SERVICES } from '@/constants/services'
 import { INDUSTRIES } from '@/constants/industries'
+import { createPageMetadata } from '@/lib/seo'
 import { getSiteUrl } from '@/lib/site-url'
 import { MarketingLayout } from '@/components/layouts/marketing-layout'
 import { PageHero } from '@/components/ui/page-hero'
@@ -34,6 +35,8 @@ interface PageProps {
   params: Promise<{ id: string }>
 }
 
+export const dynamicParams = false
+
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const resolvedParams = await params
   const service = SERVICES.find((s) => s.id === resolvedParams.id)
@@ -44,10 +47,14 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
       alternates: { canonical: null },
     }
   }
-  return {
-    title: `${service.name} — ${service.category} Engineering`,
-    
-  }
+  return createPageMetadata({
+    title: service.name,
+    description: service.description,
+    path: `/services/${service.id}`,
+    keywords: [service.name, service.category, ...service.highlights.slice(0, 6)],
+    ogTitle: `${service.name} | NeelStack`,
+    ogImageAlt: `${service.name} — NeelStack Engineering`,
+  })
 }
 
 export async function generateStaticParams() {
@@ -57,22 +64,22 @@ export async function generateStaticParams() {
 
 /* ── Illustration map: service id → image path ── */
 const SERVICE_ILLUSTRATIONS: Record<string, string> = {
-  'ai-development':        '/images/illustrations/service-ai.png',
-  'web-applications':      '/images/illustrations/service-web-dev.png',
-  'mobile-development':    '/images/illustrations/hero-developer.png',
-  'custom-software':       '/images/illustrations/service-web-dev.png',
-  'workflow-automation':   '/images/illustrations/service-ai.png',
-  'enterprise-platforms':  '/images/illustrations/service-web-dev.png',
-  'api-development':       '/images/illustrations/service-ai.png',
-  'database-systems':      '/images/illustrations/service-ai.png',
-  'devops-cloud':          '/images/illustrations/service-ai.png',
-  'technology-consulting': '/images/illustrations/cta-advisor.png',
-  'ui-ux-design':          '/images/illustrations/cta-advisor.png',
-  'legacy-modernisation':  '/images/illustrations/service-web-dev.png',
-  'contract-engineering':  '/images/illustrations/hero-developer.png',
-  'dedicated-teams':       '/images/illustrations/service-web-dev.png',
-  'ai-model-evaluation':   '/images/illustrations/service-ai.png',
-  'ai-data-annotation':    '/images/illustrations/service-ai.png',
+  'ai-development':        '/images/illustrations/service-ai.webp',
+  'web-applications':      '/images/illustrations/service-web-dev.webp',
+  'mobile-development':    '/images/illustrations/hero-developer.webp',
+  'custom-software':       '/images/illustrations/service-web-dev.webp',
+  'workflow-automation':   '/images/illustrations/service-ai.webp',
+  'enterprise-platforms':  '/images/illustrations/service-web-dev.webp',
+  'api-development':       '/images/illustrations/service-ai.webp',
+  'database-systems':      '/images/illustrations/service-ai.webp',
+  'devops-cloud':          '/images/illustrations/service-ai.webp',
+  'technology-consulting': '/images/illustrations/cta-advisor.webp',
+  'ui-ux-design':          '/images/illustrations/cta-advisor.webp',
+  'legacy-modernisation':  '/images/illustrations/service-web-dev.webp',
+  'contract-engineering':  '/images/illustrations/hero-developer.webp',
+  'dedicated-teams':       '/images/illustrations/service-web-dev.webp',
+  'ai-model-evaluation':   '/images/illustrations/service-ai.webp',
+  'ai-data-annotation':    '/images/illustrations/service-ai.webp',
 }
 
 /* ── Generic fallback FAQs used only if a service has no faqs ── */
@@ -104,7 +111,7 @@ export default async function ServiceDetailPage({ params }: PageProps) {
 
   const Icon = service.icon
   const faqs = service.faqs ?? FALLBACK_FAQS
-  const illustrationSrc = SERVICE_ILLUSTRATIONS[resolvedParams.id] ?? '/images/illustrations/hero-developer.png'
+  const illustrationSrc = SERVICE_ILLUSTRATIONS[resolvedParams.id] ?? '/images/illustrations/hero-developer.webp'
   const siteUrl = getSiteUrl()
 
   // Related complementary services (exclude current)
@@ -233,7 +240,7 @@ export default async function ServiceDetailPage({ params }: PageProps) {
                   <div className="p-4 rounded-xl border border-border bg-card flex items-start gap-3 tactile-card-3d">
                     <Shield className="h-5 w-5 text-primary shrink-0 mt-0.5" />
                     <div>
-                      <h4 className="text-sm font-bold text-foreground">Security First</h4>
+                      <h3 className="text-sm font-bold text-foreground">Security First</h3>
                       <p className="text-xs text-muted-foreground mt-0.5">
                         Encrypted data layers, strict RBAC, and least-privilege design by default.
                       </p>
@@ -242,7 +249,7 @@ export default async function ServiceDetailPage({ params }: PageProps) {
                   <div className="p-4 rounded-xl border border-border bg-card flex items-start gap-3 tactile-card-3d">
                     <Code2 className="h-5 w-5 text-primary shrink-0 mt-0.5" />
                     <div>
-                      <h4 className="text-sm font-bold text-foreground">Clean Code</h4>
+                      <h3 className="text-sm font-bold text-foreground">Clean Code</h3>
                       <p className="text-xs text-muted-foreground mt-0.5">
                         TypeScript strict mode, automated CI checks, and comprehensive documentation.
                       </p>
@@ -530,9 +537,9 @@ export default async function ServiceDetailPage({ params }: PageProps) {
                 <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-emerald-500/10 border border-emerald-500/20 text-emerald-400">
                   <Server className="h-5 w-5" />
                 </div>
-                <h3 className="text-sm font-bold text-foreground">99.9% Uptime Architecture</h3>
+                <h3 className="text-sm font-bold text-foreground">High-Availability Architecture</h3>
                 <p className="text-xs text-muted-foreground leading-relaxed">
-                  Multi-AZ container failover, database clustering, and automated health recovery checks.
+                  Multi-AZ container failover, database clustering, and automated health checks aligned to project SLA terms.
                 </p>
               </div>
 
@@ -540,9 +547,9 @@ export default async function ServiceDetailPage({ params }: PageProps) {
                 <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-purple-500/10 border border-purple-500/20 text-purple-400">
                   <Shield className="h-5 w-5" />
                 </div>
-                <h3 className="text-sm font-bold text-foreground">SOC 2 & DPDP Baseline</h3>
+                <h3 className="text-sm font-bold text-foreground">DPDP 2023 &amp; Security Controls</h3>
                 <p className="text-xs text-muted-foreground leading-relaxed">
-                  Encrypted data at rest (AES-256) and in transit (TLS 1.3), granular RBAC, and zero-trust perimeter.
+                  Encrypted data at rest (AES-256) and in transit (TLS 1.3), granular RBAC, and controls supporting audit readiness.
                 </p>
               </div>
 
@@ -666,7 +673,7 @@ export default async function ServiceDetailPage({ params }: PageProps) {
                     </div>
                     <div className="flex items-center gap-2">
                       <CheckCircle2 className="h-4 w-4 text-primary shrink-0" />
-                      <span>Zero-Downtime Cutover SLA</span>
+                      <span>Phased Cutover &amp; Rollback Plan</span>
                     </div>
                     <div className="flex items-center gap-2">
                       <CheckCircle2 className="h-4 w-4 text-primary shrink-0" />
@@ -752,7 +759,7 @@ export default async function ServiceDetailPage({ params }: PageProps) {
                 href="/services"
                 className="inline-flex items-center gap-1.5 text-xs font-semibold text-primary hover:underline"
               >
-                Browse all 11 services <ArrowRight className="h-3.5 w-3.5" />
+                Browse all {SERVICES.length} services <ArrowRight className="h-3.5 w-3.5" />
               </Link>
             </div>
 

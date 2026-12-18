@@ -17,14 +17,21 @@
 import fs from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
+import {
+  INDEXNOW_API_ENDPOINT,
+  BING_INDEXNOW_ENDPOINT,
+  getSiteUrl,
+  getIndexNowKey,
+  getIndexNowKeyLocation,
+  getSiteHost,
+  filterEligibleUrls,
+  getPriorityUrls,
+  getAllPublicUrls,
+} from '../lib/indexnow.ts'
 
 const __filename = fileURLToPath(import.meta.url)
 const __dirname = path.dirname(__filename)
 const rootDir = path.resolve(__dirname, '..')
-
-const DEFAULT_KEY = '4efb3296786e407f973201563accd273'
-const INDEXNOW_API_ENDPOINT = 'https://api.indexnow.org/indexnow'
-const BING_INDEXNOW_ENDPOINT = 'https://www.bing.com/indexnow'
 
 function parseArgs() {
   const args = process.argv.slice(2)
@@ -57,24 +64,6 @@ function parseArgs() {
   }
 
   return options
-}
-
-function getSiteUrl() {
-  const envUrl = process.env.NEXT_PUBLIC_SITE_URL?.trim()
-  if (envUrl) return envUrl.replace(/\/+$/, '')
-  return 'https://neelstack.com'
-}
-
-function getKey() {
-  return process.env.INDEXNOW_KEY?.trim() || DEFAULT_KEY
-}
-
-function getHost(baseUrl) {
-  try {
-    return new URL(baseUrl).hostname
-  } catch {
-    return 'neelstack.com'
-  }
 }
 
 function verifyLocalKeyFile(key) {
@@ -117,58 +106,6 @@ async function verifyRemoteKeyFile(baseUrl, key) {
   }
 }
 
-function getPriorityUrlList(baseUrl) {
-  return [
-    `${baseUrl}/`,
-    `${baseUrl}/services`,
-    `${baseUrl}/products`,
-    `${baseUrl}/technologies`,
-    `${baseUrl}/blog`,
-    `${baseUrl}/case-studies`,
-    `${baseUrl}/about`,
-    `${baseUrl}/contact`,
-    `${baseUrl}/pricing`,
-    `${baseUrl}/whitepapers`,
-    `${baseUrl}/whitepapers/ai-company-operating-system`,
-    `${baseUrl}/book-consultation`,
-    `${baseUrl}/request-quote`,
-    `${baseUrl}/products/dhruvaos`,
-    `${baseUrl}/products/toolvines`,
-    `${baseUrl}/services/autonomous-agents`,
-    `${baseUrl}/services/fullstack-ai-engineering`,
-    `${baseUrl}/services/llm-rag-integration`,
-    `${baseUrl}/services/enterprise-chatbots`,
-    `${baseUrl}/services/cloud-native-modernization`,
-    `${baseUrl}/services/mvp-development`,
-  ]
-}
-
-function getAllUrlList(baseUrl) {
-  const priority = getPriorityUrlList(baseUrl)
-  const additional = [
-    `${baseUrl}/industries`,
-    `${baseUrl}/portfolio`,
-    `${baseUrl}/training`,
-    `${baseUrl}/roadmap`,
-    `${baseUrl}/security`,
-    `${baseUrl}/careers`,
-    `${baseUrl}/support`,
-    `${baseUrl}/privacy`,
-    `${baseUrl}/terms`,
-    `${baseUrl}/refund-policy`,
-    `${baseUrl}/blog/why-vertical-ai-operating-systems-beat-horizontal-saas`,
-    `${baseUrl}/blog/building-production-rag-pipelines-anti-patterns`,
-    `${baseUrl}/blog/dhruvaos-modern-education-infrastructure`,
-    `${baseUrl}/blog/autonomous-agent-swarms-langgraph-mcp`,
-    `${baseUrl}/blog/agentic-workflows-replacing-traditional-middleware`,
-    `${baseUrl}/blog/cost-optimization-strategies-frontier-llm-apis`,
-    `${baseUrl}/services/autonomous-agents/for/education`,
-    `${baseUrl}/services/autonomous-agents/for/healthcare`,
-    `${baseUrl}/services/autonomous-agents/for/fintech`,
-  ]
-  return Array.from(new Set([...priority, ...additional]))
-}
-
 async function main() {
   const options = parseArgs()
 
@@ -188,9 +125,9 @@ Commands:
   }
 
   const baseUrl = getSiteUrl()
-  const key = getKey()
-  const host = getHost(baseUrl)
-  const keyLocation = `${baseUrl}/${key}.txt`
+  const key = getIndexNowKey()
+  const host = getSiteHost()
+  const keyLocation = getIndexNowKeyLocation(key)
   const endpoint = options.useBingEndpoint ? BING_INDEXNOW_ENDPOINT : INDEXNOW_API_ENDPOINT
 
   console.log(`\n======================================================`)
@@ -218,11 +155,16 @@ Commands:
 
   let urls = []
   if (options.url) {
-    urls = [options.url]
+    urls = filterEligibleUrls([options.url], host)
+    if (urls.length === 0) {
+      console.error(`❌ Invalid or ineligible URL for host "${host}": ${options.url}`)
+      process.exitCode = 1
+      return
+    }
   } else if (options.all) {
-    urls = getAllUrlList(baseUrl)
+    urls = getAllPublicUrls()
   } else {
-    urls = getPriorityUrlList(baseUrl)
+    urls = getPriorityUrls()
   }
 
   console.log(`Targeting ${urls.length} URLs:`)
@@ -283,6 +225,8 @@ Commands:
     if (status === 200 || status === 202) {
       console.log(`🎉 Search engines (Bing, Yandex, Seznam) have been notified of your URLs!`)
       console.log(`Verify delivery in Bing Webmaster Tools -> IndexNow tab.`)
+    } else {
+      process.exitCode = 1
     }
   } catch (err) {
     console.error(`❌ Network error while submitting to IndexNow: ${err.message}`)

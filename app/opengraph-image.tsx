@@ -1,5 +1,6 @@
 import { ImageResponse } from 'next/og'
 
+export const dynamic = 'force-static'
 export const runtime = 'nodejs'
 
 export const alt = 'NeelStack - AI-Native Product Engineering'
@@ -124,7 +125,9 @@ export default async function Image() {
                 letterSpacing: '0.08em',
               }}
             >
-              <span>✦</span>
+              <svg width="12" height="12" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M8 1L9.8 6.2L15 8L9.8 9.8L8 15L6.2 9.8L1 8L6.2 6.2L8 1Z" fill="#93C5FD" />
+              </svg>
               <span>DPIIT RECOGNIZED · STARTUP INDIA</span>
             </div>
           </div>

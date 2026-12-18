@@ -1,10 +1,12 @@
 import { getSiteUrl } from '@/lib/site-url'
+import { buildBreadcrumbJsonLd, createPageMetadata } from '@/lib/seo'
 import type { Metadata } from 'next'
 import { MarketingLayout } from '@/components/layouts/marketing-layout'
 import { PageHero } from '@/components/ui/page-hero'
 import { Container } from '@/components/ui/container'
 import { TechCategoryBlock } from '@/components/ui/tech-badge'
 import { CTASection } from '@/components/ui/cta-section'
+import { JsonLd } from '@/components/seo/json-ld'
 import {
   Bot,
   Brain,
@@ -18,25 +20,17 @@ import {
   Sparkles,
 } from 'lucide-react'
 
-export const metadata: Metadata = {
-  title: 'Frontier AI & Enterprise Technology Stack',
-  openGraph: {
-    title: 'Frontier AI & Enterprise Technology Stack | NeelStack',
-    description: 'Modern software engineering stack: Next.js 16, Rust WebAssembly, Python FastAPI, LangGraph, Model Context Protocol, and PostgreSQL RLS.',
-    url: `${getSiteUrl()}/technologies`,
-    type: 'website',
-  },
-  twitter: {
-    card: 'summary_large_image',
-    title: 'Frontier AI & Enterprise Technology Stack | NeelStack',
-    description: 'Modern software engineering stack: Next.js 16, Rust WebAssembly, Python FastAPI, and LangGraph.',
-  },
+export const metadata: Metadata = createPageMetadata({
+  title: 'Frontier AI & Enterprise Tech Stack',
   description:
-    'Explore the modern frontier AI ecosystem and enterprise tech stack powering NeelStack — Model Context Protocol (MCP), LangGraph, GraphRAG, Mem0, NeMo Guardrails, Qdrant, Next.js 16, and high-performance cloud backends.',
-  alternates: {
-    canonical: '/technologies',
-  },
-}
+    'Explore our production engineering stack: Model Context Protocol (MCP), LangGraph, GraphRAG, Qdrant, Next.js 16, Rust WASM, and FastAPI backends.',
+  path: '/technologies',
+  ogTitle: 'Frontier AI & Enterprise Tech Stack | NeelStack',
+  ogDescription:
+    'Modern software engineering stack: Next.js 16, Rust WebAssembly, Python FastAPI, LangGraph, Model Context Protocol, and PostgreSQL RLS.',
+  twitterDescription:
+    'Modern software engineering stack: Next.js 16, Rust WebAssembly, Python FastAPI, and LangGraph.',
+})
 
 interface AILayer {
   step: string
@@ -280,12 +274,12 @@ const ENTERPRISE_STACK_CATEGORIES = [
   {
     title: 'Cloud & Edge Infrastructure',
     technologies: [
-      'AWS Multi-Region',
-      'Vercel Edge Network',
-      'Cloudflare Workers & WAF',
+      'AWS CloudFront & S3 Edge',
+      'AWS ECS & Lambda',
+      'Cloudflare DNS & WAF',
       'Google Cloud Platform',
       'Azure Cloud',
-      'Fly.io Edge',
+      'Managed Container Runtimes',
     ],
   },
   {
@@ -335,8 +329,31 @@ const ENTERPRISE_STACK_CATEGORIES = [
 ]
 
 export default function TechnologiesPage() {
+  const siteUrl = getSiteUrl()
+
   return (
     <MarketingLayout>
+      <JsonLd
+        data={{
+          '@context': 'https://schema.org',
+          '@type': 'WebPage',
+          name: 'Frontier AI & Enterprise Technology Stack — NeelStack Solutions',
+          description:
+            'End-to-end cognitive and cloud architecture: foundation models, Model Context Protocol (MCP), LangGraph, GraphRAG, NeMo Guardrails, Qdrant, Next.js 16, and Python FastAPI.',
+          url: `${siteUrl}/technologies`,
+          publisher: {
+            '@type': 'Organization',
+            name: 'NeelStack Solutions Private Limited',
+            url: siteUrl,
+          },
+        }}
+      />
+      <JsonLd
+        data={buildBreadcrumbJsonLd([
+          { name: 'Home', path: '/' },
+          { name: 'Technologies', path: '/technologies' },
+        ])}
+      />
       <PageHero
         badge="Frontier AI & Cloud Architecture"
         title="The Modern AI & Engineering Ecosystem"
@@ -417,7 +434,7 @@ export default function TechnologiesPage() {
               Enterprise Engineering & Systems Stack
             </h2>
             <p className="text-xs sm:text-sm text-muted-foreground">
-              Battle-tested full-stack frameworks, high-throughput microservices, and automated zero-downtime deployment pipelines.
+              Battle-tested full-stack frameworks, high-throughput microservices, and automated phased-cutover deployment pipelines with rollback safeguards.
             </p>
           </div>
 

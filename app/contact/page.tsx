@@ -8,27 +8,20 @@ import { SafeEmailLink } from '@/components/ui/copy-email-button'
 import { SITE_CONFIG } from '@/constants/site'
 import { ContactForm } from '@/components/sections/contact-form'
 import { JsonLd } from '@/components/seo/json-ld'
+import { createPageMetadata } from '@/lib/seo'
 import { getSiteUrl } from '@/lib/site-url'
 
-export const metadata: Metadata = {
+export const metadata: Metadata = createPageMetadata({
   title: 'Contact Our Engineering Team',
-  openGraph: {
-    title: 'Contact NeelStack Solutions — Get in Touch',
-    description: 'Start a software or AI project with NeelStack Solutions. Connect with our engineering leadership in Gorakhpur and Bengaluru, India.',
-    url: `${getSiteUrl()}/contact`,
-    type: 'website',
-  },
-  twitter: {
-    card: 'summary_large_image',
-    title: 'Contact NeelStack Solutions — Get in Touch',
-    description: 'Start a software or AI project with NeelStack Solutions. Connect with our engineering leadership.',
-  },
   description:
-    'Have a software, AI or product idea? Connect with NeelStack Solutions. Inquire about products, system integrations, or technology exploration.',
-  alternates: {
-    canonical: '/contact',
-  },
-}
+    'Have a software, AI, staffing, or institutional digitization project? Reach our engineering leadership directly for scoped proposals.',
+  path: '/contact',
+  ogTitle: 'Contact Our Engineering Team | NeelStack',
+  ogDescription:
+    'Start a software, AI, staffing, or institutional digitization project from Gorakhpur, Uttar Pradesh, India.',
+  twitterDescription:
+    'Start a software or AI project with our engineering leadership.',
+})
 
 interface ContactLine {
   label: string

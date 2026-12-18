@@ -1,35 +1,51 @@
 import { getSiteUrl } from '@/lib/site-url'
+import { buildBreadcrumbJsonLd, createPageMetadata } from '@/lib/seo'
 import type { Metadata } from 'next'
 import { MarketingLayout } from '@/components/layouts/marketing-layout'
 import { PageHero } from '@/components/ui/page-hero'
 import { Container } from '@/components/ui/container'
+import { JsonLd } from '@/components/seo/json-ld'
 import { SITE_CONFIG } from '@/constants/site'
 
-export const metadata: Metadata = {
+export const metadata: Metadata = createPageMetadata({
   title: 'Privacy Policy',
-  openGraph: {
-    title: 'Privacy Policy | NeelStack Solutions',
-    description: 'Privacy policy and data governance practices of NeelStack Solutions Private Limited under India DPDP Act 2023.',
-    url: `${getSiteUrl()}/privacy`,
-    type: 'website',
-  },
-  twitter: {
-    card: 'summary_large_image',
-    title: 'Privacy Policy | NeelStack Solutions',
-    description: 'Privacy policy and data governance practices of NeelStack Solutions Private Limited.',
-  },
   description:
-    'Privacy Policy for NeelStack Solutions Private Limited — how we collect, use, and protect your personal information.',
-  alternates: {
-    canonical: '/privacy',
-  },
-}
+    'How personal information, candidate tracks, and client project communications are collected, safeguarded, and governed under India DPDP Act 2023.',
+  path: '/privacy',
+  ogTitle: 'Privacy Policy | NeelStack',
+  ogDescription:
+    'Privacy policy and data governance practices aligned with India DPDP Act 2023.',
+  twitterDescription:
+    'Privacy policy and data governance practices aligned with India DPDP Act 2023.',
+})
 
-const LAST_UPDATED = 'September 1, 2026'
+const LAST_UPDATED = 'December 17, 2026'
 
 export default function PrivacyPolicyPage() {
+  const siteUrl = getSiteUrl()
+
   return (
     <MarketingLayout>
+      <JsonLd
+        data={{
+          '@context': 'https://schema.org',
+          '@type': 'WebPage',
+          name: 'Privacy Policy — NeelStack Solutions',
+          url: `${siteUrl}/privacy`,
+          dateModified: '2026-12-17',
+          publisher: {
+            '@type': 'Organization',
+            name: 'NeelStack Solutions Private Limited',
+            url: siteUrl,
+          },
+        }}
+      />
+      <JsonLd
+        data={buildBreadcrumbJsonLd([
+          { name: 'Home', path: '/' },
+          { name: 'Privacy Policy', path: '/privacy' },
+        ])}
+      />
       <PageHero
         badge="Legal"
         title="Privacy Policy"
@@ -60,6 +76,7 @@ export default function PrivacyPolicyPage() {
                 <li><strong className="text-foreground">Usage data</strong> — pages visited, time spent on pages, browser type, and referring URLs, collected via analytics tools.</li>
                 <li><strong className="text-foreground">Communication data</strong> — messages you send us via email or contact forms.</li>
                 <li><strong className="text-foreground">Technical data</strong> — IP address, browser version, device type, and operating system.</li>
+                <li><strong className="text-foreground">Recruitment &amp; partner inquiry data</strong> — professional contact details, role preferences, experience summary, and optional portfolio/GitHub/CV links submitted when applying or inquiring about IT staffing and partnerships. We ask applicants <strong className="text-foreground">not</strong> to submit sensitive government identity numbers (such as Aadhaar, PAN, or passport copies) at initial website inquiry.</li>
               </ul>
             </div>
 
@@ -91,7 +108,7 @@ export default function PrivacyPolicyPage() {
                 We believe in keeping your browsing experience fast, transparent, and private. <strong className="text-foreground">We do not use third-party advertising tracking cookies</strong>.
               </p>
               <p className="mt-3">
-                We use strictly necessary cookies and local storage to preserve your essential preferences (such as light/dark mode and active form states) and privacy-first web analytics (such as Vercel Analytics) to monitor platform health and performance. You can accept or adjust your cookie preferences at any time via the consent controls on our website.
+                We use strictly necessary cookies and local storage to preserve your essential preferences (such as light/dark mode and active form states) and consent-governed website analytics (Google Analytics) to understand traffic and improve site performance. You can accept or adjust your cookie preferences at any time via the consent controls on our website.
               </p>
             </div>
 
@@ -109,7 +126,7 @@ export default function PrivacyPolicyPage() {
             <div>
               <h2 className="font-heading text-xl font-semibold text-foreground mb-3">7. Data Retention</h2>
               <p>
-                We retain your personal data for as long as necessary to fulfill the purposes outlined in this policy, or as required by applicable law. When data is no longer needed, we securely delete or anonymize it.
+                We retain your personal data only for as long as necessary to fulfill the purposes outlined in this policy, or as required by applicable law. Inquiry, recruitment, and vendor onboarding records are reviewed periodically and deleted or anonymized promptly upon request under the DPDP Act, 2023 unless required for an active contract or statutory compliance.
               </p>
             </div>
 

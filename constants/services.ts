@@ -22,15 +22,16 @@ export const SERVICES: Service[] = [
   {
     id: 'ai-development',
     name: 'AI Application & Agent Development',
+    shortName: 'AI Agent Development',
     description:
-      'We design and deploy intelligent software layers—from custom LLM integrations and retrieval-augmented generation (RAG) pipelines to autonomous multi-agent workflows—that automate and enhance operations.',
+      'We architect custom LLM integrations, RAG retrieval pipelines, and autonomous multi-agent workflows engineered for measurable enterprise reliability.',
     icon: Brain,
     color: 'text-violet-400',
     bgColor: 'bg-violet-500/10',
     href: '/services/ai-development',
     badge: 'Agentic AI & MCP',
     tagline: 'Autonomous swarms, MCP tool execution, and deterministic enterprise guardrails.',
-    slaMetric: 'Sub-50ms API & Retrieval Latency (FastAPI + pgvector)',
+    slaMetric: 'Low-Latency FastAPI & Vector Retrieval (Scoped per Workload)',
     turnaround: '2–4 Weeks MVP',
     keyCapabilities: [
       {
@@ -137,8 +138,9 @@ export const SERVICES: Service[] = [
   {
     id: 'web-applications',
     name: 'Modern Web Applications & Platforms',
+    shortName: 'Web App Engineering',
     description:
-      'We build highly performant, responsive, and SEO-optimized web applications utilizing Next.js, React, and TypeScript configured for high concurrency and sub-second edge response.',
+      'Fast, accessible, SEO-ready web platforms engineered with Next.js, React, and TypeScript for high concurrency and clean Core Web Vitals performance.',
     icon: Globe,
     color: 'text-blue-400',
     bgColor: 'bg-blue-500/10',
@@ -225,7 +227,7 @@ export const SERVICES: Service[] = [
     faqs: [
       {
         question: 'What is your preferred hosting for web apps?',
-        answer: 'We deploy Next.js apps to AWS (EC2, ECS, or Amplify), Vercel, or any VPS. For enterprise projects we configure custom Kubernetes clusters on AWS EKS or GCP GKE with full zero-downtime deploys.',
+        answer: 'We deploy Next.js apps to AWS (S3 + CloudFront CDN, ECS Fargate, or Amplify), Google Cloud, or managed container infrastructure with automated blue/green release pipelines.',
       },
       {
         question: 'Do you support headless CMS integration?',
@@ -240,8 +242,9 @@ export const SERVICES: Service[] = [
   {
     id: 'custom-software',
     name: 'Custom Software & ERP Systems',
+    shortName: 'Custom Software & ERP',
     description:
-      'Tailored business software solutions, enterprise resource planning (ERP), CRM portals, and multi-tenant SaaS platforms engineered with schema-level tenant isolation.',
+      'Custom ERP systems, CRM portals, and multi-tenant SaaS platforms built with schema-level tenant isolation, strict typing, and full code ownership.',
     icon: LayoutGrid,
     color: 'text-indigo-400',
     bgColor: 'bg-indigo-500/10',
@@ -343,6 +346,7 @@ export const SERVICES: Service[] = [
   {
     id: 'workflow-automation',
     name: 'Workflow & Business Automation',
+    shortName: 'Workflow Automation',
     description:
       'We eliminate manual overhead by scripting automated workflows, integrating APIs, building custom dashboard triggers, and deploying resilient worker queues.',
     icon: Bot,
@@ -350,8 +354,8 @@ export const SERVICES: Service[] = [
     bgColor: 'bg-lime-500/10',
     href: '/services/workflow-automation',
     badge: 'Event-Driven Automation',
-    tagline: 'Automated business pipelines, custom webhook triggers, and low-latency RPA bots.',
-    slaMetric: '99.9% Execution Reliability',
+    tagline: 'Automated business pipelines, custom webhook triggers, and resilient worker queues.',
+    slaMetric: 'Idempotent Retry & Queue Reliability',
     turnaround: '1–2 Weeks Sprints',
     keyCapabilities: [
       {
@@ -446,6 +450,7 @@ export const SERVICES: Service[] = [
   {
     id: 'enterprise-platforms',
     name: 'Enterprise Platforms & Re-Architecture',
+    shortName: 'Enterprise Platforms',
     description:
       'Robust enterprise software architectures that consolidate complex databases, simplify operations, migrate monolithic systems, and enforce SOC 2 standards.',
     icon: Cloud,
@@ -454,7 +459,7 @@ export const SERVICES: Service[] = [
     href: '/services/enterprise-platforms',
     badge: 'Strangler-Fig Migration',
     tagline: 'Modernizing monolithic legacy codebases into resilient, distributed microservices.',
-    slaMetric: 'Zero-Downtime Migration SLA',
+    slaMetric: 'Phased Migration With Rollback Safeguards',
     turnaround: 'Phase-Based Roadmaps',
     keyCapabilities: [
       {
@@ -479,8 +484,8 @@ export const SERVICES: Service[] = [
       'Kafka / RabbitMQ Event-Driven Streaming',
       'Enterprise SAML 2.0 & OIDC SSO Integration',
       'CQRS & Distributed Database Partitioning',
-      'Zero-Downtime Traffic Cutover SLA',
-      'SOC 2 & India DPDP 2023 Security Baseline',
+      'Phased Traffic Cutover & Dual-Write Safeguards',
+      'SOC 2 Readiness & India DPDP 2023 Baseline',
     ],
     category: 'Enterprise',
     techStack: [
@@ -515,7 +520,7 @@ export const SERVICES: Service[] = [
       {
         step: 3,
         title: 'Incremental Build & Migration',
-        description: 'Feature-by-feature strangler-fig migration with zero-downtime cutover strategies and database replication during transitions.',
+        description: 'Feature-by-feature strangler-fig migration with staged cutover strategies and database replication during transitions.',
       },
       {
         step: 4,
@@ -549,15 +554,16 @@ export const SERVICES: Service[] = [
   {
     id: 'api-development',
     name: 'REST API & Backend Engineering',
+    shortName: 'REST API Engineering',
     description:
-      'We build clean, rapid, and fully documented RESTful, GraphQL, and gRPC APIs that connect internal services, mobile apps, and third-party ecosystems with sub-50ms latency.',
+      'Clean, well-documented RESTful, GraphQL, and gRPC APIs connecting internal microservices, mobile apps, and external integrations with reliability.',
     icon: Zap,
     color: 'text-yellow-400',
     bgColor: 'bg-yellow-500/10',
     href: '/services/api-development',
-    badge: 'OpenAPI 3.1 & Sub-50ms',
+    badge: 'OpenAPI 3.1 Architecture',
     tagline: 'High-throughput RESTful, GraphQL, and gRPC backends with rigorous API contracts.',
-    slaMetric: '< 50ms Edge API Response',
+    slaMetric: 'Benchmarked API Performance (Scoped per Deployment)',
     turnaround: '2–3 Weeks Delivery',
     keyCapabilities: [
       {
@@ -632,7 +638,7 @@ export const SERVICES: Service[] = [
       'Postman collection with pre-configured staging & production environments',
       'API gateway configuration with rate limiting and JWT auth policies',
       'Client SDK (TypeScript/Python) generated automatically from schema',
-      'k6 benchmark report validating throughput and sub-50ms latency',
+      'k6 load-test report measuring throughput and latency targets',
     ],
     faqs: [
       {
@@ -652,8 +658,9 @@ export const SERVICES: Service[] = [
   {
     id: 'database-systems',
     name: 'Database Architecture & Systems',
+    shortName: 'Database Architecture',
     description:
-      'We design, optimize, and configure high-availability database platforms ensuring rapid sub-10ms query execution, data security, pgvector search, and zero-data-loss durability.',
+      'High-availability database architecture featuring indexed query performance, pgvector semantic search, strict security controls, and durable backups.',
     icon: Server,
     color: 'text-orange-400',
     bgColor: 'bg-orange-500/10',
@@ -669,7 +676,7 @@ export const SERVICES: Service[] = [
       },
       {
         title: 'Vector Index Optimization',
-        desc: 'HNSW and IVFFlat index tuning in pgvector for sub-10ms similarity searches across millions of embeddings.',
+        desc: 'HNSW and IVFFlat index tuning in pgvector for fast semantic similarity searches across large embedding collections.',
       },
       {
         title: 'Deep Query & Index Audits',
@@ -686,7 +693,7 @@ export const SERVICES: Service[] = [
       'PgBouncer Connection Pooling & Proxy Optimization',
       'Declarative Partitioning for Big Data Tables',
       'Continuous WAL Archiving & Point-in-Time Recovery',
-      'Zero-Downtime Schema Migrations (Prisma / Drizzle)',
+      'Staged Schema Migrations With Rollback Safety (Prisma / Drizzle)',
     ],
     category: 'Infrastructure',
     techStack: [
@@ -755,14 +762,15 @@ export const SERVICES: Service[] = [
   {
     id: 'devops-cloud',
     name: 'DevOps & Cloud Infrastructure',
+    shortName: 'DevOps & Cloud Systems',
     description:
-      'End-to-end cloud infrastructure engineering, container orchestration, Terraform IaC, and CI/CD pipelines across AWS, GCP, and Azure — built to scale reliably and deploy with zero downtime.',
+      'Cloud infrastructure engineering, Kubernetes orchestration, Terraform IaC, and CI/CD pipelines across AWS, GCP, and Azure built for resilient rollouts.',
     icon: GitBranch,
     color: 'text-teal-400',
     bgColor: 'bg-teal-500/10',
     href: '/services/devops-cloud',
     badge: 'Terraform & Kubernetes',
-    tagline: 'Cloud infrastructure as code, automated CI/CD pipelines, and zero-downtime scaling.',
+    tagline: 'Cloud infrastructure as code, automated CI/CD pipelines, and resilient auto-scaling.',
     slaMetric: 'Multi-AZ High Availability & Fault Tolerance',
     turnaround: '1–3 Weeks IaC Setup',
     keyCapabilities: [
@@ -776,18 +784,18 @@ export const SERVICES: Service[] = [
       },
       {
         title: 'Blue-Green & Canary CI/CD',
-        desc: 'GitHub Actions and GitLab CI with automated preview environments and rollback triggers for zero downtime.',
+        desc: 'GitHub Actions and GitLab CI with automated preview environments and rollback triggers for phased, low-disruption cutovers.',
       },
       {
-        title: 'Cloudflare Edge & WAF Lockdown',
-        desc: 'DDoS mitigation, TLS 1.3 encryption, rate limiting, and private VPC subnet perimeter defense.',
+        title: 'AWS CloudFront, Edge & WAF Security',
+        desc: 'CDN caching, WAF policy lockdown, TLS 1.3 encryption, rate limiting, and private VPC subnet perimeter defense.',
       },
     ],
     highlights: [
       'Terraform Infrastructure as Code (AWS / GCP / Azure)',
       'Kubernetes (EKS / GKE) & Helm Chart Deployments',
       'ArgoCD GitOps & Automated Blue-Green Releases',
-      'Cloudflare CDN, WAF & Zero-Trust Access',
+      'AWS CloudFront Edge, WAF & Zero-Trust Access',
       'Comprehensive Datadog & Prometheus Observability',
       'Cost Optimization & AWS Reserved Instance Planning',
     ],
@@ -815,7 +823,7 @@ export const SERVICES: Service[] = [
       },
       {
         label: 'Networking & Security',
-        items: ['Cloudflare CDN', 'Cloudflare WAF', 'Cloudflare Workers', 'NGINX', 'Traefik', 'AWS VPC & Security Groups'],
+        items: ['AWS CloudFront + WAF', 'Cloudflare DNS & WAF', 'NGINX', 'Traefik', 'AWS VPC & Security Groups', 'Route 53'],
       },
     ],
     processSteps: [
@@ -832,7 +840,7 @@ export const SERVICES: Service[] = [
       {
         step: 3,
         title: 'CI/CD Pipeline Build',
-        description: 'Automated test, build, container image, and deploy pipeline. Blue/green or canary deploy strategies configured for zero-downtime production releases.',
+        description: 'Automated test, build, container image, and deploy pipeline. Blue/green or canary deploy strategies configured for low-disruption production releases.',
       },
       {
         step: 4,
@@ -845,7 +853,7 @@ export const SERVICES: Service[] = [
       'Terraform modules for all infrastructure (fully version-controlled)',
       'CI/CD pipeline configuration (GitHub Actions / GitLab CI)',
       'Kubernetes manifests or Helm charts with autoscaling rules',
-      'Cloudflare CDN, WAF & DNS configuration',
+      'AWS CloudFront / CDN, WAF & DNS configuration',
       'Centralized Prometheus / Grafana / Datadog monitoring dashboards',
       'Operational runbook for scaling, failover, and incident response',
       'Cloud cost optimization report with right-sizing recommendations',
@@ -876,8 +884,9 @@ export const SERVICES: Service[] = [
   {
     id: 'technology-consulting',
     name: 'Technology Consulting & Architecture Audits',
+    shortName: 'Tech Consulting & Audits',
     description:
-      'We partner with startup founders and enterprise CTOs to audit codebases, select modern technology stacks, evaluate OWASP security risks, and optimize cloud infrastructure costs.',
+      'Architecture audits, modern technology stack selection, OWASP security reviews, and cloud cost optimization tailored for founders and engineering leads.',
     icon: Lightbulb,
     color: 'text-sky-400',
     bgColor: 'bg-sky-500/10',
@@ -979,8 +988,9 @@ export const SERVICES: Service[] = [
   {
     id: 'mobile-development',
     name: 'Mobile App Development (iOS & Android)',
+    shortName: 'Mobile App Development',
     description:
-      'High-performance native iOS, Android, Flutter, and React Native mobile applications engineered with 60 FPS fluidity, offline-first sync, and App Store readiness.',
+      'Native iOS, Android, Flutter, and React Native mobile apps engineered for smooth responsiveness, offline-first sync, and App Store release readiness.',
     icon: Smartphone,
     color: 'text-cyan-400',
     bgColor: 'bg-cyan-500/10',
@@ -1082,15 +1092,16 @@ export const SERVICES: Service[] = [
   {
     id: 'ui-ux-design',
     name: 'UI/UX & Product Design Systems',
+    shortName: 'UI/UX & Design Systems',
     description:
-      'Pixel-perfect design systems, interactive Figma prototypes, OKLCH color scales, and high-converting user interfaces built for modern digital products and luxury editorial web experiences.',
+      'Accessible design systems, interactive Figma prototypes, OKLCH color tokens, and conversion-focused interfaces built for modern software platforms.',
     icon: Palette,
     color: 'text-purple-400',
     bgColor: 'bg-purple-500/10',
     href: '/services/ui-ux-design',
     badge: 'Design System & WCAG AA',
     tagline: 'Editorial luxury user interfaces, Figma design tokens, and high-converting product UX.',
-    slaMetric: 'WCAG 2.1 AA & Sub-10ms Feedback',
+    slaMetric: 'WCAG 2.1 AA & Responsive Interaction Standards',
     turnaround: '2–4 Weeks System Build',
     keyCapabilities: [
       {
@@ -1185,15 +1196,16 @@ export const SERVICES: Service[] = [
   {
     id: 'legacy-modernisation',
     name: 'Legacy System Modernization',
+    shortName: 'Legacy Modernization',
     description:
-      'We deconstruct fragile legacy monoliths, desktop ERPs, and outdated databases into scalable microservices and modern APIs using phased strangler-fig migration with zero business disruption.',
+      'Phased strangler-fig modernization that transforms legacy monoliths and aging ERPs into modular microservices and modern APIs without downtime risk.',
     icon: RefreshCw,
     color: 'text-amber-400',
     bgColor: 'bg-amber-500/10',
     href: '/services/legacy-modernisation',
     badge: 'Strangler-Fig & Dual-Write',
     tagline: 'Risk-mitigated incremental migration, automated regression testing, and modern cloud architecture.',
-    slaMetric: 'Phased Migration with Zero Business Disruption',
+    slaMetric: 'Phased Migration With Rollback Safeguards',
     turnaround: '4–12 Weeks Per Module',
     keyCapabilities: [
       {
@@ -1286,6 +1298,7 @@ export const SERVICES: Service[] = [
   {
     id: 'contract-engineering',
     name: 'Contract Software Engineering',
+    shortName: 'Contract Developers',
     description:
       'Senior contract software developers across frontend, backend, cloud, and AI engineering for fast, high-impact staff augmentation and project delivery.',
     icon: Users,
@@ -1360,7 +1373,7 @@ export const SERVICES: Service[] = [
       {
         step: 4,
         title: 'Continuous Delivery & Account Governance',
-        description: 'Bi-weekly delivery reviews, flexible scaling up or down, and dedicated account management ensure sustained project velocity.',
+        description: 'Sprint delivery reviews every two weeks, flexible scaling up or down, and dedicated account management ensure sustained project velocity.',
       },
     ],
     deliverables: [
@@ -1387,6 +1400,7 @@ export const SERVICES: Service[] = [
   {
     id: 'dedicated-teams',
     name: 'Dedicated Engineering Pods',
+    shortName: 'Dedicated Eng. Pods',
     description:
       'Autonomous, cross-functional squads (3–8 engineers) dedicated to your product roadmap, featuring dedicated tech leads, developers, and QA engineers.',
     icon: Layers,
@@ -1404,7 +1418,7 @@ export const SERVICES: Service[] = [
       },
       {
         title: 'Agile Velocity & Sprint Cadence',
-        desc: 'Sprint planning, backlog grooming, daily async standups, and bi-weekly demo releases fully aligned with your product goals.',
+        desc: 'Sprint planning, backlog grooming, daily async standups, and working demo releases every two weeks aligned with your product goals.',
       },
       {
         title: 'Elastic Team Scaling',
@@ -1420,7 +1434,7 @@ export const SERVICES: Service[] = [
       'Senior Full-Stack & Mobile Engineers',
       'Embedded DevOps & QA Automation',
       'Sprint-Based Milestone Delivery',
-      'Bi-Weekly Sprint Demos & Retros',
+      'Sprint Demos & Retros Every Two Weeks',
       '100% Client Code & Repo Ownership',
     ],
     category: 'Workforce',
@@ -1457,12 +1471,12 @@ export const SERVICES: Service[] = [
       {
         step: 4,
         title: 'Full Sprint Velocity & Continuous Delivery',
-        description: 'Bi-weekly sprint demos, PR velocity tracking, automated testing gates, and monthly executive progress reviews.',
+        description: 'Sprint demos every two weeks, PR velocity tracking, automated testing gates, and monthly progress reviews.',
       },
     ],
     deliverables: [
       'Complete, self-governing engineering pod dedicated 100% to your codebase',
-      'Bi-weekly production-ready sprint releases with automated test suites',
+      'Production-ready sprint releases every two weeks with automated test suites',
       'Complete architecture documentation, API specs, and runbooks',
       'Transparent velocity metrics, burndown charts, and monthly reports',
     ],
@@ -1484,6 +1498,7 @@ export const SERVICES: Service[] = [
   {
     id: 'ai-model-evaluation',
     name: 'AI Model Evaluation & Human-in-the-Loop',
+    shortName: 'AI Model Evaluation',
     description:
       'Rigorous evaluation, RLHF preference ranking, prompt-response accuracy benchmarking, and hallucination reduction for LLMs, RAG systems, and AI agents.',
     icon: CheckCircle2,
@@ -1581,6 +1596,7 @@ export const SERVICES: Service[] = [
   {
     id: 'ai-data-annotation',
     name: 'AI Data Annotation & Operations',
+    shortName: 'AI Data Annotation',
     description:
       'High-precision domain data collection, multilingual Indian vernacular validation, multimodal labeling, and data quality assurance for frontier AI models.',
     icon: FileCheck,
@@ -1588,21 +1604,21 @@ export const SERVICES: Service[] = [
     bgColor: 'bg-emerald-500/10',
     href: '/services/ai-data-annotation',
     badge: 'Domain Labeling & QA',
-    tagline: 'High-accuracy dataset labeling, vernacular language validation, and multi-tier QA pipelines.',
-    slaMetric: '99%+ Annotation Accuracy Standard',
+    tagline: 'Structured dataset labeling, Indian language validation, and multi-tier QA pipelines.',
+    slaMetric: 'Multi-Tier Consensus QA & Pilot Calibration',
     turnaround: 'Flexible Weekly Batch Delivery',
     keyCapabilities: [
       {
         title: 'Multilingual Vernacular Validation',
-        desc: 'Native speaker linguistic validation, dialect verification, and conversational dataset curation across 8+ Indian regional languages.',
+        desc: 'Native speaker linguistic validation, dialect verification, and conversational dataset curation across Indian regional languages (scoped by domain and dialect).',
       },
       {
         title: 'Code & Technical Data Annotation',
-        desc: 'Senior software engineers annotating code snippets, debugging workflows, and API specifications for code-generation models.',
+        desc: 'Software engineers annotating code snippets, debugging workflows, and API specifications for code-generation models.',
       },
       {
         title: 'Multi-Tier Quality Assurance',
-        desc: 'Rigorous multi-stage QA with inter-annotator agreement (IAA) consensus checks and spot audits guaranteeing 99%+ accuracy.',
+        desc: 'Multi-stage QA with inter-annotator agreement (IAA) consensus sampling and reviewer audits aligned to agreed pilot thresholds.',
       },
       {
         title: 'Secure On-Premise / Air-Gapped Labeling',
@@ -1663,7 +1679,7 @@ export const SERVICES: Service[] = [
     faqs: [
       {
         question: 'What quality assurance measures do you use to ensure accuracy?',
-        answer: 'We employ a multi-tier QA workflow: 100% of annotations pass through automated validation, 20%–30% are dual-annotated to measure inter-annotator agreement (IAA), and senior QA leads conduct daily spot audits to maintain >99% accuracy.',
+        answer: 'We employ a multi-tier QA workflow tailored to each dataset brief: automated schema validation checks, sample dual-annotation to measure inter-annotator agreement (IAA), and lead reviewer spot audits calibrated against target thresholds agreed during pilot onboarding.',
       },
       {
         question: 'Can you handle Indian regional language annotation?',

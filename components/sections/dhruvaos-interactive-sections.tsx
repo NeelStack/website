@@ -160,9 +160,9 @@ export function DhruvaOSFeatureDirectory() {
                     <Icon className="h-4 w-4" />
                   </div>
                   <div className="min-w-0">
-                    <h4 className="text-sm font-bold text-foreground">
+                    <h3 className="text-sm font-bold text-foreground">
                       {feat.label}
-                    </h4>
+                    </h3>
                     <p className="text-xs text-muted-foreground leading-relaxed mt-0.5">
                       {feat.desc}
                     </p>

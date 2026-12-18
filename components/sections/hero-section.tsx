@@ -20,6 +20,7 @@ import { Button } from '@/components/ui/button'
 import { Container } from '@/components/ui/container'
 import { HeroSpotlight } from '@/components/ui/hero-spotlight'
 import { ParticleLogoCanvas } from '@/components/effects/particle-logo-canvas'
+import { SectionBackdropImage } from '@/components/ui/section-backdrop-image'
 
 export interface HeroSlide {
   id: string
@@ -42,16 +43,16 @@ export const HERO_SLIDES: HeroSlide[] = [
   {
     id: 'core-engineering',
     number: '01',
-    badgeText: 'SOFTWARE ENGINEERING & AI SYSTEMS',
+    badgeText: 'NEELSTACK · TECHNOLOGY. PRODUCTS. INTELLIGENCE.',
     badgeIcon: Code2,
     badgeStyle:
       'border-blue-500/40 bg-blue-500/10 text-blue-600 dark:border-cyan-400/50 dark:bg-cyan-950/60 dark:text-cyan-300 shadow-[2px_2px_0px_#000] dark:shadow-[2px_2px_0px_rgba(6,182,212,0.6)]',
-    titlePrefix: 'Software Engineering',
-    highlightText: 'for Modern Businesses',
+    titlePrefix: 'Intelligent Software',
+    highlightText: '& AI Platforms for Growth',
     subtitleLine1:
-      'We architect, build, and modernize custom business software, scalable cloud applications, and AI systems.',
+      'An Indian technology & product innovation company building proprietary platforms (DhruvaOS & ToolVines),',
     subtitleLine2:
-      'We build custom LLM integrations, RAG pipelines, AI agents, chatbots, and scalable enterprise software.',
+      'delivering enterprise software & AI engineering, IT staffing, and institutional digital infrastructure.',
     accentGradient:
       'from-blue-700 via-indigo-600 to-violet-700 dark:from-cyan-300 dark:via-blue-400 dark:to-indigo-300',
     darkPalette: ['#38bdf8', '#60a5fa', '#93c5fd', '#818cf8', '#ffffff'],
@@ -61,16 +62,16 @@ export const HERO_SLIDES: HeroSlide[] = [
   {
     id: 'ai-agents',
     number: '02',
-    badgeText: 'AI SYSTEMS & AUTONOMOUS AGENTS',
+    badgeText: 'TECHNOLOGY SERVICES · AI, DATA OPS & IT STAFFING',
     badgeIcon: Sparkles,
     badgeStyle:
       'border-indigo-500/40 bg-indigo-500/10 text-indigo-600 dark:border-indigo-400/50 dark:bg-indigo-950/60 dark:text-indigo-300 shadow-[2px_2px_0px_#000] dark:shadow-[2px_2px_0px_rgba(99,102,241,0.6)]',
-    titlePrefix: 'AI-Led Innovation',
-    highlightText: '& Autonomous Agent Systems',
+    titlePrefix: 'AI Systems, Software Dev',
+    highlightText: '& Vetted IT Engineering Talent',
     subtitleLine1:
-      'Deploy deterministic multi-agent swarms, enterprise knowledge RAG pipelines,',
+      'Production LLM/RAG pipelines, autonomous agents, custom web/cloud platforms, multilingual AI data operations,',
     subtitleLine2:
-      'and chatbot integrations built for production-grade reliability and real business impact.',
+      'and flexible IT contract developers, dedicated engineering pods, and B2B recruitment partnerships.',
     accentGradient:
       'from-blue-700 via-indigo-600 to-purple-700 dark:from-cyan-300 dark:via-blue-400 dark:to-violet-300',
     darkPalette: ['#a855f7', '#818cf8', '#c084fc', '#38bdf8', '#ffffff'],
@@ -80,16 +81,16 @@ export const HERO_SLIDES: HeroSlide[] = [
   {
     id: 'dhruvaos',
     number: '03',
-    badgeText: 'FLAGSHIP SCHOOL OPERATING SYSTEM',
+    badgeText: 'FLAGSHIP PRODUCT · EDUCATION ERP IN QA & PILOT ACCESS',
     badgeIcon: School,
     badgeStyle:
       'border-emerald-500/40 bg-emerald-500/10 text-emerald-600 dark:border-emerald-400/50 dark:bg-emerald-950/60 dark:text-emerald-300 shadow-[2px_2px_0px_#000] dark:shadow-[2px_2px_0px_rgba(16,185,129,0.6)]',
-    titlePrefix: 'DhruvaOS — Next-Gen',
+    titlePrefix: 'DhruvaOS — Modular',
     highlightText: 'Education Operating System',
     subtitleLine1:
-      'Unifying admissions, smart fee collections, and biometric campus attendance',
+      'EducationOS ERP currently in QA testing & pilot school onboarding — unifying admissions, fees, and attendance',
     subtitleLine2:
-      'with AI lesson planning and real-time parent mobile apps across modern schools.',
+      'with tenant-isolated multi-campus AI workflows before expanding modularly on our long-term platform roadmap.',
     accentGradient:
       'from-emerald-700 via-teal-700 to-emerald-700 dark:from-emerald-300 dark:via-teal-300 dark:to-cyan-300',
     darkPalette: ['#34d399', '#2dd4bf', '#10b981', '#6ee7b7', '#ffffff'],
@@ -99,16 +100,16 @@ export const HERO_SLIDES: HeroSlide[] = [
   {
     id: 'saas-platforms',
     number: '04',
-    badgeText: 'ENTERPRISE PLATFORM ENGINEERING',
+    badgeText: 'DIGITAL PRODUCTS · LIVE CLIENT-SIDE WASM PLATFORM',
     badgeIcon: Cpu,
     badgeStyle:
       'border-violet-500/40 bg-violet-500/10 text-violet-600 dark:border-violet-400/50 dark:bg-violet-950/60 dark:text-violet-300 shadow-[2px_2px_0px_#000] dark:shadow-[2px_2px_0px_rgba(139,92,246,0.6)]',
-    titlePrefix: 'Multi-Tenant SaaS &',
-    highlightText: 'High-Throughput Platforms',
+    titlePrefix: 'ToolVines Live Utilities &',
+    highlightText: 'Multi-Tenant SaaS Platforms',
     subtitleLine1:
-      'Engineered for sub-100ms response times and dedicated PostgreSQL physical schema isolation',
+      'From our live browser-native ToolVines WASM suite to multi-tenant PostgreSQL Row-Level Security (RLS) backends,',
     subtitleLine2:
-      'with high-throughput microservices architecture built for enterprise scale.',
+      'engineered with FastAPI microservices and clean Next.js 16 architecture built for security and speed.',
     accentGradient:
       'from-violet-700 via-purple-700 to-indigo-700 dark:from-violet-300 dark:via-purple-300 dark:to-indigo-300',
     darkPalette: ['#c084fc', '#e879f9', '#a855f7', '#818cf8', '#ffffff'],
@@ -118,16 +119,16 @@ export const HERO_SLIDES: HeroSlide[] = [
   {
     id: 'modernization',
     number: '05',
-    badgeText: 'ZERO-DOWNTIME TRANSFORMATION',
+    badgeText: 'GOV, INNOVATION & CAPACITY BUILDING',
     badgeIcon: Database,
     badgeStyle:
       'border-amber-500/40 bg-amber-500/10 text-amber-600 dark:border-amber-400/50 dark:bg-amber-950/60 dark:text-amber-300 shadow-[2px_2px_0px_#000] dark:shadow-[2px_2px_0px_rgba(245,158,11,0.6)]',
-    titlePrefix: 'Legacy Modernization &',
-    highlightText: 'Cloud Architecture',
+    titlePrefix: 'Applied R&D, Training &',
+    highlightText: 'Institutional Modernization',
     subtitleLine1:
-      'Transform legacy desktop ERPs, monolithic codebases, and fragmented data tables',
+      'Supporting government digital initiatives, school digitization, technical fellowships in Uttar Pradesh,',
     subtitleLine2:
-      'into modern, high-security cloud-native systems with zero business downtime.',
+      'and phased legacy-to-cloud modernization with strict security and rollback safeguards.',
     accentGradient:
       'from-amber-700 via-orange-600 to-rose-700 dark:from-amber-300 dark:via-orange-300 dark:to-yellow-300',
     darkPalette: ['#fbbf24', '#f97316', '#f59e0b', '#fb923c', '#ffffff'],
@@ -200,6 +201,13 @@ export function HeroSection() {
     [currentIndex]
   )
 
+  // Respect prefers-reduced-motion on mount
+  useEffect(() => {
+    if (typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      setIsPaused(true)
+    }
+  }, [])
+
   // Auto-rotation timer: continuously cycles 1 -> 2 -> 3 -> 4 -> 5 -> 1 -> 2 -> 3 -> 4 -> 5...
   useEffect(() => {
     if (isPaused) return
@@ -211,15 +219,16 @@ export function HeroSection() {
     return () => clearInterval(timer)
   }, [isPaused, goToNext, currentIndex])
 
-  // Keyboard navigation
-  useEffect(() => {
-    const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'ArrowRight') goToNext()
-      if (e.key === 'ArrowLeft') goToPrev()
+  // Scoped keyboard navigation for carousel controls
+  const handleControlsKeyDown = (e: React.KeyboardEvent) => {
+    if (e.key === 'ArrowRight') {
+      e.preventDefault()
+      goToNext()
+    } else if (e.key === 'ArrowLeft') {
+      e.preventDefault()
+      goToPrev()
     }
-    window.addEventListener('keydown', handleKeyDown)
-    return () => window.removeEventListener('keydown', handleKeyDown)
-  }, [goToNext, goToPrev])
+  }
 
   // Mobile Touch swipe support with vertical scroll passthrough
   const handleTouchStart = (e: React.TouchEvent) => {
@@ -262,6 +271,18 @@ export function HeroSection() {
       onTouchStart={handleTouchStart}
       onTouchEnd={handleTouchEnd}
     >
+      {/* Architectural glass depth backdrop (homepage hero only) */}
+      <SectionBackdropImage
+        lightSrc="/images/backgrounds/hero-architecture-light.webp"
+        darkSrc="/images/backgrounds/hero-architecture-dark.webp"
+        priority
+        maskClassName="[mask-image:radial-gradient(ellipse_92%_85%_at_64%_42%,black_30%,transparent_90%)]"
+        lightOpacityClass="opacity-85"
+        darkOpacityClass="opacity-80"
+        scrimClassName="bg-gradient-to-r from-background/85 via-background/35 to-transparent"
+        className="z-0"
+      />
+
       {/* Subtle Grid Overlay */}
       <div
         className="absolute inset-0 bg-grid-pattern opacity-[0.04] dark:opacity-[0.12] pointer-events-none z-0"
@@ -336,8 +357,8 @@ export function HeroSection() {
                   </div>
 
                   {/* Main Dynamic 3D Headline (Clean, Natural Wrap, Never Cramped) */}
-                  <h1 className="font-heading text-3xl sm:text-4xl md:text-[2.65rem] lg:text-[2.85rem] xl:text-[3.15rem] font-extrabold tracking-tight text-slate-950 dark:text-white leading-[1.14] sm:leading-[1.12] text-3d-headline flex flex-col items-center lg:items-start select-none max-w-xl">
-                    <span className="block">{currentSlide.titlePrefix}</span>
+                  <h1 className="font-heading text-3xl sm:text-4xl md:text-[2.65rem] lg:text-[2.85rem] xl:text-[3.15rem] font-bold tracking-tight text-slate-950 dark:text-white leading-[1.15] text-3d-headline flex flex-col items-center lg:items-start max-w-xl">
+                    <span className="block">{currentSlide.titlePrefix}</span>{' '}
                     <span
                       className={`block bg-gradient-to-r ${currentSlide.accentGradient} bg-clip-text text-transparent pb-0.5`}
                     >
@@ -346,7 +367,7 @@ export function HeroSection() {
                   </h1>
 
                   {/* Main Dynamic Subtitle */}
-                  <p className="max-w-xl text-[15px] sm:text-base md:text-[16.5px] leading-relaxed text-slate-700 dark:text-slate-200 font-sans font-medium text-center lg:text-left select-none">
+                  <p className="max-w-xl text-[15px] sm:text-base md:text-[17px] leading-[1.65] text-slate-700 dark:text-slate-200 font-sans font-normal text-center lg:text-left">
                     <span className="sm:block">{currentSlide.subtitleLine1} </span>
                     <span className="sm:block">{currentSlide.subtitleLine2}</span>
                   </p>
@@ -355,7 +376,10 @@ export function HeroSection() {
             </div>
 
             {/* Slide Pagination Dots & Compact Nav Controls */}
-            <div className="flex items-center justify-center lg:justify-start gap-2 select-none my-1">
+            <div
+              className="flex items-center justify-center lg:justify-start gap-2 select-none my-1"
+              onKeyDown={handleControlsKeyDown}
+            >
               <button
                 type="button"
                 onClick={goToPrev}
@@ -365,7 +389,7 @@ export function HeroSection() {
                 <ChevronLeft className="h-4 w-4" />
               </button>
 
-              <div className="flex items-center gap-1.5">
+              <div className="flex items-center gap-1">
                 {HERO_SLIDES.map((slide, idx) => {
                   const isActive = idx === currentIndex
                   return (
@@ -374,7 +398,7 @@ export function HeroSection() {
                       type="button"
                       onClick={() => goToSlide(idx)}
                       aria-label={`Go to slide ${idx + 1}`}
-                      className="p-1 cursor-pointer flex items-center justify-center focus-visible:outline-none"
+                      className="min-h-6 min-w-6 p-1.5 cursor-pointer flex items-center justify-center focus-visible:outline-none"
                     >
                       <span
                         className={`h-2 rounded-full transition-all duration-300 block ${
@@ -400,9 +424,9 @@ export function HeroSection() {
 
             {/* Rock-Solid Stationary CTA Buttons */}
             <motion.div
-              initial={{ opacity: 0, y: 16 }}
+              initial={false}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.7, delay: 0.25, ease: [0.16, 1, 0.3, 1] }}
+              transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
               className="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3 sm:gap-4 mt-1 sm:mt-2 w-full sm:w-auto max-w-sm sm:max-w-none"
             >
               <div className="w-full sm:w-auto">
@@ -427,8 +451,8 @@ export function HeroSection() {
                   size="lg"
                   className="w-full sm:w-auto h-12.5 sm:h-13 px-7 sm:px-8 text-[15px] sm:text-base rounded-xl flex items-center justify-center gap-2 font-bold"
                 >
-                  <Link href="/services" className="flex items-center justify-center gap-2">
-                    <span>Explore Services</span>
+                  <Link href="/products" className="flex items-center justify-center gap-2">
+                    <span>Explore Products</span>
                     <ArrowRight className="h-4 w-4" aria-hidden="true" />
                   </Link>
                 </Button>
@@ -437,9 +461,9 @@ export function HeroSection() {
 
             {/* Clean Tactile Trust Badges */}
             <motion.div
-              initial={{ opacity: 0, y: 12 }}
+              initial={false}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.7, delay: 0.35, ease: [0.16, 1, 0.3, 1] }}
+              transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
               className="flex flex-wrap items-center justify-center lg:justify-start gap-2 sm:gap-3 pt-2 text-xs font-semibold text-slate-700 dark:text-slate-300 max-w-2xl"
             >
               <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-slate-100/90 dark:bg-slate-900/70 border border-slate-200/80 dark:border-slate-800/80 backdrop-blur-xs shadow-2xs">
@@ -452,7 +476,7 @@ export function HeroSection() {
               </span>
               <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-slate-100/90 dark:bg-slate-900/70 border border-slate-200/80 dark:border-slate-800/80 backdrop-blur-xs shadow-2xs">
                 <ShieldCheck className="h-3.5 w-3.5 text-cyan-500 shrink-0" />
-                Enterprise-Grade SLA &amp; Security
+                20-Min Call · 1-Business-Day Reply
               </span>
             </motion.div>
 
@@ -460,9 +484,9 @@ export function HeroSection() {
 
           {/* Right Column: Interactive Particle Logo Matrix (Bold, Commanding & Free Floating) */}
           <motion.div
-            initial={{ opacity: 0, scale: 0.92 }}
+            initial={false}
             animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.85, delay: 0.15, ease: [0.16, 1, 0.3, 1] }}
+            transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
             className="lg:col-span-5 xl:col-span-5 flex flex-col items-center justify-center relative w-full h-[320px] sm:h-[380px] md:h-[440px] lg:h-[480px] xl:h-[510px]"
           >
             {/* Subtle Ethereal Ambient Glow behind floating particles */}
@@ -484,15 +508,41 @@ export function HeroSection() {
               className="w-full h-full"
               ariaLabel="NeelStack interactive neural logo matrix"
             />
+
+            {/* Quick Ecosystem Pillars Strip Anchored Under Visual */}
+            <div className="w-full max-w-md mt-2 grid grid-cols-2 gap-2 px-2">
+              <Link
+                href="/products/dhruvaos"
+                className="rounded-xl border border-violet-500/30 bg-card/85 dark:bg-[#0d1022]/85 backdrop-blur-md px-3 py-2 text-left hover:border-violet-500/60 transition-all shadow-2xs"
+              >
+                <span className="text-[10px] font-mono font-bold text-violet-600 dark:text-violet-400 block uppercase">
+                  Flagship Product
+                </span>
+                <span className="text-xs font-bold text-foreground">
+                  DhruvaOS · EducationOS QA
+                </span>
+              </Link>
+              <Link
+                href="/products/toolvines"
+                className="rounded-xl border border-emerald-500/30 bg-card/85 dark:bg-[#0a1816]/85 backdrop-blur-md px-3 py-2 text-left hover:border-emerald-500/60 transition-all shadow-2xs"
+              >
+                <span className="text-[10px] font-mono font-bold text-emerald-600 dark:text-emerald-400 block uppercase">
+                  Live Utility Suite
+                </span>
+                <span className="text-xs font-bold text-foreground">
+                  ToolVines · WASM Platform
+                </span>
+              </Link>
+            </div>
           </motion.div>
 
         </div>
 
         {/* Subtle Mobile Scroll Cue to Bridge Viewport Void */}
         <motion.div
-          initial={{ opacity: 0 }}
+          initial={false}
           animate={{ opacity: 1 }}
-          transition={{ duration: 0.8, delay: 0.5 }}
+          transition={{ duration: 0.5 }}
           className="flex flex-col items-center justify-center pt-6 sm:pt-8 select-none"
         >
           <a

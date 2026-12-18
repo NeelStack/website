@@ -5,6 +5,7 @@ import { Container } from '@/components/ui/container'
 import { Section } from '@/components/ui/section'
 import { Breadcrumb } from '@/components/navigation/breadcrumb'
 import { JsonLd } from '@/components/seo/json-ld'
+import { createPageMetadata } from '@/lib/seo'
 import { getSiteUrl } from '@/lib/site-url'
 import { Button } from '@/components/ui/button'
 import {
@@ -27,23 +28,16 @@ import {
   Laptop,
 } from 'lucide-react'
 
-export const metadata: Metadata = {
-  title: 'Proprietary Software Products — DhruvaOS & ToolVines',
-  openGraph: {
-    title: 'Proprietary Software Products — DhruvaOS & ToolVines | NeelStack',
-    description:
-      'Explore production-grade software platforms built by NeelStack: DhruvaOS (AI School Operating System) and ToolVines (Developer Utility Suite).',
-    url: `${getSiteUrl()}/products`,
-    type: 'website',
-  },
-  twitter: {
-    card: 'summary_large_image',
-    title: 'Proprietary Software Products — DhruvaOS & ToolVines | NeelStack',
-    description:
-      'Explore production-grade software platforms built by NeelStack: DhruvaOS and ToolVines.',
-  },
+export const metadata: Metadata = createPageMetadata({
+  title: 'Software Products — DhruvaOS & ToolVines',
   description:
-    'Explore NeelStack’s proprietary software ecosystem — DhruvaOS AI school operating system and ToolVines browser-native developer tools.',
+    'Explore our proprietary software ecosystem — DhruvaOS AI school operating system and ToolVines browser-native developer utilities.',
+  path: '/products',
+  ogTitle: 'Software Products — DhruvaOS & ToolVines | NeelStack',
+  ogDescription:
+    'Explore production-grade software platforms built by NeelStack: DhruvaOS (AI School Operating System) and ToolVines (Developer Utility Suite).',
+  twitterDescription:
+    'Explore production-grade software platforms built by NeelStack: DhruvaOS and ToolVines.',
   keywords: [
     'NeelStack Products',
     'DhruvaOS School OS',
@@ -52,10 +46,7 @@ export const metadata: Metadata = {
     'Client-Side WebAssembly Tools',
     'Proprietary Software India',
   ],
-  alternates: {
-    canonical: '/products',
-  },
-}
+})
 
 // Proprietary Products Portfolio
 const PORTFOLIO_PRODUCTS = [
@@ -63,8 +54,8 @@ const PORTFOLIO_PRODUCTS = [
     id: 'dhruvaos',
     name: 'DhruvaOS',
     track: 'Flagship Institutional Operating System',
-    badge: 'Beta Live · Launch: 14 November 2026',
-    badgeColor: 'border-purple-500/30 bg-purple-500/10 text-purple-400',
+    badge: 'Active Beta · Pilot Onboarding',
+    badgeColor: 'border-purple-500/30 bg-purple-500/10 text-purple-700 dark:text-purple-400',
     tagline: 'Unified School Operating System (EdOS)',
     desc: 'The modern AI-powered digital infrastructure for school administration, academic workflows, parent apps, teacher suites, multi-tenant databases, and institutional analytics.',
     icon: Zap,
@@ -78,7 +69,7 @@ const PORTFOLIO_PRODUCTS = [
     name: 'ToolVines',
     track: 'Shipped & Scaling Platform',
     badge: 'Live in Production',
-    badgeColor: 'border-emerald-500/30 bg-emerald-500/10 text-emerald-400',
+    badgeColor: 'border-emerald-500/30 bg-emerald-500/10 text-emerald-700 dark:text-emerald-400',
     tagline: 'Browser-Native Developer & Productivity Platform',
     desc: 'Suite of 320+ developer utilities, document formatters, crypto engines, and media tools executing 100% client-side via Rust WebAssembly. Zero server uploads, zero telemetry.',
     icon: FileText,
@@ -98,7 +89,7 @@ const CAPABILITY_MATRIX = [
     target: 'K-12, Colleges & University Trusts',
     highlight: 'Shared schema RLS isolation, 12 AI modules, DPDP 2023',
     privacy: 'AES-256 at Rest / Role-Based RBAC',
-    status: 'Beta Live · Launching 14 Nov 2026',
+    status: 'Active Beta · Pilot Onboarding',
   },
   {
     product: 'ToolVines',
@@ -179,15 +170,15 @@ export default function ProductsPage() {
             </div>
 
             <div className="p-4 rounded-2xl border border-border/80 bg-card/70 backdrop-blur-sm space-y-1">
-              <div className="flex items-center gap-2 text-purple-400 font-bold">
+              <div className="flex items-center gap-2 text-purple-700 dark:text-purple-400 font-bold">
                 <Zap className="h-4 w-4" />
                 <span className="font-heading text-lg sm:text-xl">DhruvaOS</span>
               </div>
-              <p className="text-xs text-muted-foreground">School OS launching Oct 2</p>
+              <p className="text-xs text-muted-foreground">School OS · Active pilot beta</p>
             </div>
 
             <div className="p-4 rounded-2xl border border-border/80 bg-card/70 backdrop-blur-sm space-y-1">
-              <div className="flex items-center gap-2 text-cyan-400 font-bold">
+              <div className="flex items-center gap-2 text-cyan-700 dark:text-cyan-400 font-bold">
                 <Bot className="h-4 w-4" />
                 <span className="font-heading text-lg sm:text-xl">AI Company OS</span>
               </div>
@@ -195,7 +186,7 @@ export default function ProductsPage() {
             </div>
 
             <div className="p-4 rounded-2xl border border-border/80 bg-card/70 backdrop-blur-sm space-y-1">
-              <div className="flex items-center gap-2 text-emerald-400 font-bold">
+              <div className="flex items-center gap-2 text-emerald-700 dark:text-emerald-400 font-bold">
                 <ShieldCheck className="h-4 w-4" />
                 <span className="font-heading text-lg sm:text-xl">100% Verified</span>
               </div>
@@ -205,7 +196,7 @@ export default function ProductsPage() {
         </Container>
       </section>
 
-      {/* ─── 4-Track Product Portfolio Cards ────────────────────────────────────── */}
+      {/* ─── Product Portfolio Cards ────────────────────────────────────────────── */}
       <Section className="bg-card/40 backdrop-blur-sm border-y border-border/40">
         <Container className="space-y-6 sm:space-y-8">
           <div className="text-center max-w-2xl mx-auto space-y-3">

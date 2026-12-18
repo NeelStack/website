@@ -4,6 +4,7 @@ import React, { useState, useRef, useEffect } from 'react'
 import { Button } from '@/components/ui/button'
 import { CheckCircle2, Mail, RefreshCw, AlertCircle } from 'lucide-react'
 import { isValidEmail } from '@/lib/validation'
+import { submitLeadForm } from '@/lib/form-submit'
 
 export function NewsletterForm({ className }: { className?: string }) {
   const [email, setEmail] = useState('')
@@ -36,12 +37,7 @@ export function NewsletterForm({ className }: { className?: string }) {
 
     setStatus('loading')
     try {
-      const res = await fetch('/api/newsletter', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ email: email.trim() }),
-      })
-      if (!res.ok) throw new Error()
+      await submitLeadForm({ type: 'newsletter', email: email.trim() })
       setStatus('success')
       setMessage('Subscribed! We will keep you updated.')
       setEmail('')

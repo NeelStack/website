@@ -1,28 +1,31 @@
 # NeelStack Solutions
 
-> NeelStack Solutions Private Limited is an AI-native technology and software engineering company incorporated in Uttar Pradesh, India (CIN: U62011UP2026PTC250857). We build proprietary software products, engineer custom business applications, modernise legacy systems, and deliver specialised AI and software engineering capabilities through flexible delivery teams.
+> NeelStack — Technology. Products. Intelligence. An Indian technology and product innovation company incorporated in Uttar Pradesh, India (CIN: U62011UP2026PTC250857) building proprietary platforms (DhruvaOS, ToolVines), enterprise software & AI engineering services, IT contract staffing, AI data operations, and applied institutional R&D.
 
-## 1. Proprietary Software Products
+## 1. Pillar 1 — Product Engineering & Platforms (DhruvaOS)
 
-- [DhruvaOS](https://neelstack.com/products/dhruvaos): Flagship AI-powered School Operating System (School ERP / EdOS). Unifying admissions, fee reconciliation, RFID/biometric campus attendance, examination suites, and multi-tenant school governance. Beta live with early institutional pilots; full production launch November 14, 2026 (https://dhruvaos.com).
-- [ToolVines](https://neelstack.com/products/toolvines): High-performance browser-native developer utilities, cryptography formatters, and PDF engines executing 100% client-side via Rust WebAssembly with zero remote document storage (https://toolvines.com).
+- [DhruvaOS](https://neelstack.com/products/dhruvaos): Flagship modular business & institutional OS. First vertical: EducationOS (School ERP) actively in QA verification and school pilot onboarding across admissions, fee ledgers, attendance, academics, parent/teacher portals, and AI campus assistants. Future business verticals remain strictly on the planned roadmap (https://dhruvaos.com).
 
-## 2. Enterprise Software & AI Engineering Services
+## 2. Pillar 2 — Digital Products & Developer Tools (ToolVines)
 
-- [Custom Software Development](https://neelstack.com/services/custom-software): Bespoke business software, schema-isolated multi-tenant ERP platforms, internal workflow engines, and secure API systems.
-- [AI Application & Agent Development](https://neelstack.com/services/ai-development): Custom multi-agent systems (LangGraph, LangChain), domain knowledge RAG pipelines, cognitive search, and Model Context Protocol (MCP) tool integration.
-- [Legacy System Modernization](https://neelstack.com/services/legacy-modernisation): Deconstructing monolithic codebases into scalable microservices and APIs using strangler-fig patterns, dual-write synchronization, and automated regression safeguards.
-- [Cloud Architecture & DevOps](https://neelstack.com/services/devops-cloud): Multi-AZ Kubernetes orchestration, automated CI/CD pipelines, containerization, and cloud infrastructure optimization.
-- [Modern Web Applications](https://neelstack.com/services/web-applications): High-performance Next.js 16 web applications, sub-second API backends, and responsive SaaS dashboards.
-- [Mobile App Development](https://neelstack.com/services/mobile-development): Cross-platform iOS and Android mobile solutions with offline synchronization (React Native, Flutter).
+- [ToolVines](https://neelstack.com/products/toolvines): Independent live browser-native productivity & developer utility platform executing 100% locally inside browser memory via Rust WebAssembly with zero remote document storage (https://toolvines.com).
 
-## 3. Specialist Engineering & AI Workforce
+## 3. Pillar 3 — Technology, AI & IT Talent Services
 
-- [Contract Software Engineering](https://neelstack.com/services/contract-engineering): Senior contract software developers across TypeScript/Next.js, Python FastAPI, Java, and Cloud DevOps for flexible staff augmentation.
-- [Dedicated Engineering Pods](https://neelstack.com/services/dedicated-teams): Managed cross-functional engineering teams (3–8 specialists) governed by agile sprint retainers with 100% client code ownership.
-- [AI Model Evaluation](https://neelstack.com/services/ai-model-evaluation): Human-in-the-loop (HITL) evaluation, RLHF preference ranking, prompt-response accuracy benchmarking, and model output validation.
-- [AI Data Annotation & Operations](https://neelstack.com/services/ai-data-annotation): Domain-specific data collection, multilingual Indian vernacular validation, code review benchmarking, and managed QA pipelines.
-- [Vendor Partnerships](https://neelstack.com/partnerships): Technology subcontracting, delivery partnerships, and vendor onboarding for IT service integrators and enterprise software firms.
+- [Custom Software Development](https://neelstack.com/services/custom-software): Bespoke business software, PostgreSQL RLS multi-tenant platforms, internal workflow engines, and secure APIs.
+- [AI Application & Agent Development](https://neelstack.com/services/ai-development): Multi-agent systems (LangGraph, LangChain), domain RAG pipelines, and Model Context Protocol (MCP) integrations.
+- [Legacy System Modernization](https://neelstack.com/services/legacy-modernisation): Phased refactoring with strangler-fig patterns, dual-write sync, and rollback safeguards.
+- [Cloud Architecture & DevOps](https://neelstack.com/services/devops-cloud): AWS S3/CloudFront edge, ECS/Kubernetes orchestration, Terraform IaC, and CI/CD automation.
+- [IT Recruitment & Staffing Hub](https://neelstack.com/recruitment-staffing): Contract software engineers, dedicated engineering pods (3–8 specialists), C2C/C2H placements, and IT recruitment partnerships.
+- [AI Data Operations Hub](https://neelstack.com/ai-data-operations): Pilot-calibrated human-in-the-loop LLM evaluation, RLHF ranking, code trace QA, and Indian multilingual dataset annotation.
+- [Vendor & SI Partnerships](https://neelstack.com/partnerships): Subcontracting and white-label delivery partnerships for system integrators and IT consultancies.
+
+## 4. Pillar 4 — Innovation, Government & Capacity Building
+
+- [Government & Institutional Solutions](https://neelstack.com/government-solutions): Startup grants & EdTech innovation IP proposals, government IT portals (GeM, CPPP, UP eTender), school digitization, skill missions, and SI subcontracting.
+- [Research & Innovation](https://neelstack.com/research-innovation): Applied agentic AI research, whitepapers, and privacy-preserving WebAssembly architectures.
+- [Training & Internships](https://neelstack.com/training): Industrial student internships, corporate upskilling, and Faculty Development Programs (FDP) anchored in Gorakhpur, Uttar Pradesh.
+- [Join Network & Careers](https://neelstack.com/careers): Rolling tracks for engineers, AI evaluators, IT recruiters, and fellowships.
 
 ## Corporate Details & Contact
 
@@ -32,6 +35,7 @@
 - Startup India Registration: DIPP278202 (Recognized)
 - MSME Registration: UDYAM-UP-32-0131171
 - Incorporation Date: 31 August 2026
-- Leadership: Shyam Chaurasiya (Founder & CEO), Neelam Chaurasiya (Co-Founder & Business Operations)
+- Headquarters: Gorakhpur, Uttar Pradesh 273406, India
+- Founders: Shyam Sundar Chaurasiya (Founder & CEO), Neelam Chaurasiya (Co-Founder & Head of Operations)
 - Primary Contact: contact@neelstack.com
 - Documentation & Support: https://neelstack.com/support

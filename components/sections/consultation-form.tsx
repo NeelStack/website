@@ -6,6 +6,7 @@ import { Button } from '@/components/ui/button'
 import { CopyEmailButton } from '@/components/ui/copy-email-button'
 import { CheckCircle2, AlertCircle, RefreshCw } from 'lucide-react'
 import { validateConsultationForm, isValidEmail } from '@/lib/validation'
+import { submitLeadForm } from '@/lib/form-submit'
 
 function ConsultationFormInner() {
   const searchParams = useSearchParams()
@@ -114,7 +115,7 @@ function ConsultationFormInner() {
       const firstErrorField = Object.keys(validationResult.errors)[0]
       setError('Please fill in all mandatory fields highlighted below.')
 
-      const invalidElement = formRef.current?.querySelector<HTMLElement>(`[name="${firstErrorField === 'firstName' ? 'first-name' : firstErrorField === 'lastName' ? 'last-name' : firstErrorField}"]`)
+      const invalidElement = formRef.current?.querySelector<HTMLElement>(`[name="${firstErrorField}"]`)
       if (invalidElement) {
         invalidElement.focus({ preventScroll: false })
         invalidElement.scrollIntoView({ behavior: 'smooth', block: 'center' })
@@ -126,28 +127,18 @@ function ConsultationFormInner() {
     setFieldErrors({})
 
     try {
-      const response = await fetch('/api/contact', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          type: 'consultation',
-          name: `${formDataState.firstName.trim()} ${formDataState.lastName.trim()}`,
-          email: formDataState.email.trim(),
-          phone: formDataState.phone.trim() || 'Not provided',
-          topic: formDataState.topic.trim(),
-        }),
+      await submitLeadForm({
+        type: 'consultation',
+        name: `${formDataState.firstName.trim()} ${formDataState.lastName.trim()}`,
+        email: formDataState.email.trim(),
+        phone: formDataState.phone.trim() || 'Not provided',
+        topic: formDataState.topic.trim(),
       })
-
-      const data = await response.json().catch(() => ({}))
-
-      if (!response.ok) {
-        throw new Error(data.error || 'Failed to submit consultation request.')
-      }
 
       setSuccess(true)
     } catch (err: any) {
       console.error(err)
-      setError(err?.message || 'Failed to submit via API. You can still email us directly at contact@neelstack.com.')
+      setError(err?.message || 'Failed to submit via form. You can still email us directly at contact@neelstack.com.')
     } finally {
       setSubmitting(false)
     }
@@ -172,7 +163,7 @@ function ConsultationFormInner() {
         className="rounded-2xl border border-emerald-500/30 bg-emerald-500/10 p-8 text-center space-y-4 shadow-xl backdrop-blur-md outline-none animate-in fade-in zoom-in-95 duration-300"
       >
         <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-emerald-500/20 border border-emerald-500/30">
-          <CheckCircle2 className="h-7 w-7 text-emerald-400" />
+          <CheckCircle2 className="h-7 w-7 text-emerald-600 dark:text-emerald-400" />
         </div>
         <h3 className="font-heading text-xl font-bold text-foreground">Consultation Requested!</h3>
         <p className="text-sm text-muted-foreground max-w-md mx-auto leading-relaxed">

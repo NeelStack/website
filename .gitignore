@@ -1,6 +1,7 @@
 # Build & Cache files
 node_modules
 .next/
+out/
 .turbo/
 .swc/
 dist/
@@ -23,4 +24,4 @@ yarn-debug.log*
 Thumbs.db
 .snowflake/
 .v0-trash/
-.vercel/
+.vercel/

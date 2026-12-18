@@ -7,10 +7,11 @@ import { ServiceDirectoryItem } from '@/components/ui/service-directory-item'
 import { FAQAccordion } from '@/components/ui/faq-accordion'
 import { Container } from '@/components/ui/container'
 import { CTASection } from '@/components/ui/cta-section'
-import { CategoryFilter } from '@/components/ui/category-filter'
+import { ServicesDirectory } from '@/components/sections/services-directory'
 import { TrustBarSection } from '@/components/sections/trust-bar-section'
 import { JsonLd } from '@/components/seo/json-ld'
-import { SERVICES, SERVICE_CATEGORIES } from '@/constants/services'
+import { SERVICES } from '@/constants/services'
+import { createPageMetadata } from '@/lib/seo'
 import { getSiteUrl } from '@/lib/site-url'
 import {
   Zap,
@@ -24,35 +25,20 @@ import {
   BookOpen,
 } from 'lucide-react'
 
-export const metadata: Metadata = {
-  title: 'Software Engineering & AI Development Services',
+export const metadata: Metadata = createPageMetadata({
+  title: 'Software & AI Engineering Services',
   description:
-    'NeelStack delivers end-to-end technology services: Agentic AI development, modern web applications, enterprise software, API backends, cloud infrastructure, and technology consulting.',
-  alternates: {
-    canonical: '/services',
-  },
-  openGraph: {
-    title: 'Software Engineering & AI Development Services',
-    url: `${getSiteUrl()}/services`,
-    type: 'website',
-  },
-  twitter: {
-    card: 'summary_large_image',
-    title: 'Software Engineering & AI Development Services',
-    description:
-      'End-to-end technology services: AI development, web applications, custom software, DevOps, database design, and technology consulting.',
-  },
-}
-
-interface PageProps {
-  searchParams: Promise<{ category?: string }>
-}
+    'End-to-end engineering services: autonomous AI agents, web apps, multi-tenant ERP systems, REST APIs, DevOps cloud, and consulting partnerships.',
+  path: '/services',
+  twitterDescription:
+    'End-to-end technology services: AI development, web applications, custom software, DevOps, database design, and technology consulting.',
+})
 
 const SERVICES_HUB_FAQS = [
   {
     question: 'How does NeelStack structure software development engagements?',
     answer:
-      'We offer three transparent engagement models: Fixed-Scope Sprints (2–4 weeks for MVPs and modular features), Dedicated Engineering Pods (monthly sprint retainers for embedded continuous development), and Enterprise Modernization Roadmaps (phased legacy refactoring with zero downtime).',
+      'We offer three transparent engagement models: Fixed-Scope Sprints (2–4 weeks for MVPs and modular features), Dedicated Engineering Pods (monthly sprint retainers for embedded continuous development), and Enterprise Modernization Roadmaps (phased legacy refactoring with rollback safeguards).',
   },
   {
     question: 'Who owns the intellectual property and code repositories?',
@@ -71,17 +57,7 @@ const SERVICES_HUB_FAQS = [
   },
 ]
 
-export default async function ServicesPage({ searchParams }: PageProps) {
-  const { category } = await searchParams
-  const activeCategory = category && SERVICE_CATEGORIES.includes(category as (typeof SERVICE_CATEGORIES)[number])
-    ? category
-    : 'All'
-
-  const filtered =
-    activeCategory === 'All'
-      ? SERVICES
-      : SERVICES.filter((s) => s.category.toLowerCase() === activeCategory.toLowerCase())
-
+export default function ServicesPage() {
   const siteUrl = getSiteUrl()
 
   return (
@@ -120,7 +96,7 @@ export default async function ServicesPage({ searchParams }: PageProps) {
       <PageHero
         badge="Enterprise Services"
         title="End-to-End Technology & AI Services"
-        description="From strategic architecture and frontier AI agent development to high-scale web platforms and cloud infrastructure — 11 core disciplines engineered for long-term reliability."
+        description="From strategic architecture and frontier AI agent development to high-scale web platforms and cloud infrastructure — 16 specialized disciplines engineered for long-term reliability."
         breadcrumbs={[{ label: 'Home', href: '/' }, { label: 'Services' }]}
       />
 
@@ -129,33 +105,27 @@ export default async function ServicesPage({ searchParams }: PageProps) {
       {/* ── Section 1: Services Directory (Editorial Layout) ── */}
       <section className="pt-4 pb-8 sm:pt-6 sm:pb-10" aria-labelledby="services-list-heading">
         <Container>
-          {/* Category filter — client component for interactivity */}
-          <Suspense fallback={<div className="mb-6 h-10" />}>
-            <CategoryFilter
-              categories={SERVICE_CATEGORIES}
-              active={activeCategory}
-            />
+          <Suspense
+            fallback={
+              <>
+                <div className="mb-5 h-10" />
+                <h2 id="services-list-heading" className="sr-only">
+                  Services list
+                </h2>
+                <div className="border-t border-border/60">
+                  {SERVICES.map((service, index) => (
+                    <ServiceDirectoryItem
+                      key={service.id}
+                      service={service}
+                      index={index}
+                    />
+                  ))}
+                </div>
+              </>
+            }
+          >
+            <ServicesDirectory />
           </Suspense>
-
-          {/* Screen-reader result count */}
-          <p className="sr-only" aria-live="polite" aria-atomic="true">
-            {filtered.length} {filtered.length === 1 ? 'service' : 'services'} found
-            {activeCategory !== 'All' ? ` in ${activeCategory}` : ''}
-          </p>
-
-          {/* Services editorial directory */}
-          <h2 id="services-list-heading" className="sr-only">
-            Services list
-          </h2>
-          <div className="border-t border-border/60">
-            {filtered.map((service, index) => (
-              <ServiceDirectoryItem
-                key={service.id}
-                service={service}
-                index={index}
-              />
-            ))}
-          </div>
         </Container>
       </section>
 
@@ -204,7 +174,7 @@ export default async function ServicesPage({ searchParams }: PageProps) {
                 <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-muted/50 border border-border/70 text-foreground/80">
                   <Server className="h-4 w-4" />
                 </div>
-                <h3 className="text-sm font-bold text-foreground">Zero-Downtime CI/CD</h3>
+                <h3 className="text-sm font-bold text-foreground">Staged Blue-Green CI/CD</h3>
                 <p className="text-xs text-muted-foreground leading-relaxed">
                   Terraform Infrastructure as Code, preview deployments per PR, and automated canary/blue-green releases.
                 </p>
@@ -333,7 +303,7 @@ export default async function ServicesPage({ searchParams }: PageProps) {
                 <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-muted/50 border border-border/70 text-foreground/80">
                   <GitPullRequest className="h-4 w-4" />
                 </div>
-                <h4 className="text-sm font-bold text-foreground">Full Git Repository Transfer</h4>
+                <h3 className="text-sm font-bold text-foreground">Full Git Repository Transfer</h3>
                 <p className="text-xs text-muted-foreground leading-relaxed">
                   Clean commit history, PR review templates, CI workflows, and complete intellectual property assignment.
                 </p>
@@ -343,7 +313,7 @@ export default async function ServicesPage({ searchParams }: PageProps) {
                 <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-muted/50 border border-border/70 text-foreground/80">
                   <FileCode2 className="h-4 w-4" />
                 </div>
-                <h4 className="text-sm font-bold text-foreground">Terraform IaC &amp; Docker</h4>
+                <h3 className="text-sm font-bold text-foreground">Terraform IaC &amp; Docker</h3>
                 <p className="text-xs text-muted-foreground leading-relaxed">
                   Version-controlled cloud infrastructure modules, Docker Compose environments, and Kubernetes Helm charts.
                 </p>
@@ -353,7 +323,7 @@ export default async function ServicesPage({ searchParams }: PageProps) {
                 <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-muted/50 border border-border/70 text-foreground/80">
                   <Code2 className="h-4 w-4" />
                 </div>
-                <h4 className="text-sm font-bold text-foreground">OpenAPI 3.1 &amp; SDKs</h4>
+                <h3 className="text-sm font-bold text-foreground">OpenAPI 3.1 &amp; SDKs</h3>
                 <p className="text-xs text-muted-foreground leading-relaxed">
                   Interactive Swagger documentation, Postman collection environments, and typed client SDKs.
                 </p>
@@ -363,7 +333,7 @@ export default async function ServicesPage({ searchParams }: PageProps) {
                 <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-muted/50 border border-border/70 text-foreground/80">
                   <BookOpen className="h-4 w-4" />
                 </div>
-                <h4 className="text-sm font-bold text-foreground">Runbooks &amp; Architecture ADRs</h4>
+                <h3 className="text-sm font-bold text-foreground">Runbooks &amp; Architecture ADRs</h3>
                 <p className="text-xs text-muted-foreground leading-relaxed">
                   Operational disaster recovery procedures, deployment guides, and Architecture Decision Records.
                 </p>

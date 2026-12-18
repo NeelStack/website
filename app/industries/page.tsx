@@ -5,28 +5,21 @@ import { IndustryCard } from '@/components/ui/industry-card'
 import { Container } from '@/components/ui/container'
 import { CTASection } from '@/components/ui/cta-section'
 import { JsonLd } from '@/components/seo/json-ld'
+import { createPageMetadata } from '@/lib/seo'
 import { getSiteUrl } from '@/lib/site-url'
 import { INDUSTRIES } from '@/constants/industries'
 
-export const metadata: Metadata = {
+export const metadata: Metadata = createPageMetadata({
   title: 'Industry Solutions & Vertical Engineering',
-  openGraph: {
-    title: 'Industry Solutions & Vertical Software Engineering | NeelStack',
-    description: 'Discover tailored software and AI systems engineered for Education, Healthcare, Retail, Fashion, Pharmaceuticals, and Startups.',
-    url: `${getSiteUrl()}/industries`,
-    type: 'website',
-  },
-  twitter: {
-    card: 'summary_large_image',
-    title: 'Industry Solutions & Vertical Software Engineering | NeelStack',
-    description: 'Tailored software and AI systems engineered for specific industry verticals.',
-  },
   description:
-    'NeelStack engineers specialized enterprise software and AI solutions for education, healthcare, government, pharma, retail, manufacturing, finance, logistics, real estate, and startups worldwide.',
-  alternates: {
-    canonical: '/industries',
-  },
-}
+    'Specialized software and AI systems engineered for education, healthcare, government, pharma, retail, D2C fashion, and SaaS startups worldwide.',
+  path: '/industries',
+  ogTitle: 'Industry Solutions & Vertical Software Engineering | NeelStack',
+  ogDescription:
+    'Discover tailored software and AI systems engineered for Education, Healthcare, Retail, Fashion, Pharmaceuticals, and Startups.',
+  twitterDescription:
+    'Tailored software and AI systems engineered for specific industry verticals.',
+})
 
 export default function IndustriesPage() {
   const siteUrl = getSiteUrl()

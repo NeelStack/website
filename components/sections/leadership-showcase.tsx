@@ -17,7 +17,7 @@ export const FOUNDING_LEADERSHIP = [
     name: 'Shyam Sundar Chaurasiya',
     role: 'Founder & CEO',
     type: 'human-founder',
-    avatarSrc: '/images/illustrations/avatar-leader.png',
+    avatarSrc: '/images/illustrations/avatar-leader.webp',
     credentials: 'Director · CIN: U62011UP2026PTC250857',
     bio: 'Founder, CEO, and lead systems architect directing technology architecture, engineering roadmap, and product execution across all NeelStack platforms.',
     focusAreas: [
@@ -32,7 +32,7 @@ export const FOUNDING_LEADERSHIP = [
     name: 'Neelam Chaurasiya',
     role: 'Co-Founder & Head of Operations',
     type: 'human-founder',
-    avatarSrc: '/images/illustrations/avatar-cofounder-female.png',
+    avatarSrc: '/images/illustrations/avatar-cofounder-female.webp',
     credentials: 'Co-Founder & Director · GSTIN: 09AALCN9356Q1ZA',
     bio: 'Co-Founder directing organizational planning, corporate governance, financial logistics, and institutional partner relationships. Guides statutory compliance and operational growth.',
     focusAreas: [
@@ -49,7 +49,7 @@ export const TECHNICAL_LEADERSHIP = [
   {
     name: 'Pradeep Kumar Maurya',
     role: 'Marketing Lead',
-    avatarSrc: '/images/illustrations/avatar-business.png',
+    avatarSrc: '/images/illustrations/avatar-business.webp',
     bio: 'Directs marketing strategy, developer relations, brand architecture, and educational outreach to expand NeelStack products and services.',
     focusAreas: [
       'Go-To-Market Strategy & Outreach',
@@ -61,7 +61,7 @@ export const TECHNICAL_LEADERSHIP = [
   {
     name: 'Aman Singh',
     role: 'Senior Agentic AI & ML Developer',
-    avatarSrc: '/images/illustrations/avatar-engineer.png',
+    avatarSrc: '/images/illustrations/avatar-engineer.webp',
     bio: 'Specializes in autonomous agentic workflows, LangGraph state machines, Model Context Protocol tools, and vector RAG neural memory pipelines.',
     focusAreas: [
       'LangGraph Multi-Agent Workflows',
@@ -73,7 +73,7 @@ export const TECHNICAL_LEADERSHIP = [
   {
     name: 'Rakesh Kushwaha',
     role: 'Senior Systems Architect & Infrastructure Lead',
-    avatarSrc: '/images/illustrations/hero-developer.png',
+    avatarSrc: '/images/illustrations/hero-developer.webp',
     bio: 'Leads distributed backend systems, multi-tenant database sharding, cloud edge reliability, and secure Docker/Kubernetes container orchestration.',
     focusAreas: [
       'Microservices Topology & Schema Isolation',
@@ -85,7 +85,7 @@ export const TECHNICAL_LEADERSHIP = [
   {
     name: 'Shyam Singh',
     role: 'Senior Full-Stack Engineer & Frontend Lead',
-    avatarSrc: '/images/illustrations/avatar-engineer.png',
+    avatarSrc: '/images/illustrations/avatar-engineer.webp',
     bio: 'Engineers high-performance web applications, sub-second Next.js SSR interfaces, client-side WebAssembly integrations, and accessible design systems.',
     focusAreas: [
       'Next.js 16 App Router & React 19 Client Systems',
@@ -97,7 +97,7 @@ export const TECHNICAL_LEADERSHIP = [
   {
     name: 'Vishnu Chaurasiya',
     role: 'Senior Full-Stack Developer',
-    avatarSrc: '/images/illustrations/hero-developer.png',
+    avatarSrc: '/images/illustrations/hero-developer.webp',
     bio: 'Builds robust backend microservices, high-speed REST/GraphQL APIs, database query optimizations, and end-to-end automated testing suites.',
     focusAreas: [
       'Python FastAPI & Node.js Microservices',
@@ -126,7 +126,7 @@ export const ENGINEERING_PILLARS = [
   },
   {
     title: 'DPDP Security & Privacy by Design',
-    desc: 'Compliance with India DPDP Act 2023 Section 9, zero-retention data pipelines, AES-256 encryption, and TLS 1.3 tunneling.',
+    desc: 'Designed in alignment with India DPDP Act 2023 principles, tenant isolation, AES-256 encryption, and TLS 1.3 tunneling.',
     icon: Lock,
   },
 ]

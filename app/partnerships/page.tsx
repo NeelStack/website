@@ -26,30 +26,21 @@ import { Section } from '@/components/ui/section'
 import { FAQAccordion } from '@/components/ui/faq-accordion'
 import { CTASection } from '@/components/ui/cta-section'
 import { JsonLd } from '@/components/seo/json-ld'
+import { createPageMetadata } from '@/lib/seo'
 import { getSiteUrl } from '@/lib/site-url'
 import { SITE_CONFIG } from '@/constants/site'
 
-export const metadata: Metadata = {
-  title: 'Engineering Subcontracting & Vendor Partnerships | NeelStack Solutions',
+export const metadata: Metadata = createPageMetadata({
+  title: 'Engineering & Vendor Partnerships',
   description:
-    'Partner with NeelStack as your specialized AI engineering and subcontracting vendor. Dedicated development pods, senior contract engineers, and AI model evaluation teams for IT systems integrators and tech enterprises.',
-  openGraph: {
-    title: 'Engineering Subcontracting & Vendor Partnerships | NeelStack Solutions',
-    description:
-      'Pre-vetted AI engineering pods, dedicated contract developers, and AI model evaluation teams for systems integrators and enterprise tech vendors. Complete statutory compliance and 100% IP assignment.',
-    url: `${getSiteUrl()}/partnerships`,
-    type: 'website',
-  },
-  twitter: {
-    card: 'summary_large_image',
-    title: 'Engineering Subcontracting & Vendor Partnerships | NeelStack Solutions',
-    description:
-      'Expand engineering capacity with senior AI engineers, dedicated pods, and AI evaluation teams. Compliant vendor subcontracting.',
-  },
-  alternates: {
-    canonical: '/partnerships',
-  },
-}
+    'B2B vendor partnerships providing dedicated engineering pods, senior contract developers, and AI evaluation teams with strict IP protection.',
+  path: '/partnerships',
+  ogTitle: 'Engineering & Vendor Partnerships | NeelStack',
+  ogDescription:
+    'Pre-vetted AI engineering pods, dedicated contract developers, and AI model evaluation teams for systems integrators and enterprise tech vendors. Complete statutory compliance and 100% IP assignment.',
+  twitterDescription:
+    'Expand engineering capacity with senior AI engineers, dedicated pods, and AI evaluation teams. Compliant vendor subcontracting.',
+})
 
 const SUBCONTRACT_MODELS = [
   {
@@ -61,7 +52,7 @@ const SUBCONTRACT_MODELS = [
       'Autonomous, self-managed engineering pods composed of a Lead Architect, Senior Full-Stack Engineers, QA Specialist, and DevOps Engineer aligned directly with your delivery roadmaps.',
     features: [
       'Dedicated Tech Lead managing daily agile standups',
-      'Pre-assembled chemistry with zero onboarding lag',
+      'Pre-assembled pod workflows with 7–10 day structured mobilization',
       'Direct Jira / Slack / GitHub sprint integration',
       'Full-time exclusive allocation (no divided attention)',
     ],
@@ -76,8 +67,8 @@ const SUBCONTRACT_MODELS = [
     description:
       'Embed pre-vetted senior software engineers into your internal squads to bridge critical skill gaps in frontier technologies like Agentic AI, MCP, Rust, Python FastAPI, or Next.js.',
     features: [
-      'Top 5% senior engineers with 5+ years production track record',
-      'Rapid placement within 3 to 5 business days',
+      'Screened senior engineers matched carefully to your technical stack',
+      'Candidate profiles typically shortlisted within 2–3 business days',
       'Flexible month-to-month contracts or 6–12 month extensions',
       'Time-zone aligned with North America, Europe, and APAC',
     ],
@@ -95,7 +86,7 @@ const SUBCONTRACT_MODELS = [
       'Strict white-label covenants and customer-facing confidentiality',
       'Use your corporate email domains and communication channels',
       'Milestone-based SOW or retained capacity invoicing',
-      'Complete intellectual property assignment on milestone sign-off',
+      'IP assignment upon milestone invoice settlement per signed MSA/SOW',
     ],
     ctaHref: '/contact?subject=White-Label+Partnership',
     ctaText: 'Discuss White-Label Terms',
@@ -108,10 +99,10 @@ const SUBCONTRACT_MODELS = [
     description:
       'Scalable human-in-the-loop teams for AI model alignment, RLHF verification, prompt red-teaming, ground-truth annotation, and continuous LLM output benchmark scoring.',
     features: [
-      'Rigorous multi-stage inter-annotator agreement (Cohen’s Kappa > 0.85)',
+      'Multi-tier dual-review QA and measurable inter-annotator agreement tracking',
       'Expert-in-the-loop verification for code, finance, and technical domains',
-      'Air-gapped data workflows with zero-retention data covenants',
-      'High-throughput annotation pipelines with weekly SLA auditing',
+      'Environment-isolated annotation workflows with NDA and zero-retention covenants',
+      'Structured batch annotation pipelines calibrated during pilot onboarding',
     ],
     ctaHref: '/contact?subject=AI+Data+Operations+Partnership',
     ctaText: 'Scale AI Evaluation',
@@ -145,7 +136,7 @@ const PARTNERSHIP_FAQS = [
   {
     question: 'How do you handle client intellectual property (IP) and source code ownership?',
     answer:
-      'All source code, documentation, schemas, and AI artifacts engineered by NeelStack are 100% assigned to your enterprise or client upon milestone invoice sign-off. We sign bilateral Non-Disclosure Agreements (NDAs) and Master Services Agreements (MSAs) containing unambiguous IP indemnification and non-compete clauses.',
+      'Consistent with our Terms of Service, all custom source code, documentation, and deliverables created for an engagement transfer to your enterprise or client upon settlement of the applicable milestone invoices or full contract payment under the signed Master Services Agreement (MSA) and SOW. We sign bilateral NDAs containing clear IP indemnification and confidentiality covenants.',
   },
   {
     question: 'Can your engineers operate under our corporate email and communication tools?',
@@ -160,12 +151,12 @@ const PARTNERSHIP_FAQS = [
   {
     question: 'How do billing, rate cards, and payment terms work for international partners?',
     answer:
-      'We support both USD/EUR wire transfers for global partners and INR invoicing with GST for domestic technology firms. Billing can be structured as bi-weekly or monthly time-and-materials, monthly retained pod fees, or fixed-price milestone statements of work (SOWs).',
+      'We support both USD/EUR wire transfers for global partners and INR invoicing with GST for domestic technology firms. Billing can be structured every two weeks or monthly for time-and-materials, monthly retained pod fees, or fixed-price milestone statements of work (SOWs).',
   },
   {
     question: 'How quickly can a dedicated pod or contract engineer be onboarded?',
     answer:
-      'Individual contract engineers can typically be interviewed and onboarded within 3 to 5 business days. Full multi-disciplinary engineering pods can be mobilized and initiated within 7 to 10 business days following MSA execution.',
+      'Initial contract engineer shortlists are typically shared within 2 to 3 business days, with onboarding timelines finalized based on your technical interviews and start-date requirements. Multi-disciplinary engineering pods begin onboarding following MSA and SOW execution.',
   },
 ]
 
@@ -307,7 +298,7 @@ export default function PartnershipsPage() {
                     <Lock className="h-4 w-4" />
                   </div>
                   <div>
-                    <h4 className="text-xs font-bold text-foreground">Air-Gapped Repositories &amp; Zero Co-mingling</h4>
+                    <h3 className="text-xs font-bold text-foreground">Air-Gapped Repositories &amp; Zero Co-mingling</h3>
                     <p className="text-[11px] text-muted-foreground mt-0.5">
                       Client codebases run in strictly segregated cloud infrastructure with MFA-enforced access controls.
                     </p>
@@ -319,9 +310,9 @@ export default function PartnershipsPage() {
                     <ShieldCheck className="h-4 w-4" />
                   </div>
                   <div>
-                    <h4 className="text-xs font-bold text-foreground">100% Intellectual Property Indemnification</h4>
+                    <h3 className="text-xs font-bold text-foreground">100% Intellectual Property Indemnification</h3>
                     <p className="text-[11px] text-muted-foreground mt-0.5">
-                      Full assignment of all code, documentation, and IP upon milestone settlement with explicit indemnity covenants.
+                      Full assignment of all code, documentation, and IP upon milestone invoice settlement or full payment per the MSA/SOW.
                     </p>
                   </div>
                 </div>
@@ -331,7 +322,7 @@ export default function PartnershipsPage() {
                     <Users className="h-4 w-4" />
                   </div>
                   <div>
-                    <h4 className="text-xs font-bold text-foreground">Direct Senior Engineer Collaboration</h4>
+                    <h3 className="text-xs font-bold text-foreground">Direct Senior Engineer Collaboration</h3>
                     <p className="text-[11px] text-muted-foreground mt-0.5">
                       No junior buffer or layer of non-technical coordinators. Your tech leads collaborate directly with our engineers.
                     </p>
@@ -437,7 +428,7 @@ export default function PartnershipsPage() {
                 <span className="text-xs font-mono font-extrabold text-primary px-2 py-0.5 rounded bg-primary/10 border border-primary/20">
                   Step {s.step}
                 </span>
-                <h4 className="font-heading text-sm font-bold text-foreground pt-1">{s.title}</h4>
+                <h3 className="font-heading text-sm font-bold text-foreground pt-1">{s.title}</h3>
                 <p className="text-xs text-muted-foreground leading-relaxed">{s.desc}</p>
               </div>
             ))}

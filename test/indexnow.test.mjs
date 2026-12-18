@@ -120,11 +120,15 @@ describe('Priority & All URLs Generators', () => {
     assert.ok(containsExactUrl(priority, 'https://neelstack.com/whitepapers/ai-company-operating-system'))
   })
 
-  it('should generate comprehensive public URLs list', () => {
+  it('should generate comprehensive public URLs list matching all public routes', () => {
     const all = getAllPublicUrls()
-    assert.ok(all.length >= 25)
+    assert.ok(all.length >= 170)
+    assert.ok(containsExactUrl(all, 'https://neelstack.com/partnerships'))
     assert.ok(containsExactUrl(all, 'https://neelstack.com/products/dhruvaos'))
     assert.ok(containsExactUrl(all, 'https://neelstack.com/products/toolvines'))
+    assert.ok(containsExactUrl(all, 'https://neelstack.com/services/ai-data-annotation'))
+    assert.ok(containsExactUrl(all, 'https://neelstack.com/industries/education'))
+    assert.ok(containsExactUrl(all, 'https://neelstack.com/services/ai-development/for/education'))
   })
 })
 

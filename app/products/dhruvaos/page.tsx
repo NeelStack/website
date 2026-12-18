@@ -5,12 +5,14 @@ import { Container } from '@/components/ui/container'
 import { FAQAccordion } from '@/components/ui/faq-accordion'
 import { Breadcrumb } from '@/components/navigation/breadcrumb'
 import { JsonLd } from '@/components/seo/json-ld'
+import { createPageMetadata } from '@/lib/seo'
 import { getSiteUrl } from '@/lib/site-url'
 import { Button } from '@/components/ui/button'
 import {
   DhruvaOSFeatureDirectory,
   DhruvaOSRoleShowcase
 } from '@/components/sections/dhruvaos-interactive-sections'
+import { DhruvaOSPreviewWindow } from '@/components/sections/dhruvaos-preview-window'
 import {
   CheckCircle2,
   Sparkles,
@@ -32,21 +34,14 @@ import {
   Laptop
 } from 'lucide-react'
 
-export const metadata: Metadata = {
-  title: 'DhruvaOS — Next-Gen School Operating System',
-  openGraph: {
-    title: 'DhruvaOS — Next-Gen AI-Powered School Operating System (EdOS)',
-    description: 'Unified digital operating system for schools, colleges, and educational trusts managing admissions, smart fees, campus analytics, and parent apps.',
-    url: `${getSiteUrl()}/products/dhruvaos`,
-    type: 'website',
-  },
-  twitter: {
-    card: 'summary_large_image',
-    title: 'DhruvaOS — Next-Gen AI-Powered School Operating System (EdOS)',
-    description: 'Unified digital operating system for schools, colleges, and educational trusts managing admissions, smart fees, campus analytics, and parent apps.',
-  },
+export const metadata: Metadata = createPageMetadata({
+  title: 'DhruvaOS — School Operating System',
   description:
-    'Digitally transform schools, colleges, universities, and educational trusts with DhruvaOS. The modern, enterprise-grade AI-powered operating system for all administrative, academic, financial, and AI workflows.',
+    'Modular AI-ready Education ERP for schools, colleges, and educational trusts — unifying admissions, fee ledgers, attendance, exams, and payroll.',
+  path: '/products/dhruvaos',
+  ogTitle: 'DhruvaOS — School Operating System | NeelStack',
+  ogDescription:
+    'Unified digital operating system for schools, colleges, and educational trusts managing admissions, smart fees, campus analytics, and parent apps.',
   keywords: [
     'Education Operating System',
     'EdOS',
@@ -55,12 +50,9 @@ export const metadata: Metadata = {
     'University Administration System',
     'AI Education Platform',
     'NeelStack',
-    'DhruvaOS'
+    'DhruvaOS',
   ],
-  alternates: {
-    canonical: '/products/dhruvaos'
-  }
-}
+})
 
 // 12 AI modules grouped into 3 cohesive pillars (Zero card boxes)
 const AI_PILLARS = [
@@ -103,21 +95,21 @@ const DEPLOYMENTS = [
     tag: 'Turnkey & Scalable',
     desc: 'Hosted on secure cloud instances. Zero maintenance, automatic security patches, and instant onboarding. Ideal for growing K-12 schools.',
     dataOwnership: '100% Client Data Export',
-    sla: '99.9% Uptime SLA',
+    sla: 'Managed Cloud (Target SLA per SOW)',
   },
   {
     model: 'White Label (Custom Domain)',
     tag: 'Fully Branded',
     desc: 'Deploy under your private branding, custom domain (portal.school.edu), and dedicated Apple/Google app store developer accounts.',
     dataOwnership: 'Custom Domain & App Identity',
-    sla: '99.9% Uptime SLA',
+    sla: 'Managed Branded Deployment (per SOW)',
   },
   {
     model: 'Dedicated Cloud',
     tag: 'Enterprise Isolation',
     desc: 'Isolated private databases and dedicated cloud infrastructure allocated specifically to your trust. Maximum isolation and performance.',
     dataOwnership: 'Dedicated Database Instance',
-    sla: '99.95% Enterprise SLA',
+    sla: 'Dedicated Single-Tenant SLA',
   },
   {
     model: 'Self-Hosted (On-Premises)',
@@ -218,21 +210,21 @@ export default function DhruvaOSPage() {
           <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-emerald-500/30 bg-emerald-500/10">
             <span className="flex h-2 w-2 rounded-full bg-emerald-400 animate-pulse" />
             <span className="text-xs font-semibold text-emerald-600 dark:text-emerald-400">
-              Ready for Launch &middot; Pilot School Onboarding Open
+              Education ERP: QA · Early Pilot Onboarding Open
             </span>
           </div>
 
           {/* Heading Pitch */}
           <div className="max-w-4xl mx-auto space-y-3">
             <h1 className="font-heading text-4xl sm:text-5xl md:text-6xl font-extrabold tracking-tight leading-[1.1] text-foreground">
-              DhruvaOS &mdash; School <br />
+              DhruvaOS &mdash; Modular <br />
               <span className="bg-gradient-to-r from-primary via-cyan-400 to-violet-500 bg-clip-text text-transparent">
-                Operating System
+                Education Operating System
               </span>
             </h1>
 
             <p className="text-sm sm:text-base md:text-lg text-muted-foreground max-w-2xl mx-auto leading-relaxed">
-              DhruvaOS is NeelStack&apos;s unified school operating system. A complete digital infrastructure designed for school onboarding, admin setup, official website CMS, cross-platform apps, and intelligent AI workflows.
+              EducationOS (School ERP) is NeelStack&apos;s active flagship module currently in QA verification and school pilot onboarding — unifying admissions, fee reconciliation, attendance, academics, and tenant AI workflows on a modular platform built to support future industry verticals on our multi-year roadmap.
             </p>
           </div>
 
@@ -240,32 +232,63 @@ export default function DhruvaOSPage() {
           <div className="flex flex-wrap items-center justify-center gap-3.5 pt-1">
             <Button asChild variant="3d-yellow" size="lg" className="rounded-xl font-bold">
               <Link href="/contact?product=dhruvaos#contact-form">
-                Join Pilot Program
+                Join School Pilot Program
               </Link>
             </Button>
             <Button asChild variant="3d-secondary" size="lg" className="rounded-xl font-bold">
               <Link href="/book-consultation">
-                Book Architecture Walkthrough
+                Book QA &amp; Architecture Demo
               </Link>
             </Button>
           </div>
           <p className="text-xs font-mono text-muted-foreground/80">
-            Dedicated portal <span className="text-primary font-semibold">dhruvaos.com</span> — Beta live · full launch 14 November 2026
+            Portal <span className="text-primary font-semibold">dhruvaos.com</span> — Stage: Education ERP in QA · Pilot Institutions Welcomed
           </p>
 
           {/* Clean Overview Stat Strip — Zero Boxed Cards */}
           <div className="max-w-3xl mx-auto grid grid-cols-3 divide-x divide-border/60 py-3 sm:py-4 border-y border-border/60">
             <div className="text-center px-3">
-              <span className="font-mono text-base sm:text-lg font-bold text-foreground">14 Nov 2026</span>
-              <p className="text-[10px] text-muted-foreground uppercase mt-0.5">Full Launch</p>
+              <span className="font-mono text-base sm:text-lg font-bold text-foreground">QA &amp; Pilot</span>
+              <p className="text-[10px] text-muted-foreground uppercase mt-0.5">EducationOS ERP Stage</p>
             </div>
             <div className="text-center px-3">
               <span className="font-mono text-base sm:text-lg font-bold text-foreground">4 Core Pillars</span>
-              <p className="text-[10px] text-muted-foreground uppercase mt-0.5">24 Integrated Modules</p>
+              <p className="text-[10px] text-muted-foreground uppercase mt-0.5">Modular Campus Architecture</p>
             </div>
             <div className="text-center px-3">
-              <span className="font-mono text-base sm:text-lg font-bold text-foreground">Multi-Tenant</span>
-              <p className="text-[10px] text-muted-foreground uppercase mt-0.5">Enterprise Architecture</p>
+              <span className="font-mono text-base sm:text-lg font-bold text-foreground">Shared RLS</span>
+              <p className="text-[10px] text-muted-foreground uppercase mt-0.5">DPDP 2023 Tenant Isolation</p>
+            </div>
+          </div>
+
+          {/* Interactive Workspace Preview & Modular Roadmap Clarity */}
+          <div className="max-w-5xl mx-auto pt-4 grid grid-cols-1 lg:grid-cols-12 gap-6 items-start text-left">
+            <DhruvaOSPreviewWindow />
+            <div className="lg:col-span-5 rounded-2xl border-2 border-border bg-card/85 p-5 sm:p-6 space-y-4">
+              <span className="text-[11px] font-mono font-bold uppercase tracking-wider text-primary block">
+                Transparent Delivery Trajectory
+              </span>
+              <h2 className="font-heading text-lg font-bold text-foreground">
+                Phased EducationOS &amp; Modular Roadmap
+              </h2>
+              <div className="space-y-3 text-xs">
+                <div className="p-3 rounded-xl bg-emerald-500/10 border border-emerald-500/25">
+                  <span className="font-mono font-bold text-emerald-700 dark:text-emerald-400 block">1. NOW · EDUCATION ERP IN QA</span>
+                  <p className="text-muted-foreground mt-0.5">Completing automated regression, multi-role QA workflows, and fee ledger checks.</p>
+                </div>
+                <div className="p-3 rounded-xl bg-muted/50 border border-border">
+                  <span className="font-mono font-bold text-foreground block">2. NEXT · MVP &amp; INITIAL SCHOOL PILOTS</span>
+                  <p className="text-muted-foreground mt-0.5">Release stable EducationOS MVP and onboard initial partner schools in Uttar Pradesh and India.</p>
+                </div>
+                <div className="p-3 rounded-xl bg-muted/50 border border-border">
+                  <span className="font-mono font-bold text-foreground block">3. AFTER VALIDATION · SHARED AI CORE</span>
+                  <p className="text-muted-foreground mt-0.5">Harden reusable tenant workflows, identity governance, and DPDP-compliant AI assistants.</p>
+                </div>
+                <div className="p-3 rounded-xl bg-muted/30 border border-dashed border-border">
+                  <span className="font-mono font-bold text-muted-foreground block">4. LONG TERM · ROADMAP ONLY</span>
+                  <p className="text-muted-foreground mt-0.5">Modular expansion into additional business &amp; institutional verticals once EducationOS scales (not offered today).</p>
+                </div>
+              </div>
             </div>
           </div>
         </Container>
@@ -390,7 +413,7 @@ export default function DhruvaOSPage() {
               <div className="flex items-start gap-3">
                 <CheckCircle2 className="h-4 w-4 text-primary shrink-0 mt-0.5" />
                 <div>
-                  <h4 className="text-sm font-bold text-foreground">Real-Time Operational Indicators</h4>
+                  <h3 className="text-sm font-bold text-foreground">Real-Time Operational Indicators</h3>
                   <p className="text-xs text-muted-foreground leading-relaxed mt-0.5">
                     Live telemetry across active student enrollment, staff attendance, fee collection velocity, and campus alerts.
                   </p>
@@ -400,7 +423,7 @@ export default function DhruvaOSPage() {
               <div className="flex items-start gap-3">
                 <CheckCircle2 className="h-4 w-4 text-primary shrink-0 mt-0.5" />
                 <div>
-                  <h4 className="text-sm font-bold text-foreground">One-Click Administrative Workflows</h4>
+                  <h3 className="text-sm font-bold text-foreground">One-Click Administrative Workflows</h3>
                   <p className="text-xs text-muted-foreground leading-relaxed mt-0.5">
                     Instantly admit students, generate tuition invoices, record biometric exceptions, and publish circulars.
                   </p>
@@ -410,7 +433,7 @@ export default function DhruvaOSPage() {
               <div className="flex items-start gap-3">
                 <CheckCircle2 className="h-4 w-4 text-primary shrink-0 mt-0.5" />
                 <div>
-                  <h4 className="text-sm font-bold text-foreground">Automated HR &amp; Faculty Payroll</h4>
+                  <h3 className="text-sm font-bold text-foreground">Automated HR &amp; Faculty Payroll</h3>
                   <p className="text-xs text-muted-foreground leading-relaxed mt-0.5">
                     Consolidate teaching hours, leave allowances, deductions, and generate compliant monthly salary slips.
                   </p>
@@ -422,7 +445,7 @@ export default function DhruvaOSPage() {
               <div className="flex items-start gap-3">
                 <CheckCircle2 className="h-4 w-4 text-primary shrink-0 mt-0.5" />
                 <div>
-                  <h4 className="text-sm font-bold text-foreground">Granular Role-Based Permissions</h4>
+                  <h3 className="text-sm font-bold text-foreground">Granular Role-Based Permissions</h3>
                   <p className="text-xs text-muted-foreground leading-relaxed mt-0.5">
                     Establish custom access scopes for Directors, Principals, Accountants, Teachers, and Department Heads.
                   </p>
@@ -432,7 +455,7 @@ export default function DhruvaOSPage() {
               <div className="flex items-start gap-3">
                 <CheckCircle2 className="h-4 w-4 text-primary shrink-0 mt-0.5" />
                 <div>
-                  <h4 className="text-sm font-bold text-foreground">Audit-Ready Activity Logging</h4>
+                  <h3 className="text-sm font-bold text-foreground">Audit-Ready Activity Logging</h3>
                   <p className="text-xs text-muted-foreground leading-relaxed mt-0.5">
                     Every grade change, fee concession, and record modification is recorded with immutable user timestamps.
                   </p>
@@ -442,7 +465,7 @@ export default function DhruvaOSPage() {
               <div className="flex items-start gap-3">
                 <CheckCircle2 className="h-4 w-4 text-primary shrink-0 mt-0.5" />
                 <div>
-                  <h4 className="text-sm font-bold text-foreground">Predictive Risk Telemetry</h4>
+                  <h3 className="text-sm font-bold text-foreground">Predictive Risk Telemetry</h3>
                   <p className="text-xs text-muted-foreground leading-relaxed mt-0.5">
                     Intelligent models highlight academic dropout patterns, fee collection arrears, and attendance declines.
                   </p>
@@ -610,7 +633,7 @@ export default function DhruvaOSPage() {
               <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-muted/50 border border-border/70 text-foreground/80">
                 <Key className="h-4 w-4" />
               </div>
-              <h4 className="text-sm font-bold text-foreground">Role-Based Access (RBAC)</h4>
+              <h3 className="text-sm font-bold text-foreground">Role-Based Access (RBAC)</h3>
               <p className="text-xs text-muted-foreground leading-relaxed">
                 Granular permissions restrict student records, exam marks, and financial data by role.
               </p>
@@ -620,7 +643,7 @@ export default function DhruvaOSPage() {
               <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-muted/50 border border-border/70 text-foreground/80">
                 <Lock className="h-4 w-4" />
               </div>
-              <h4 className="text-sm font-bold text-foreground">Bank-Grade Encryption</h4>
+              <h3 className="text-sm font-bold text-foreground">Bank-Grade Encryption</h3>
               <p className="text-xs text-muted-foreground leading-relaxed">
                 AES-256 encryption at rest and TLS 1.3 in transit protect all sensitive institutional data.
               </p>
@@ -630,7 +653,7 @@ export default function DhruvaOSPage() {
               <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-muted/50 border border-border/70 text-foreground/80">
                 <FileText className="h-4 w-4" />
               </div>
-              <h4 className="text-sm font-bold text-foreground">Tamper-Proof Audit Logs</h4>
+              <h3 className="text-sm font-bold text-foreground">Tamper-Proof Audit Logs</h3>
               <p className="text-xs text-muted-foreground leading-relaxed">
                 Every administrative edit and grade modification is captured in an append-only audit trail.
               </p>
@@ -640,7 +663,7 @@ export default function DhruvaOSPage() {
               <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-muted/50 border border-border/70 text-foreground/80">
                 <Database className="h-4 w-4" />
               </div>
-              <h4 className="text-sm font-bold text-foreground">Automated Hourly Backups</h4>
+              <h3 className="text-sm font-bold text-foreground">Automated Hourly Backups</h3>
               <p className="text-xs text-muted-foreground leading-relaxed">
                 Encrypted database archives are backed up hourly with automated point-in-time recovery.
               </p>
@@ -674,7 +697,7 @@ export default function DhruvaOSPage() {
               { title: 'Developer REST API', desc: 'OpenAPI 3.1 endpoints for custom databases.' },
             ].map((item) => (
               <div key={item.title} className="p-4 rounded-xl border border-border/70 bg-card/40 space-y-1">
-                <h4 className="text-xs font-bold text-foreground">{item.title}</h4>
+                <h3 className="text-xs font-bold text-foreground">{item.title}</h3>
                 <p className="text-[11px] text-muted-foreground leading-relaxed">{item.desc}</p>
               </div>
             ))}

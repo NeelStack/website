@@ -15,27 +15,20 @@ import { Container } from '@/components/ui/container'
 import { Section, SectionHeader } from '@/components/ui/section'
 import { CTASection } from '@/components/ui/cta-section'
 import { JsonLd } from '@/components/seo/json-ld'
+import { createPageMetadata } from '@/lib/seo'
 import { getSiteUrl } from '@/lib/site-url'
 
-export const metadata: Metadata = {
+export const metadata: Metadata = createPageMetadata({
   title: 'Security, Privacy & Compliance Posture',
-  openGraph: {
-    title: 'Security, Privacy & Compliance Posture | NeelStack',
-    description: 'Enterprise security standards: AES-256 encryption, TLS 1.3, DPDP 2023 compliance, and zero data lock-in guarantee.',
-    url: `${getSiteUrl()}/security`,
-    type: 'website',
-  },
-  twitter: {
-    card: 'summary_large_image',
-    title: 'Security, Privacy & Compliance Posture | NeelStack',
-    description: 'Enterprise security standards: AES-256 encryption, TLS 1.3, and DPDP 2023 compliance.',
-  },
   description:
     'NeelStack security architecture, encryption standards, data privacy commitments, role-based access control policies, and compliance roadmap.',
-  alternates: {
-    canonical: '/security',
-  },
-}
+  path: '/security',
+  ogTitle: 'Security, Privacy & Compliance Posture | NeelStack',
+  ogDescription:
+    'Enterprise security standards: AES-256 encryption, TLS 1.3, DPDP 2023 compliance, and zero data lock-in guarantee.',
+  twitterDescription:
+    'Enterprise security standards: AES-256 encryption, TLS 1.3, and DPDP 2023 compliance.',
+})
 
 const SECURITY_PILLARS = [
   {
@@ -77,10 +70,10 @@ const SECURITY_PILLARS = [
 ]
 
 const COMPLIANCE_ROADMAP = [
-  { name: 'SOC 2 Type II Compliance', status: 'In Preparation Roadmap', desc: 'Targeting formal SOC 2 Type II audit readiness for core SaaS products.' },
+  { name: 'SOC 2 Type II Compliance', status: 'In Preparation Roadmap', desc: 'Targeting formal third-party SOC 2 Type II audit readiness for core SaaS products (not yet formally certified).' },
   { name: 'ISO/IEC 27001 Alignment', status: 'Policy Aligned', desc: 'Internal security procedures designed in alignment with ISO 27001 frameworks.' },
-  { name: 'India DPDPA 2023 (Section 9)', status: 'Compliant', desc: 'Full adherence to data minimization, consent logging, privacy rights, and local data residency under the Digital Personal Data Protection Act 2023.' },
-  { name: 'EU GDPR Article 28 & FERPA/COPPA', status: 'Compliant', desc: 'Data sovereignty controls, Right to Erasure, data portability, and strict child data protection for education platforms.' },
+  { name: 'India DPDPA 2023 (Section 9)', status: 'Controls Implemented', desc: 'Engineered for data minimization, consent logging, privacy rights, and regional data residency alignment under the Digital Personal Data Protection Act 2023.' },
+  { name: 'EU GDPR & FERPA/COPPA', status: 'Architecturally Ready', desc: 'Supports data sovereignty controls, deletion workflows, data portability, and role-scoped access for student and patient records.' },
 ]
 
 export default function SecurityPage() {

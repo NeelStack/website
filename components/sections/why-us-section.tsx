@@ -1,6 +1,3 @@
-'use client'
-
-import { motion } from 'framer-motion'
 import { Container } from '@/components/ui/container'
 import {
   Target,
@@ -28,7 +25,7 @@ const VALUE_PILLARS = [
     features: [
       'Outcome-led roadmaps focused on user workflows, not tech jargon',
       'End-to-end execution: Architecture, UX design, coding, CI/CD, and monitoring',
-      'Transparent weekly sprint milestones with working software demos',
+      'Working sprint demos every two weeks against agreed milestones',
     ],
     highlightBadge: 'Outcome-Driven Engineering',
   },
@@ -87,70 +84,27 @@ export function WhyUsSection() {
 
       <Container className="space-y-8 sm:space-y-12 relative z-10">
         {/* Section Header */}
-        <motion.div
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, margin: '-60px' }}
-          variants={{
-            hidden: {},
-            visible: { transition: { staggerChildren: 0.1 } },
-          }}
-          className="text-center max-w-3xl mx-auto space-y-3 sm:space-y-4"
-        >
-          <motion.span
-            variants={{
-              hidden: { opacity: 0, y: 10 },
-              visible: {
-                opacity: 1,
-                y: 0,
-                transition: { duration: 0.5, ease: [0.22, 1, 0.36, 1] },
-              },
-            }}
-            className="inline-block text-xs font-bold text-primary uppercase tracking-widest bg-primary/10 px-3.5 py-1 rounded-full border border-primary/25"
-          >
+        <div className="text-center max-w-3xl mx-auto space-y-3 sm:space-y-4">
+          <span className="inline-block text-xs font-bold text-primary uppercase tracking-widest bg-primary/10 px-3.5 py-1 rounded-full border border-primary/25">
             The NeelStack Standard
-          </motion.span>
+          </span>
 
-          <motion.h2
-            variants={{
-              hidden: { opacity: 0, y: 16 },
-              visible: {
-                opacity: 1,
-                y: 0,
-                transition: { duration: 0.6, ease: [0.22, 1, 0.36, 1] },
-              },
-            }}
-            className="text-3xl sm:text-4xl md:text-5xl font-heading font-extrabold text-foreground tracking-tight text-balance"
-          >
+          <h2 className="text-3xl sm:text-4xl md:text-5xl font-heading font-bold text-foreground tracking-tight text-balance">
             What Sets Our Engineering Apart
-          </motion.h2>
+          </h2>
 
-          <motion.p
-            variants={{
-              hidden: { opacity: 0, y: 12 },
-              visible: {
-                opacity: 1,
-                y: 0,
-                transition: { duration: 0.5, ease: [0.22, 1, 0.36, 1] },
-              },
-            }}
-            className="text-sm sm:text-base md:text-lg text-muted-foreground leading-relaxed max-w-2xl mx-auto"
-          >
+          <p className="text-sm sm:text-base md:text-lg text-muted-foreground leading-relaxed max-w-2xl mx-auto">
             Senior engineering talent paired with full code ownership and direct architectural communication.
-          </motion.p>
-        </motion.div>
+          </p>
+        </div>
 
         {/* 3 High-Impact Value Pillars Matrix */}
         <div className="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-4 lg:gap-6">
-          {VALUE_PILLARS.map((pillar, idx) => {
+          {VALUE_PILLARS.map((pillar) => {
             const Icon = pillar.icon
             return (
-              <motion.div
+              <div
                 key={pillar.id}
-                initial={{ opacity: 0, y: 16 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.4, delay: idx * 0.08 }}
                 className="group p-6 sm:p-7 rounded-2xl border border-border/70 bg-card/70 dark:bg-[#0c1222]/70 hover:bg-card dark:hover:bg-[#0c1222] hover:border-primary/40 backdrop-blur-sm space-y-5 relative overflow-hidden h-full flex flex-col justify-between shadow-xs hover:shadow-md transition-all duration-200"
               >
                 <div className="space-y-4 relative z-10">
@@ -166,8 +120,8 @@ export function WhyUsSection() {
                   </div>
 
                   {/* Title & Subtitle */}
-                  <div className="space-y-1">
-                    <h3 className="font-heading text-lg sm:text-xl font-extrabold text-foreground group-hover:text-primary transition-colors leading-snug">
+                  <div className="space-y-1.5">
+                    <h3 className="font-heading text-lg sm:text-xl font-bold text-foreground group-hover:text-primary transition-colors leading-snug md:min-h-[3.25rem] flex items-start">
                       {pillar.title}
                     </h3>
                     <p className="text-xs font-semibold text-muted-foreground">
@@ -198,7 +152,7 @@ export function WhyUsSection() {
                     {pillar.highlightBadge}
                   </span>
                 </div>
-              </motion.div>
+              </div>
             )
           })}
         </div>

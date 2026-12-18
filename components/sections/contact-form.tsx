@@ -9,12 +9,13 @@ import { CheckCircle2, AlertCircle, RefreshCw, School, Sparkles, Building2, Laye
 const WHAT_DO_YOU_NEED_OPTIONS = [
   'Custom Software & ERP Development',
   'AI Systems, RAG & Autonomous Agents',
-  'Legacy Modernization & Cloud Migration',
-  'Contract Engineering & Dedicated Pods',
+  'Cloud Architecture & Legacy Modernization',
+  'IT Recruitment, Contract Developers & Pods',
   'AI Model Evaluation & Data Annotation',
+  'Government & Institutional Digitization',
   'Vendor Subcontracting & Systems Integration',
-  'DhruvaOS School Operating System',
-  'Static Website & High-Speed Web Development',
+  'DhruvaOS School Operating System Pilot',
+  'Training, Fellowships & Applied R&D Collaboration',
   'General Inquiry / Other',
 ]
 
@@ -39,6 +40,7 @@ const DHRUVA_INSTITUTION_TYPES = [
 ]
 
 import { validateContactForm, isValidEmail, isValidPhone } from '@/lib/validation'
+import { submitLeadForm } from '@/lib/form-submit'
 
 function ContactFormInner() {
   const searchParams = useSearchParams()
@@ -87,35 +89,43 @@ function ContactFormInner() {
       let nextMessage = prev.message
 
       if (serviceParam) {
-        if (serviceParam.includes('contract') || serviceParam.includes('pod') || serviceParam.includes('dedicated')) {
-          nextNeed = 'Contract Engineering & Dedicated Pods'
-        } else if (serviceParam.includes('evaluation') || serviceParam.includes('annotation') || serviceParam.includes('rlhf')) {
+        if (serviceParam.includes('contract') || serviceParam.includes('pod') || serviceParam.includes('dedicated') || serviceParam.includes('staff') || serviceParam.includes('recruit')) {
+          nextNeed = 'IT Recruitment, Contract Developers & Pods'
+        } else if (serviceParam.includes('evaluation') || serviceParam.includes('annotation') || serviceParam.includes('rlhf') || serviceParam.includes('data')) {
           nextNeed = 'AI Model Evaluation & Data Annotation'
+        } else if (serviceParam.includes('gov') || serviceParam.includes('tender') || serviceParam.includes('institution') || serviceParam.includes('grant')) {
+          nextNeed = 'Government & Institutional Digitization'
+        } else if (serviceParam.includes('train') || serviceParam.includes('intern') || serviceParam.includes('research') || serviceParam.includes('fellow')) {
+          nextNeed = 'Training, Fellowships & Applied R&D Collaboration'
         } else if (serviceParam.includes('vendor') || serviceParam.includes('partner') || serviceParam.includes('subcontract')) {
           nextNeed = 'Vendor Subcontracting & Systems Integration'
         } else if (serviceParam.includes('ai') || serviceParam.includes('agent') || serviceParam.includes('automation')) {
           nextNeed = 'AI Systems, RAG & Autonomous Agents'
-        } else if (serviceParam.includes('legacy') || serviceParam.includes('upgrade') || serviceParam.includes('moderniz')) {
-          nextNeed = 'Legacy Modernization & Cloud Migration'
-        } else if (serviceParam.includes('static') || serviceParam.includes('fast-web') || serviceParam.includes('landing')) {
-          nextNeed = 'Static Website & High-Speed Web Development'
+        } else if (serviceParam.includes('legacy') || serviceParam.includes('upgrade') || serviceParam.includes('moderniz') || serviceParam.includes('cloud')) {
+          nextNeed = 'Cloud Architecture & Legacy Modernization'
         } else if (serviceParam.includes('dhruva') || serviceParam.includes('school')) {
-          nextNeed = 'DhruvaOS School Operating System'
+          nextNeed = 'DhruvaOS School Operating System Pilot'
         } else {
           nextNeed = 'Custom Software & ERP Development'
         }
       }
 
-      if (subjectParam) {
-        const subLower = subjectParam.toLowerCase()
+      if (subjectParam || inquiryParam) {
+        const subLower = (subjectParam || inquiryParam || '').toLowerCase()
         if (subLower.includes('partner') || subLower.includes('subcontract') || subLower.includes('vendor')) {
           nextNeed = 'Vendor Subcontracting & Systems Integration'
-        } else if (subLower.includes('contract') || subLower.includes('pod') || subLower.includes('dedicated')) {
-          nextNeed = 'Contract Engineering & Dedicated Pods'
-        } else if (subLower.includes('evaluation') || subLower.includes('annotation')) {
+        } else if (subLower.includes('contract') || subLower.includes('pod') || subLower.includes('dedicated') || subLower.includes('staff') || subLower.includes('recruit')) {
+          nextNeed = 'IT Recruitment, Contract Developers & Pods'
+        } else if (subLower.includes('evaluation') || subLower.includes('annotation') || subLower.includes('data')) {
           nextNeed = 'AI Model Evaluation & Data Annotation'
+        } else if (subLower.includes('gov') || subLower.includes('gem') || subLower.includes('tender') || subLower.includes('institution')) {
+          nextNeed = 'Government & Institutional Digitization'
+        } else if (subLower.includes('train') || subLower.includes('intern') || subLower.includes('research') || subLower.includes('fellow')) {
+          nextNeed = 'Training, Fellowships & Applied R&D Collaboration'
+        } else if (subLower.includes('dhruva')) {
+          nextNeed = 'DhruvaOS School Operating System Pilot'
         }
-        if (!nextMessage) {
+        if (!nextMessage && subjectParam) {
           nextMessage = `Inquiry regarding ${subjectParam}.`
         }
       }
@@ -254,18 +264,7 @@ function ContactFormInner() {
     }
 
     try {
-      const response = await fetch('/api/contact', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(payload),
-      })
-
-      const data = await response.json().catch(() => ({}))
-
-      if (!response.ok) {
-        throw new Error(data.error || 'Failed to send inquiry.')
-      }
-
+      await submitLeadForm(payload)
       setSuccess(true)
     } catch (err: any) {
       console.error(err)
@@ -637,7 +636,7 @@ function ContactFormInner() {
                   value={formDataState.name}
                   onChange={(e) => handleFieldChange('name', e.target.value)}
                   autoComplete="name"
-                  placeholder="e.g. Shyam Chaurasiya"
+                  placeholder="e.g. Rajesh Kumar"
                   className={getInputClass('name')}
                 />
                 {fieldErrors.name && (

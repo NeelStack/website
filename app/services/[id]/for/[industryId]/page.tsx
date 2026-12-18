@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 import Link from 'next/link'
 import { SERVICES } from '@/constants/services'
+import { createPageMetadata } from '@/lib/seo'
 import { getSiteUrl } from '@/lib/site-url'
 import { INDUSTRIES } from '@/constants/industries'
 import { MarketingLayout } from '@/components/layouts/marketing-layout'
@@ -17,6 +18,8 @@ interface PageProps {
   params: Promise<{ id: string; industryId: string }>
 }
 
+export const dynamicParams = false
+
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { id, industryId } = await params
   const service = SERVICES.find((s) => s.id === id)
@@ -30,17 +33,20 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     }
   }
 
-  return {
-    title: `${service.name} for ${industry.name}`,
-    description: `Tailored ${service.name.toLowerCase()} software solutions engineered for ${industry.name}. Modular, secure, and scalable architectures designed for sector workflows.`,
-    alternates: {
-      canonical: `/services/${id}/for/${industryId}`,
-    },
-    openGraph: {
-      title: `${service.name} for ${industry.name} | NeelStack`,
-      description: `Custom ${service.name.toLowerCase()} solutions designed specifically for ${industry.name}.`,
-    },
-  }
+  const serviceTitle = service.shortName ?? service.name
+  const industryTitle = industry.shortName ?? industry.name
+  const leadSolution = industry.solutions[0]?.replace(/\.$/, '').toLowerCase() ?? 'sector workflows'
+  const baseDesc = `${service.name} for ${industry.name}: ${leadSolution}, built with modular architecture and full IP ownership.`
+  const altDesc = `Custom ${service.name.toLowerCase()} for ${industry.name}: ${leadSolution} with modular cloud delivery.`
+  const description = baseDesc.length <= 156 ? baseDesc : altDesc
+
+  return createPageMetadata({
+    title: `${serviceTitle} for ${industryTitle}`,
+    description,
+    path: `/services/${id}/for/${industryId}`,
+    ogTitle: `${serviceTitle} for ${industryTitle} | NeelStack`,
+    ogDescription: description,
+  })
 }
 
 export async function generateStaticParams() {
@@ -193,7 +199,7 @@ export default async function ServiceForIndustryPage({ params }: PageProps) {
                 <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-blue-500/10 text-blue-400">
                   <Lock className="h-4 w-4" />
                 </div>
-                <h4 className="text-xs font-bold text-foreground">Sector Compliance</h4>
+                <h3 className="text-xs font-bold text-foreground">Sector Compliance</h3>
                 <p className="text-[11px] text-muted-foreground leading-relaxed">
                   Configured to adhere to {industry.name.split(' ')[0]} privacy standards and audit logging requirements.
                 </p>
@@ -203,9 +209,9 @@ export default async function ServiceForIndustryPage({ params }: PageProps) {
                 <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-emerald-500/10 text-emerald-400">
                   <Server className="h-4 w-4" />
                 </div>
-                <h4 className="text-xs font-bold text-foreground">High Availability</h4>
+                <h3 className="text-xs font-bold text-foreground">High Availability</h3>
                 <p className="text-[11px] text-muted-foreground leading-relaxed">
-                  99.9% uptime SLA with automated container failover and database clustering.
+                  Multi-AZ container failover and database clustering configured to agreed availability targets.
                 </p>
               </div>
 
@@ -213,7 +219,7 @@ export default async function ServiceForIndustryPage({ params }: PageProps) {
                 <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-purple-500/10 text-purple-400">
                   <Sparkles className="h-4 w-4" />
                 </div>
-                <h4 className="text-xs font-bold text-foreground">Full IP Ownership</h4>
+                <h3 className="text-xs font-bold text-foreground">Full IP Ownership</h3>
                 <p className="text-[11px] text-muted-foreground leading-relaxed">
                   100% source code handover with complete architecture documentation and runbooks.
                 </p>
