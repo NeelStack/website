@@ -25,3 +25,6 @@ Thumbs.db
 .snowflake/
 .v0-trash/
 .vercel/
+
+# Generated audit & report outputs
+scripts/*.json

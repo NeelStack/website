@@ -1,38 +1,39 @@
 'use client'
 
 import { useEffect } from 'react'
-import Lenis from 'lenis'
+import type Lenis from 'lenis'
 
 export function SmoothScrollProvider({ children }: { children: React.ReactNode }) {
   useEffect(() => {
-    if (typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      return
+    if (typeof window === 'undefined') return
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    // Native touch scrolling on mobile/tablet avoids continuous RAF loop and keeps TBT minimal.
+    if (!window.matchMedia('(min-width: 1024px) and (pointer: fine)').matches) return
+
+    let lenis: Lenis | null = null
+    let cancelled = false
+
+    const initOnFirstWheel = async () => {
+      if (cancelled || lenis) return
+      const { default: LenisConstructor } = await import('lenis')
+      if (cancelled) return
+      lenis = new LenisConstructor({
+        duration: 1.15,
+        easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+        orientation: 'vertical',
+        gestureOrientation: 'vertical',
+        smoothWheel: true,
+        wheelMultiplier: 1,
+        autoRaf: true,
+      })
     }
 
-    const lenis = new Lenis({
-      duration: 1.2,
-      easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
-      orientation: 'vertical',
-      gestureOrientation: 'vertical',
-      smoothWheel: true,
-      wheelMultiplier: 1,
-      touchMultiplier: 2,
-    })
-
-    let rafId: number | null = null
-
-    function raf(time: number) {
-      lenis.raf(time)
-      rafId = requestAnimationFrame(raf)
-    }
-
-    rafId = requestAnimationFrame(raf)
+    window.addEventListener('wheel', initOnFirstWheel, { passive: true, once: true })
 
     return () => {
-      if (rafId !== null) {
-        cancelAnimationFrame(rafId)
-      }
-      lenis.destroy()
+      cancelled = true
+      window.removeEventListener('wheel', initOnFirstWheel)
+      lenis?.destroy()
     }
   }, [])
 
