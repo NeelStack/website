@@ -4,13 +4,15 @@ import React, { useState, useRef, useEffect } from 'react'
 import { Button } from '@/components/ui/button'
 import { CheckCircle2, Mail, RefreshCw, AlertCircle } from 'lucide-react'
 import { getEmailValidationError, isSpamSubmission } from '@/lib/validation'
-import { submitLeadForm } from '@/lib/form-submit'
+import { buildMailtoUrl, submitLeadForm, type LeadSubmissionResult } from '@/lib/form-submit'
 import { BotHoneypotField } from '@/components/ui/honeypot-field'
 
 export function NewsletterForm({ className }: { className?: string }) {
   const [email, setEmail] = useState('')
   const [honeypot, setHoneypot] = useState('')
   const [status, setStatus] = useState<'idle' | 'loading' | 'success' | 'error'>('idle')
+  const [submittedMode, setSubmittedMode] = useState<LeadSubmissionResult['mode'] | null>(null)
+  const [mailtoHref, setMailtoHref] = useState('')
   const [message, setMessage] = useState('')
   const msgRef = useRef<HTMLDivElement>(null)
   const mountedAtRef = useRef<number>(0)
@@ -51,10 +53,19 @@ export function NewsletterForm({ className }: { className?: string }) {
 
     setStatus('loading')
     try {
-      await submitLeadForm({ type: 'newsletter', email: email.trim() })
-      setStatus('success')
-      setMessage('Subscribed! We will keep you updated.')
-      setEmail('')
+      const payload = { type: 'newsletter', email: email.trim() }
+      const result = await submitLeadForm(payload)
+      setSubmittedMode(result.mode)
+      if (result.mode === 'mailto') {
+        setMailtoHref(buildMailtoUrl(payload))
+        setStatus('success')
+        setMessage('Email draft opened — please click Send to subscribe, or email contact@neelstack.com.')
+      } else {
+        setMailtoHref('')
+        setStatus('success')
+        setMessage('Subscribed! We will keep you updated.')
+        setEmail('')
+      }
     } catch {
       setStatus('error')
       setMessage('Failed to subscribe. Please try again or email contact@neelstack.com.')
@@ -77,10 +88,38 @@ export function NewsletterForm({ className }: { className?: string }) {
           tabIndex={-1}
           role="status"
           aria-live="polite"
-          className="flex items-center gap-2 text-xs font-semibold text-emerald-400 bg-emerald-500/10 border border-emerald-500/20 px-3 py-2 rounded-xl outline-none animate-in fade-in duration-200"
+          className={
+            submittedMode === 'mailto'
+              ? 'flex flex-col gap-2 text-xs font-semibold text-amber-700 dark:text-amber-400 bg-amber-500/10 border border-amber-500/25 px-3 py-2.5 rounded-xl outline-none animate-in fade-in duration-200'
+              : 'flex items-center gap-2 text-xs font-semibold text-emerald-400 bg-emerald-500/10 border border-emerald-500/20 px-3 py-2 rounded-xl outline-none animate-in fade-in duration-200'
+          }
         >
-          <CheckCircle2 className="h-4 w-4 shrink-0" />
-          <span>{message}</span>
+          <div className="flex items-start gap-2">
+            {submittedMode === 'mailto' ? (
+              <Mail className="h-4 w-4 shrink-0 mt-0.5" />
+            ) : (
+              <CheckCircle2 className="h-4 w-4 shrink-0" />
+            )}
+            <span>{message}</span>
+          </div>
+          {submittedMode === 'mailto' && mailtoHref.startsWith('mailto:') && (
+            <div className="flex items-center gap-3 pl-6">
+              <a href={mailtoHref} className="underline underline-offset-4 hover:text-foreground">
+                Open email draft
+              </a>
+              <button
+                type="button"
+                onClick={() => {
+                  setStatus('idle')
+                  setSubmittedMode(null)
+                  setMessage('')
+                }}
+                className="text-muted-foreground underline underline-offset-4 hover:text-foreground cursor-pointer"
+              >
+                Edit
+              </button>
+            </div>
+          )}
         </div>
       ) : (
         <form onSubmit={handleSubmit} noValidate className="space-y-1.5">
