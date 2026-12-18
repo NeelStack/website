@@ -39,8 +39,9 @@ const DHRUVA_INSTITUTION_TYPES = [
   'Coaching / Training Academy',
 ]
 
-import { validateContactForm, isValidEmail, isValidPhone } from '@/lib/validation'
+import { validateContactForm, isValidEmail, isValidPhone, isSpamSubmission } from '@/lib/validation'
 import { submitLeadForm } from '@/lib/form-submit'
+import { BotHoneypotField } from '@/components/ui/honeypot-field'
 
 function ContactFormInner() {
   const searchParams = useSearchParams()
@@ -53,6 +54,12 @@ function ContactFormInner() {
   const [success, setSuccess] = useState(false)
   const [error, setError] = useState<string | null>(null)
   const [fieldErrors, setFieldErrors] = useState<Record<string, string>>({})
+  const [honeypot, setHoneypot] = useState('')
+  const mountedAtRef = useRef<number>(0)
+
+  useEffect(() => {
+    mountedAtRef.current = Date.now()
+  }, [])
 
   // Form values state for real-time reactivity
   const [formDataState, setFormDataState] = useState({
@@ -184,7 +191,7 @@ function ContactFormInner() {
       if (field === 'email') {
         isFieldNowValid = isValidEmail(value)
       } else if (field === 'phone') {
-        isFieldNowValid = mode === 'dhruvaos' ? isValidPhone(value) : true
+        isFieldNowValid = mode === 'dhruvaos' ? isValidPhone(value) : !value.trim() || isValidPhone(value)
       } else {
         isFieldNowValid = value.trim().length > 0
       }
@@ -205,6 +212,11 @@ function ContactFormInner() {
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault()
     setError(null)
+
+    if (isSpamSubmission(honeypot, mountedAtRef.current)) {
+      setError('Please take a moment to review your inquiry details before submitting.')
+      return
+    }
 
     const validationResult = validateContactForm({
       mode,
@@ -654,12 +666,19 @@ function ContactFormInner() {
                   id="company"
                   name="company"
                   type="text"
+                  aria-invalid={!!fieldErrors.company}
                   value={formDataState.company}
                   onChange={(e) => handleFieldChange('company', e.target.value)}
                   autoComplete="organization"
                   placeholder="e.g. Acme Tech"
                   className={getInputClass('company')}
                 />
+                {fieldErrors.company && (
+                  <p className="text-xs text-red-500 font-medium flex items-center gap-1.5 mt-1.5 animate-in fade-in duration-200">
+                    <AlertCircle className="h-3.5 w-3.5 shrink-0" />
+                    <span>{fieldErrors.company}</span>
+                  </p>
+                )}
               </div>
             </div>
 
@@ -696,12 +715,19 @@ function ContactFormInner() {
                   id="phone"
                   name="phone"
                   type="tel"
+                  aria-invalid={!!fieldErrors.phone}
                   value={formDataState.phone}
                   onChange={(e) => handleFieldChange('phone', e.target.value)}
                   autoComplete="tel"
                   placeholder="e.g. +91 98765 43210"
                   className={getInputClass('phone')}
                 />
+                {fieldErrors.phone && (
+                  <p className="text-xs text-red-500 font-medium flex items-center gap-1.5 mt-1.5 animate-in fade-in duration-200">
+                    <AlertCircle className="h-3.5 w-3.5 shrink-0" />
+                    <span>{fieldErrors.phone}</span>
+                  </p>
+                )}
               </div>
             </div>
 
@@ -773,6 +799,8 @@ function ContactFormInner() {
             </div>
           </>
         )}
+
+        <BotHoneypotField value={honeypot} onChange={setHoneypot} id="contact-company-website" />
 
         {/* Response SLA Callout Banner */}
         <div className="flex items-center gap-3 rounded-xl border border-primary/30 bg-primary/10 px-4 py-3 text-xs sm:text-sm text-foreground font-medium">

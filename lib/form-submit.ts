@@ -30,6 +30,17 @@ export function buildMailtoUrl(payload: Record<string, string>): string {
   return `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`
 }
 
+function isWeb3FormsEndpoint(endpoint: string): boolean {
+  try {
+    const parsed = new URL(endpoint)
+    if (parsed.protocol !== 'https:') return false
+    const host = parsed.hostname.toLowerCase()
+    return host === 'web3forms.com' || host.endsWith('.web3forms.com')
+  } catch {
+    return false
+  }
+}
+
 /**
  * Submits website lead/contact forms cleanly on static S3 + CloudFront hosting.
  * Uses NEXT_PUBLIC_FORM_ENDPOINT when configured (supporting standard JSON endpoints
@@ -37,10 +48,13 @@ export function buildMailtoUrl(payload: Record<string, string>): string {
  * mailto draft when no external form endpoint is configured.
  */
 export async function submitLeadForm(payload: Record<string, string>): Promise<LeadSubmissionResult> {
+  const sanitizedPayload = Object.fromEntries(
+    Object.entries(payload).filter(([key]) => key !== 'website' && key !== 'honeypot')
+  )
   const endpoint = process.env.NEXT_PUBLIC_FORM_ENDPOINT?.trim()
 
   if (!endpoint) {
-    const mailtoUrl = buildMailtoUrl(payload)
+    const mailtoUrl = buildMailtoUrl(sanitizedPayload)
     if (typeof window !== 'undefined') {
       window.location.href = mailtoUrl
     }
@@ -48,16 +62,19 @@ export async function submitLeadForm(payload: Record<string, string>): Promise<L
   }
 
   const requestBody: Record<string, string> = {
-    ...payload,
-    _subject: buildMailtoSubject(payload),
+    ...sanitizedPayload,
+    _subject: buildMailtoSubject(sanitizedPayload),
   }
 
   const web3FormsKey = process.env.NEXT_PUBLIC_WEB3FORMS_KEY?.trim()
-  if (endpoint.includes('web3forms.com') && web3FormsKey && !requestBody.access_key) {
+  if (isWeb3FormsEndpoint(endpoint) && web3FormsKey && !requestBody.access_key) {
     requestBody.access_key = web3FormsKey
     requestBody.subject = requestBody._subject
-    if (payload.name) {
-      requestBody.from_name = payload.name
+    if (sanitizedPayload.email?.trim()) {
+      requestBody.replyto = sanitizedPayload.email.trim()
+    }
+    if (sanitizedPayload.name) {
+      requestBody.from_name = sanitizedPayload.name
     }
   }
 

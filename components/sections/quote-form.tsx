@@ -6,8 +6,9 @@ import { Button } from '@/components/ui/button'
 import { CopyEmailButton } from '@/components/ui/copy-email-button'
 import { CheckCircle2, AlertCircle, RefreshCw } from 'lucide-react'
 import { useCurrency } from '@/components/providers/currency-provider'
-import { validateQuoteForm, isValidEmail } from '@/lib/validation'
+import { validateQuoteForm, isValidEmail, isValidPhone, isSpamSubmission } from '@/lib/validation'
 import { submitLeadForm } from '@/lib/form-submit'
+import { BotHoneypotField } from '@/components/ui/honeypot-field'
 
 const PROJECT_TYPES = [
   'Custom Software & ERP Development',
@@ -31,7 +32,13 @@ function QuoteFormInner() {
   const [success, setSuccess] = useState(false)
   const [error, setError] = useState<string | null>(null)
   const [fieldErrors, setFieldErrors] = useState<Record<string, string>>({})
+  const [honeypot, setHoneypot] = useState('')
+  const mountedAtRef = useRef<number>(0)
   const { config } = useCurrency()
+
+  useEffect(() => {
+    mountedAtRef.current = Date.now()
+  }, [])
 
   const [formDataState, setFormDataState] = useState({
     firstName: '',
@@ -149,7 +156,12 @@ function QuoteFormInner() {
     setFormDataState((prev) => ({ ...prev, [field]: value }))
 
     if (fieldErrors[field]) {
-      const isFieldNowValid = field === 'email' ? isValidEmail(value) : value.trim().length > 0
+      const isFieldNowValid =
+        field === 'email'
+          ? isValidEmail(value)
+          : field === 'phone'
+            ? !value.trim() || isValidPhone(value)
+            : value.trim().length > 0
       if (isFieldNowValid) {
         setFieldErrors((prev) => {
           const next = { ...prev }
@@ -166,6 +178,11 @@ function QuoteFormInner() {
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault()
     setError(null)
+
+    if (isSpamSubmission(honeypot, mountedAtRef.current)) {
+      setError('Please take a moment to review your project details before submitting.')
+      return
+    }
 
     const validationResult = validateQuoteForm(formDataState)
 
@@ -387,12 +404,19 @@ function QuoteFormInner() {
                   id="q-company"
                   name="company"
                   type="text"
+                  aria-invalid={!!fieldErrors.company}
                   value={formDataState.company}
                   onChange={(e) => handleFieldChange('company', e.target.value)}
                   autoComplete="organization"
                   placeholder="e.g. Acme Tech Solutions"
                   className={getInputClass('company')}
                 />
+                {fieldErrors.company && (
+                  <p className="text-xs text-red-500 font-medium flex items-center gap-1.5 mt-1.5 animate-in fade-in duration-200">
+                    <AlertCircle className="h-3.5 w-3.5 shrink-0" />
+                    <span>{fieldErrors.company}</span>
+                  </p>
+                )}
               </div>
               <div>
                 <label htmlFor="q-phone" className="block text-sm font-medium text-foreground mb-1.5">
@@ -402,12 +426,19 @@ function QuoteFormInner() {
                   id="q-phone"
                   name="phone"
                   type="tel"
+                  aria-invalid={!!fieldErrors.phone}
                   value={formDataState.phone}
                   onChange={(e) => handleFieldChange('phone', e.target.value)}
                   autoComplete="tel"
                   placeholder="e.g. +1 (555) 019-2834"
                   className={getInputClass('phone')}
                 />
+                {fieldErrors.phone && (
+                  <p className="text-xs text-red-500 font-medium flex items-center gap-1.5 mt-1.5 animate-in fade-in duration-200">
+                    <AlertCircle className="h-3.5 w-3.5 shrink-0" />
+                    <span>{fieldErrors.phone}</span>
+                  </p>
+                )}
               </div>
             </div>
           </div>
@@ -508,6 +539,8 @@ function QuoteFormInner() {
             </div>
           </div>
         </fieldset>
+
+        <BotHoneypotField value={honeypot} onChange={setHoneypot} id="q-company-website" />
 
         {/* SLA Guarantee callout */}
         <div className="flex items-center gap-3 rounded-xl border border-emerald-500/30 bg-emerald-500/10 px-4 py-3 text-xs sm:text-sm text-emerald-400 font-medium">

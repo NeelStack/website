@@ -1,6 +1,9 @@
 import { describe, it } from 'node:test'
 import assert from 'node:assert/strict'
 import {
+  getEmailValidationError,
+  isLikelyKeyboardMashToken,
+  isSpamSubmission,
   isValidEmail,
   isValidPhone,
   validateContactForm,
@@ -16,14 +19,47 @@ describe('Email & Phone Validation Helpers', () => {
     assert.equal(isValidEmail('invalid-email'), false)
     assert.equal(isValidEmail('user@'), false)
     assert.equal(isValidEmail('@domain.com'), false)
+    assert.equal(isValidEmail('user..name@gmail.com'), false)
+    assert.equal(isValidEmail('user@gmail.123'), false)
   })
 
-  it('should validate phone numbers correctly', () => {
+  it('should flag common domain typos and disposable email domains', () => {
+    const typoErr = getEmailValidationError('wpwojdcuimom@gmial.com')
+    assert.match(typoErr || '', /Did you mean .*@gmail\.com\?/)
+    assert.equal(isValidEmail('wpwojdcuimom@gmial.com'), false)
+    assert.equal(isValidEmail('spammer@mailinator.com'), false)
+    assert.equal(isValidEmail('bot@yopmail.com'), false)
+  })
+
+  it('should validate phone numbers correctly and reject repeated digits', () => {
     assert.equal(isValidPhone('+91 98765 43210'), true)
     assert.equal(isValidPhone('1234567890'), true)
     assert.equal(isValidPhone('+1-555-0199'), true)
     assert.equal(isValidPhone('123'), false)
+    assert.equal(isValidPhone('0000000000'), false)
+    assert.equal(isValidPhone('9999999999'), false)
     assert.equal(isValidPhone(''), false)
+  })
+
+  it('should detect keyboard-mash spam without false positives on Indian/international names and acronyms', () => {
+    assert.equal(isLikelyKeyboardMashToken('zqa'), true)
+    assert.equal(isLikelyKeyboardMashToken('zaazq'), true)
+    assert.equal(isLikelyKeyboardMashToken('qazq'), true)
+    assert.equal(isLikelyKeyboardMashToken('zaqzaqzqa'), true)
+    assert.equal(isLikelyKeyboardMashToken('asdfgh'), true)
+
+    assert.equal(isLikelyKeyboardMashToken('Shyam'), false)
+    assert.equal(isLikelyKeyboardMashToken('Chaurasiya'), false)
+    assert.equal(isLikelyKeyboardMashToken('Kshitij'), false)
+    assert.equal(isLikelyKeyboardMashToken('Qazi'), false)
+    assert.equal(isLikelyKeyboardMashToken('Tariq'), false)
+    assert.equal(isLikelyKeyboardMashToken('HDFC'), false)
+  })
+
+  it('should trigger bot check on honeypot fill or instant submission', () => {
+    assert.equal(isSpamSubmission('https://spam.invalid', Date.now() - 10000), true)
+    assert.equal(isSpamSubmission('', Date.now() - 500, 2500), true)
+    assert.equal(isSpamSubmission('', Date.now() - 5000, 2500), false)
   })
 })
 
@@ -120,5 +156,24 @@ describe('Quote Form Validation', () => {
     })
     assert.equal(result.isValid, true)
     assert.deepEqual(result.errors, {})
+  })
+
+  it('should reject fake gibberish quote submissions and typo email domains', () => {
+    const result = validateQuoteForm({
+      firstName: 'zqa',
+      lastName: 'zaazq',
+      email: 'wpwojdcuimom@gmial.com',
+      company: 'qazq',
+      phone: '0000000000',
+      projectType: 'AI Systems & Autonomous Agents',
+      description: 'zaqzaqzqa',
+    })
+    assert.equal(result.isValid, false)
+    assert.ok(result.errors.firstName)
+    assert.ok(result.errors.lastName)
+    assert.match(result.errors.email || '', /Did you mean/)
+    assert.ok(result.errors.company)
+    assert.ok(result.errors.phone)
+    assert.ok(result.errors.description)
   })
 })

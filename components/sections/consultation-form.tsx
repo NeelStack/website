@@ -5,8 +5,9 @@ import { useSearchParams } from 'next/navigation'
 import { Button } from '@/components/ui/button'
 import { CopyEmailButton } from '@/components/ui/copy-email-button'
 import { CheckCircle2, AlertCircle, RefreshCw } from 'lucide-react'
-import { validateConsultationForm, isValidEmail } from '@/lib/validation'
+import { validateConsultationForm, isValidEmail, isValidPhone, isSpamSubmission } from '@/lib/validation'
 import { submitLeadForm } from '@/lib/form-submit'
+import { BotHoneypotField } from '@/components/ui/honeypot-field'
 
 function ConsultationFormInner() {
   const searchParams = useSearchParams()
@@ -14,6 +15,12 @@ function ConsultationFormInner() {
   const [success, setSuccess] = useState(false)
   const [error, setError] = useState<string | null>(null)
   const [fieldErrors, setFieldErrors] = useState<Record<string, string>>({})
+  const [honeypot, setHoneypot] = useState('')
+  const mountedAtRef = useRef<number>(0)
+
+  useEffect(() => {
+    mountedAtRef.current = Date.now()
+  }, [])
 
   const [formDataState, setFormDataState] = useState({
     firstName: '',
@@ -90,7 +97,12 @@ function ConsultationFormInner() {
     setFormDataState((prev) => ({ ...prev, [field]: value }))
 
     if (fieldErrors[field]) {
-      const isFieldNowValid = field === 'email' ? isValidEmail(value) : value.trim().length > 0
+      const isFieldNowValid =
+        field === 'email'
+          ? isValidEmail(value)
+          : field === 'phone'
+            ? !value.trim() || isValidPhone(value)
+            : value.trim().length > 0
       if (isFieldNowValid) {
         setFieldErrors((prev) => {
           const next = { ...prev }
@@ -107,6 +119,11 @@ function ConsultationFormInner() {
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault()
     setError(null)
+
+    if (isSpamSubmission(honeypot, mountedAtRef.current)) {
+      setError('Please take a moment to review your consultation details before submitting.')
+      return
+    }
 
     const validationResult = validateConsultationForm(formDataState)
 
@@ -299,12 +316,19 @@ function ConsultationFormInner() {
               id="c-phone"
               name="phone"
               type="tel"
+              aria-invalid={!!fieldErrors.phone}
               value={formDataState.phone}
               onChange={(e) => handleFieldChange('phone', e.target.value)}
               autoComplete="tel"
               placeholder="e.g. +91 98765 43210"
               className={getInputClass('phone')}
             />
+            {fieldErrors.phone && (
+              <p className="text-xs text-red-500 font-medium flex items-center gap-1.5 mt-1.5 animate-in fade-in duration-200">
+                <AlertCircle className="h-3.5 w-3.5 shrink-0" />
+                <span>{fieldErrors.phone}</span>
+              </p>
+            )}
           </div>
         </div>
 
@@ -331,6 +355,8 @@ function ConsultationFormInner() {
             </p>
           )}
         </div>
+
+        <BotHoneypotField value={honeypot} onChange={setHoneypot} id="c-company-website" />
 
         {/* Preferred time note */}
         <div className="rounded-xl border border-border bg-muted/40 px-4 py-3">

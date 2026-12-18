@@ -160,27 +160,35 @@ function main() {
     dist = withTempJson('cf-dist.json', distCfg, (cfgPath) => {
       return aws(['cloudfront', 'create-distribution', '--distribution-config', fileUri(cfgPath)]).Distribution
     })
-  } else if (isCertIssued && (!dist.Aliases?.Items?.includes(DOMAIN) || dist.ViewerCertificate?.ACMCertificateArn !== certDesc.CertificateArn)) {
-    const full = aws(['cloudfront', 'get-distribution-config', '--id', dist.Id])
-    const cfg = full.DistributionConfig
-    cfg.Aliases = { Quantity: 2, Items: [DOMAIN, `www.${DOMAIN}`] }
-    cfg.ViewerCertificate = {
-      ACMCertificateArn: certDesc.CertificateArn,
-      SSLSupportMethod: 'sni-only',
-      MinimumProtocolVersion: 'TLSv1.2_2021',
+  } else {
+    const existingAliases = Array.isArray(dist.Aliases?.Items) ? dist.Aliases.Items : []
+    const hasCanonicalAlias = existingAliases.some((alias) => alias.toLowerCase() === DOMAIN)
+    const hasWwwAlias = existingAliases.some((alias) => alias.toLowerCase() === `www.${DOMAIN}`)
+    const needsAliasOrCertUpdate =
+      !hasCanonicalAlias || !hasWwwAlias || dist.ViewerCertificate?.ACMCertificateArn !== certDesc.CertificateArn
+
+    if (isCertIssued && needsAliasOrCertUpdate) {
+      const full = aws(['cloudfront', 'get-distribution-config', '--id', dist.Id])
+      const cfg = full.DistributionConfig
+      cfg.Aliases = { Quantity: 2, Items: [DOMAIN, `www.${DOMAIN}`] }
+      cfg.ViewerCertificate = {
+        ACMCertificateArn: certDesc.CertificateArn,
+        SSLSupportMethod: 'sni-only',
+        MinimumProtocolVersion: 'TLSv1.2_2021',
+      }
+      dist = withTempJson('cf-dist-update.json', cfg, (cfgPath) => {
+        return aws([
+          'cloudfront',
+          'update-distribution',
+          '--id',
+          dist.Id,
+          '--if-match',
+          full.ETag,
+          '--distribution-config',
+          fileUri(cfgPath),
+        ]).Distribution
+      })
     }
-    dist = withTempJson('cf-dist-update.json', cfg, (cfgPath) => {
-      return aws([
-        'cloudfront',
-        'update-distribution',
-        '--id',
-        dist.Id,
-        '--if-match',
-        full.ETag,
-        '--distribution-config',
-        fileUri(cfgPath),
-      ]).Distribution
-    })
   }
 
   withTempJson(

@@ -62,6 +62,17 @@ describe('Static Form Submission Helper', () => {
       assert.equal(capturedUrl, 'https://api.web3forms.com/submit')
       assert.equal(capturedBody.access_key, 'public_test_key')
       assert.equal(capturedBody.from_name, 'Shyam User')
+
+      // Spoofed/non-Web3Forms hosts mentioning web3forms.com in query or path must NOT receive access_key
+      capturedBody = null
+      process.env.NEXT_PUBLIC_FORM_ENDPOINT = 'https://evil.example/?next=https://web3forms.com/submit'
+      await submitLeadForm({
+        type: 'consultation',
+        name: 'Shyam User',
+        email: 'shyam@example.com',
+        topic: 'Spoof test',
+      })
+      assert.equal(capturedBody.access_key, undefined)
     } finally {
       globalThis.fetch = prevFetch
       if (prevEndpoint === undefined) delete process.env.NEXT_PUBLIC_FORM_ENDPOINT
