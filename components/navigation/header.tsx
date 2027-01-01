@@ -119,10 +119,10 @@ const PRODUCTS_MENU = {
     {
       title: 'DhruvaOS',
       tag: 'EducationOS ERP (Modular OS)',
-      badge: 'In QA & Pilot',
+      badge: '60 days free',
       badgeColor: 'text-violet-600 dark:text-violet-400 bg-violet-500/10 border-violet-500/20',
       description:
-        'Modular institutional OS. EducationOS School ERP currently in QA testing & pilot school onboarding.',
+        'One app for schools, coaching centres, shops and more. Launching now, 60 days free.',
       href: '/products/dhruvaos',
       icon: Zap,
       iconColor: 'text-violet-500 dark:text-violet-400',
@@ -147,14 +147,14 @@ const PRODUCTS_MENU = {
   secondary: [
     {
       title: '2026–2030 Product Roadmap',
-      description: 'Staged milestones from EducationOS QA to modular expansion.',
+      description: 'What we are building next across our products.',
       href: '/roadmap',
       icon: Rocket,
     },
     {
-      title: 'Book DhruvaOS Pilot',
-      description: 'Schedule a campus pilot evaluation & architecture walkthrough.',
-      href: '/book-consultation',
+      title: 'Start DhruvaOS Free Trial',
+      description: 'Book your onboarding slot for the 60-day free trial.',
+      href: '/contact?product=dhruvaos#contact-form',
       icon: Sparkles,
     },
     {
@@ -1207,11 +1207,11 @@ function MobileMenu({
                         DhruvaOS
                       </span>
                       <span className="text-[9px] font-mono px-1.5 py-0.5 rounded bg-violet-500/15 text-violet-700 dark:text-violet-300 font-bold border border-violet-500/25 shrink-0">
-                        In QA &amp; Pilot
+                        60 days free
                       </span>
                     </div>
                     <p className="text-[11px] font-medium text-muted-foreground mt-0.5">
-                      EducationOS ERP &amp; Modular Institutional OS
+                      One app for schools, shops and more
                     </p>
                   </div>
                 </Link>

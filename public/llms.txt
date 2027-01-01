@@ -4,7 +4,7 @@
 
 ## 1. Pillar 1 — Product Engineering & Platforms (DhruvaOS)
 
-- [DhruvaOS](https://neelstack.com/products/dhruvaos): Flagship modular business & institutional OS. First vertical: EducationOS (School ERP) actively in QA verification and school pilot onboarding across admissions, fee ledgers, attendance, academics, parent/teacher portals, and AI campus assistants. Future business verticals remain strictly on the planned roadmap (https://dhruvaos.com).
+- [DhruvaOS](https://neelstack.com/products/dhruvaos): One app for schools, coaching centres, shops, restaurants, clinics and other businesses: admissions and fees, billing and stock, GST and Tally files, own website and shop, AI assistant. Public launch January 2027 with a 60-day free trial; launch price until 31 January 2027.
 
 ## 2. Pillar 2 — Digital Products & Developer Tools (ToolVines)
 

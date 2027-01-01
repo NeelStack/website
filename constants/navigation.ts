@@ -83,7 +83,7 @@ export const MAIN_NAV: NavMenu[] = [
           {
             label: 'DhruvaOS (Education ERP QA)',
             href: '/products/dhruvaos',
-            description: 'Modular institutional OS — EducationOS in QA & pilot onboarding',
+            description: 'One app for schools, shops and more. Launching now, 60 days free',
             icon: Zap,
           },
           {
@@ -110,9 +110,9 @@ export const MAIN_NAV: NavMenu[] = [
             icon: Layers,
           },
           {
-            label: 'Book DhruvaOS Pilot',
-            href: '/book-consultation',
-            description: 'Schedule a tailored walkthrough for school leadership',
+            label: 'Start DhruvaOS Free Trial',
+            href: '/contact?product=dhruvaos#contact-form',
+            description: 'Book your onboarding slot for the 60-day free trial',
             icon: Sparkles,
           },
         ],
@@ -257,12 +257,12 @@ export const FOOTER_NAV = {
     { label: 'Pricing & Retainers', href: '/pricing' },
   ],
   products: [
-    { label: 'DhruvaOS (Education ERP QA)', href: '/products/dhruvaos' },
+    { label: 'DhruvaOS (60 days free)', href: '/products/dhruvaos' },
     { label: 'ToolVines Overview', href: '/products/toolvines' },
     { label: 'ToolVines Live App', href: 'https://toolvines.com' },
     { label: 'All Products & Ecosystem', href: '/products' },
     { label: 'Public Product Roadmap', href: '/roadmap' },
-    { label: 'Book DhruvaOS Pilot', href: '/book-consultation' },
+    { label: 'Start DhruvaOS Free Trial', href: '/contact?product=dhruvaos#contact-form' },
   ],
   company: [
     { label: 'About NeelStack', href: '/about' },

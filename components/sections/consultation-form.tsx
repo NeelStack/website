@@ -47,7 +47,7 @@ function ConsultationFormInner() {
         let initialTopic = topicParam || subjectParam || ''
         if (!initialTopic && serviceParam) {
           if (serviceParam.includes('dhruva')) {
-            initialTopic = 'DhruvaOS Institutional School Operating System Architecture & Pilot Onboarding'
+            initialTopic = 'DhruvaOS Free Trial & Onboarding'
           } else if (serviceParam.includes('ai') || serviceParam.includes('agent')) {
             initialTopic = 'AI Application Development & Autonomous Agent Architecture Strategy'
           } else if (serviceParam.includes('web') || serviceParam.includes('saas')) {

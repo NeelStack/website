@@ -53,15 +53,15 @@ const PORTFOLIO_PRODUCTS = [
   {
     id: 'dhruvaos',
     name: 'DhruvaOS',
-    track: 'Flagship Institutional Operating System',
-    badge: 'Active Beta · Pilot Onboarding',
+    track: 'Flagship Business Operating System',
+    badge: 'Launching January 2027 · 60 days free',
     badgeColor: 'border-purple-500/30 bg-purple-500/10 text-purple-700 dark:text-purple-400',
-    tagline: 'Unified School Operating System (EdOS)',
-    desc: 'The modern AI-powered digital infrastructure for school administration, academic workflows, parent apps, teacher suites, multi-tenant databases, and institutional analytics.',
+    tagline: 'One app for schools, coaching centres, shops and more',
+    desc: 'Schools, coaching centres, shops, restaurants, clinics and other businesses run their daily work in one app: admissions and fees, billing and stock, GST and Tally files, and their own website and shop.',
     icon: Zap,
     iconColor: 'text-purple-500',
     iconBg: 'bg-purple-500/10',
-    metrics: ['24 Core Feature Engines', 'AI-Powered Workflows', '4 Deployment Models'],
+    metrics: ['60 days free, no card', 'From ₹299 a month in year one', 'Phone and computer'],
     href: '/products/dhruvaos',
   },
   {
@@ -86,10 +86,10 @@ const CAPABILITY_MATRIX = [
   {
     product: 'DhruvaOS',
     runtime: 'Turborepo + FastAPI + Postgres 16',
-    target: 'K-12, Colleges & University Trusts',
-    highlight: 'Shared schema RLS isolation, 12 AI modules, DPDP 2023',
-    privacy: 'AES-256 at Rest / Role-Based RBAC',
-    status: 'Active Beta · Pilot Onboarding',
+    target: 'Schools, coaching centres, shops and other businesses',
+    highlight: 'Each business type with its own menu, words and first steps',
+    privacy: 'Businesses kept apart, roles and rights for every login',
+    status: 'Launching January 2027',
   },
   {
     product: 'ToolVines',
@@ -174,7 +174,7 @@ export default function ProductsPage() {
                 <Zap className="h-4 w-4" />
                 <span className="font-heading text-lg sm:text-xl">DhruvaOS</span>
               </div>
-              <p className="text-xs text-muted-foreground">School OS · Active pilot beta</p>
+              <p className="text-xs text-muted-foreground">Business OS · Launching now</p>
             </div>
 
             <div className="p-4 rounded-2xl border border-border/80 bg-card/70 backdrop-blur-sm space-y-1">

@@ -6,8 +6,8 @@ import type { Product } from '@/types'
 
 export const PRODUCT_META: Record<string, { deployedLabel?: string; targetLaunch?: string }> = {
   dhruvaos: {
-    deployedLabel: 'Flagship Platform · Education ERP in QA & Pilot Access',
-    targetLaunch: 'Pilot School Onboarding Open',
+    deployedLabel: 'Flagship Platform · Launching January 2027 · 60 days free',
+    targetLaunch: 'Onboarding starts the week of 4 January 2027',
   },
   toolvines: {
     deployedLabel: 'Live Product · Independent WASM Utility Platform',
@@ -18,20 +18,20 @@ export const PRODUCTS: Product[] = [
   {
     id: 'dhruvaos',
     name: 'DhruvaOS',
-    tagline: 'Modular Institutional & Education Operating System — Education ERP in QA',
+    tagline: 'One app for schools, coaching centres, shops and other businesses',
     description:
-      "DhruvaOS is NeelStack's flagship modular platform. Its first vertical, EducationOS (School ERP), is actively in QA verification and accepting pilot educational institutions across admissions, fee reconciliation, attendance, exams, and tenant AI workflows before future planned vertical modules.",
-    status: 'beta',
+      "DhruvaOS is NeelStack's flagship platform: one app in which schools, coaching centres, shops, restaurants, clinics and other businesses run their daily work, from admissions and fees to billing, stock, GST and Tally files, with their own website and shop. Launching in January 2027 with a 60-day free trial.",
+    status: 'live',
     icon: Zap,
     color: 'text-purple-500 dark:text-purple-400',
     bgColor: 'bg-purple-500/10',
     href: '/products/dhruvaos',
     features: [
-      { label: 'EducationOS ERP in QA · Institutional pilot onboarding open' },
-      { label: 'Automated fee reconciliation & GST-ready invoice ledgers' },
-      { label: 'Academics, timetable constraint-solving & gradebooks' },
-      { label: 'Multi-tenant Role-Based Portals & Mobile Apps' },
-      { label: 'Planned future business verticals reserved strictly for roadmap' },
+      { label: '60-day free trial, no card · launch price until 31 January 2027' },
+      { label: 'Fees by UPI, billing, stock, GST lists and Tally files' },
+      { label: 'Admissions, attendance, marks, timetable and homework' },
+      { label: 'Staff logins with their own rights, on phone and computer' },
+      { label: 'Own website, online shop or booking page included' },
     ],
     category: 'Flagship Operating Platform',
   },

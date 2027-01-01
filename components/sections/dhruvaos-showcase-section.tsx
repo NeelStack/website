@@ -16,16 +16,17 @@ import {
 import { Container } from '@/components/ui/container'
 import { Button } from '@/components/ui/button'
 import { SectionBackdropImage } from '@/components/ui/section-backdrop-image'
-import { DhruvaOSPreviewWindow } from '@/components/sections/dhruvaos-preview-window'
+import { DhruvaOSLaunchVideo } from '@/components/sections/dhruvaos-launch-video'
+import { DHRUVAOS_CONTACT_HREF, DHRUVAOS_LAUNCH, formatInr } from '@/constants/dhruvaos-launch'
 
 const DHRUVAOS_FEATURES = [
-  { label: 'Admissions & Students', icon: Users },
-  { label: 'Fee Collection & Finance', icon: IndianRupee },
-  { label: 'Attendance & Timetables', icon: CalendarCheck },
-  { label: 'Academics & Exams', icon: BookOpen },
-  { label: 'Parent Communication', icon: MessageSquare },
-  { label: 'AI Campus Assistant', icon: Bot },
-  { label: 'Executive Analytics', icon: BarChart3 },
+  { label: 'Schools & coaching', icon: Users },
+  { label: 'Fees by UPI', icon: IndianRupee },
+  { label: 'Attendance & timetable', icon: CalendarCheck },
+  { label: 'Billing & stock', icon: BookOpen },
+  { label: 'WhatsApp & email', icon: MessageSquare },
+  { label: 'AI assistant', icon: Bot },
+  { label: 'GST & Tally files', icon: BarChart3 },
 ]
 
 export function DhruvaOSShowcaseSection() {
@@ -68,7 +69,7 @@ export function DhruvaOSShowcaseSection() {
           </h2>
 
           <p className="text-sm sm:text-base md:text-lg text-muted-foreground leading-relaxed max-w-2xl mx-auto">
-            Our two independent product families — the DhruvaOS Education ERP platform (currently in QA &amp; pilot onboarding) and the live ToolVines client-side developer platform — reinforce our commercial engineering practice.
+            Our own products sit beside our client work: DhruvaOS, launching now for schools, coaching centres, shops and other businesses, and ToolVines, our free browser tools.
           </p>
         </div>
 
@@ -86,7 +87,7 @@ export function DhruvaOSShowcaseSection() {
                 </div>
                 <span className="inline-flex items-center gap-1.5 font-mono text-[11px] font-bold text-emerald-700 dark:text-emerald-400 bg-emerald-500/10 px-3 py-1 rounded-full border border-emerald-500/25">
                   <span className="h-1.5 w-1.5 rounded-full bg-emerald-500 animate-pulse" />
-                  Education ERP · QA &amp; Pilot Access
+                  Launching now · {DHRUVAOS_LAUNCH.trialDays} days free
                 </span>
               </div>
 
@@ -95,12 +96,12 @@ export function DhruvaOSShowcaseSection() {
                   Meet DhruvaOS
                 </h3>
                 <p className="text-sm sm:text-base font-semibold text-violet-500 dark:text-violet-400">
-                  Modular Business &amp; Institutional OS · First Vertical: EducationOS
+                  One app for your whole business
                 </p>
               </div>
 
               <p className="text-sm text-muted-foreground leading-relaxed">
-                EducationOS (our school and institutional ERP) is actively in QA testing and early-access pilot onboarding — unifying admissions, fee reconciliation, attendance, exams, and tenant AI workflows before expanding into future planned roadmap verticals.
+                Schools, coaching centres, shops, restaurants, clinics and more run their daily work in DhruvaOS: admissions and fees, billing and stock, GST and Tally files, a website and a shop. Start with {DHRUVAOS_LAUNCH.trialDays} days free, no card, then the first year from {formatInr(DHRUVAOS_LAUNCH.plans[0].launchMonthly)} a month if you join by {DHRUVAOS_LAUNCH.offerUntil}.
               </p>
 
               <div className="flex flex-wrap gap-2 pt-1">
@@ -126,7 +127,7 @@ export function DhruvaOSShowcaseSection() {
                   className="h-11 px-6 font-bold rounded-xl shadow-lg"
                 >
                   <Link href="/products/dhruvaos" className="gap-2 flex items-center justify-center">
-                    Explore DhruvaOS <ArrowRight className="h-4 w-4" />
+                    See DhruvaOS and prices <ArrowRight className="h-4 w-4" />
                   </Link>
                 </Button>
                 <Button
@@ -135,15 +136,17 @@ export function DhruvaOSShowcaseSection() {
                   size="default"
                   className="h-11 px-5 font-bold rounded-xl"
                 >
-                  <Link href="/book-consultation" className="gap-2 flex items-center justify-center">
-                    Request School Pilot <ArrowRight className="h-4 w-4" />
+                  <Link href={DHRUVAOS_CONTACT_HREF} className="gap-2 flex items-center justify-center">
+                    Start free trial <ArrowRight className="h-4 w-4" />
                   </Link>
                 </Button>
               </div>
             </div>
 
-            {/* Right Column: Interactive QA Interface Preview + Cloud Topology */}
-            <DhruvaOSPreviewWindow />
+            {/* Right Column: the launch film */}
+            <div className="lg:col-span-7">
+              <DhruvaOSLaunchVideo />
+            </div>
           </div>
         </div>
 

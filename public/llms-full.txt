@@ -23,10 +23,11 @@ NeelStack focuses strictly on software engineering, AI systems, AI data operatio
 ## 2. Pillar 1 & 2: Proprietary Software Products
 
 ### DhruvaOS (Flagship Modular Operating Platform)
-- First Vertical: EducationOS (Schools, K-12 Academies, Colleges, Educational Trusts)
-- Current Stage: Education ERP actively in QA testing & pilot school onboarding
-- Scope: Admissions, GST-ready fee reconciliation, attendance, academics, exams, multi-role portals, and tenant-isolated AI workflows. Future business verticals remain strictly on the planned roadmap.
-- URL: https://neelstack.com/products/dhruvaos (Dedicated portal: https://dhruvaos.com)
+- For: schools, coaching centres, colleges, shops, restaurants, suppliers, online stores, clinics, pharmacies, construction companies, gyms and service companies
+- Current Stage: Public launch in January 2027. 60-day free trial, no card. Onboarding of the first businesses starts the week of 4 January 2027.
+- Launch price (first year, for businesses that join by 31 January 2027, paid yearly, plus 18% GST): Rs 3,588 (Rs 299 a month) for shops and businesses; Rs 11,988 (Rs 999 a month) for schools and coaching centres.
+- Scope: Admissions, attendance, marks, timetable, fees by UPI, billing and stock, GST lists and Tally files, staff and salaries, own website, online shop or booking page, WhatsApp and email reminders, AI assistant.
+- URL: https://neelstack.com/products/dhruvaos
 
 ### ToolVines (Independent Live Browser Utility Platform)
 - Target: Software engineers, DevOps teams, technical writers, and productivity users

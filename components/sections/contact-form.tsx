@@ -14,29 +14,33 @@ const WHAT_DO_YOU_NEED_OPTIONS = [
   'AI Model Evaluation & Data Annotation',
   'Government & Institutional Digitization',
   'Vendor Subcontracting & Systems Integration',
-  'DhruvaOS School Operating System Pilot',
+  'DhruvaOS Free Trial & Onboarding',
   'Training, Fellowships & Applied R&D Collaboration',
   'General Inquiry / Other',
 ]
 
 const DHRUVA_ROLES = [
+  'Owner / Director / Trustee',
   'Principal / Head of Institution',
-  'School Owner / Director / Trustee',
+  'Manager / Accountant / Office Staff',
   'Academic Coordinator / Vice Principal',
-  'Administrator / Registrar',
   'IT Head / System Admin',
-  'Management Committee Member',
-  'Other Educational Leader',
+  'Other',
 ]
 
 const DHRUVA_INSTITUTION_TYPES = [
-  'K-12 School (CBSE Affiliated)',
-  'K-12 School (ICSE / ISC Affiliated)',
-  'State Board School',
-  'International / IB / Cambridge School',
-  'Degree College / University',
-  'Multi-Campus Educational Trust',
-  'Coaching / Training Academy',
+  'School',
+  'Coaching Centre',
+  'College',
+  'Shop / Retail Store',
+  'Restaurant / Cafe',
+  'Supplier / Wholesale',
+  'Online Store',
+  'Clinic / Hospital',
+  'Pharmacy / Medical Store',
+  'Construction',
+  'Gym / Yoga Centre',
+  'Other Business',
 ]
 
 import { validateContactForm, isValidEmail, isValidPhone, isSpamSubmission } from '@/lib/validation'
@@ -115,7 +119,7 @@ function ContactFormInner() {
         } else if (serviceParam.includes('legacy') || serviceParam.includes('upgrade') || serviceParam.includes('moderniz') || serviceParam.includes('cloud')) {
           nextNeed = 'Cloud Architecture & Legacy Modernization'
         } else if (serviceParam.includes('dhruva') || serviceParam.includes('school')) {
-          nextNeed = 'DhruvaOS School Operating System Pilot'
+          nextNeed = 'DhruvaOS Free Trial & Onboarding'
         } else {
           nextNeed = 'Custom Software & ERP Development'
         }
@@ -134,7 +138,7 @@ function ContactFormInner() {
         } else if (subLower.includes('train') || subLower.includes('intern') || subLower.includes('research') || subLower.includes('fellow')) {
           nextNeed = 'Training, Fellowships & Applied R&D Collaboration'
         } else if (subLower.includes('dhruva')) {
-          nextNeed = 'DhruvaOS School Operating System Pilot'
+          nextNeed = 'DhruvaOS Free Trial & Onboarding'
         }
         if (!nextMessage && subjectParam) {
           nextMessage = `Inquiry regarding ${subjectParam}.`
@@ -262,8 +266,8 @@ function ContactFormInner() {
         email: formDataState.email.trim(),
         phone: formDataState.phone.trim(),
         institutionName: formDataState.institutionName.trim(),
-        role: formDataState.role.trim() || 'Institution Leader',
-        institutionType: formDataState.institutionType.trim() || 'K-12 School',
+        role: formDataState.role.trim() || 'Owner',
+        institutionType: formDataState.institutionType.trim() || 'School',
         city: formDataState.city.trim() || 'Not specified',
         message: formDataState.message.trim(),
       }
@@ -317,13 +321,13 @@ function ContactFormInner() {
         cardRef={successCardRef}
         mode={submissionState.mode}
         mailtoUrl={submissionState.mailtoUrl}
-        successTitle={mode === 'dhruvaos' ? 'DhruvaOS Pilot Application Received!' : 'Message Received!'}
+        successTitle={mode === 'dhruvaos' ? 'Your DhruvaOS Onboarding Request Is In' : 'Message Received!'}
         successDescription={
           mode === 'dhruvaos'
-            ? 'Thank you for applying. Our institutional solutions engineering team will review your campus details and reach out within 1 business day with architecture details and pilot onboarding steps.'
+            ? 'Thank you. We will call you within 1 business day to book your onboarding slot and start your 60-day free trial.'
             : 'Thank you for reaching out. We have logged your inquiry and our team will review the details and get back to you within 1 business day.'
         }
-        resetLabel={mode === 'dhruvaos' ? 'Submit another application' : 'Send another message'}
+        resetLabel={mode === 'dhruvaos' ? 'Send another request' : 'Send another message'}
         onReset={() => {
           setSubmissionState(null)
           focusFirstInput()
@@ -389,13 +393,13 @@ function ContactFormInner() {
         <div className="space-y-2 mb-6">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-emerald-500/30 bg-emerald-500/10 text-emerald-400 text-xs font-semibold">
             <Sparkles className="h-3 w-3" />
-            <span>School Operating System &middot; Pilot Program</span>
+            <span>DhruvaOS &middot; 60 days free &middot; No card</span>
           </div>
           <h3 className="font-heading text-xl sm:text-2xl font-bold text-foreground">
-            Apply for DhruvaOS Pilot Program &amp; Demo
+            Start Your DhruvaOS Free Trial
           </h3>
           <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed">
-            Direct onboarding for schools, colleges &amp; educational trusts. Secure early-adopter pilot pricing and dedicated migration support.
+            For schools, coaching centres, shops and other businesses. Book your onboarding slot and keep the launch price until 31 January 2027.
           </p>
         </div>
       ) : (
@@ -473,7 +477,7 @@ function ContactFormInner() {
             <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
               <div>
                 <label htmlFor="institutionName" className="block text-sm font-medium text-foreground mb-1.5">
-                  School / College / Institution Name <span aria-hidden="true" className="text-red-500 font-bold">*</span>
+                  Business, School or Institute Name <span aria-hidden="true" className="text-red-500 font-bold">*</span>
                 </label>
                 <input
                   id="institutionName"
@@ -484,7 +488,7 @@ function ContactFormInner() {
                   aria-invalid={!!fieldErrors.institutionName}
                   value={formDataState.institutionName}
                   onChange={(e) => handleFieldChange('institutionName', e.target.value)}
-                  placeholder="e.g. St. Xavier's Senior Secondary School"
+                  placeholder="e.g. Sunrise Public School or Gupta Traders"
                   className={getInputClass('institutionName')}
                 />
                 {fieldErrors.institutionName && (
@@ -497,7 +501,7 @@ function ContactFormInner() {
 
               <div>
                 <label htmlFor="institutionType" className="block text-sm font-medium text-foreground mb-1.5">
-                  Institution Type / Affiliation <span aria-hidden="true" className="text-red-500 font-bold">*</span>
+                  Type of Business <span aria-hidden="true" className="text-red-500 font-bold">*</span>
                 </label>
                 <select
                   id="institutionType"
@@ -573,7 +577,7 @@ function ContactFormInner() {
             {/* Row 4: Campus Location / City */}
             <div>
               <label htmlFor="city" className="block text-sm font-medium text-foreground mb-1.5">
-                Campus City &amp; State / Location <span aria-hidden="true" className="text-red-500 font-bold">*</span>
+                City &amp; State <span aria-hidden="true" className="text-red-500 font-bold">*</span>
               </label>
               <input
                 id="city"
@@ -598,7 +602,7 @@ function ContactFormInner() {
             {/* Row 5: Software Setup & Migration Requirements */}
             <div>
               <label htmlFor="message" className="block text-sm font-medium text-foreground mb-1.5">
-                Current Setup, Software &amp; Migration Requirements <span aria-hidden="true" className="text-red-500 font-bold">*</span>
+                How You Work Today &amp; What You Need <span aria-hidden="true" className="text-red-500 font-bold">*</span>
               </label>
               <textarea
                 id="message"
@@ -609,7 +613,7 @@ function ContactFormInner() {
                 value={formDataState.message}
                 onChange={(e) => handleFieldChange('message', e.target.value)}
                 rows={4}
-                placeholder="Tell us about your campus, existing software in use (e.g., Excel / legacy desktop software), migration needs, or specific questions..."
+                placeholder="For example: number of students or staff, what you use today (registers, Excel, another software), and what you want to start with..."
                 className={`${getInputClass('message')} resize-none`}
               />
               {fieldErrors.message && (
@@ -798,7 +802,7 @@ function ContactFormInner() {
           <CheckCircle2 className="h-4 w-4 shrink-0 text-primary" aria-hidden="true" />
           <span>
             {mode === 'dhruvaos'
-              ? 'Institutional pilot applications receive priority response within 1 business day.'
+              ? 'DhruvaOS onboarding requests get a call back within 1 business day.'
               : 'We respond to all verified inquiries within 1 business day.'}
           </span>
         </div>
@@ -827,10 +831,10 @@ function ContactFormInner() {
             {submitting ? (
               <>
                 <RefreshCw className="mr-2 h-4 w-4 animate-spin" />
-                Submitting Application...
+                Sending...
               </>
             ) : mode === 'dhruvaos' ? (
-              'Submit DhruvaOS Pilot Application'
+              'Book My Onboarding Slot'
             ) : (
               'Talk to NeelStack'
             )}

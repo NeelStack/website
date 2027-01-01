@@ -24,10 +24,10 @@ const PORTFOLIO_PROJECTS: Project[] = [
     id: 'dhruvaos',
     name: 'DhruvaOS',
     description:
-      "NeelStack's flagship AI-native school operating system, currently in active beta and onboarding early pilot institutions. Features unified school onboarding, automated fee reconciliation, CMS, cross-platform apps, and campus AI.",
+      "NeelStack's flagship platform for schools, coaching centres, shops and other businesses, launching in January 2027 with a 60-day free trial. Admissions and fees, billing and stock, GST and Tally files, websites and shops, and an AI assistant.",
     status: 'in-progress',
-    category: 'Flagship School Operating System',
-    tags: ['FastAPI', 'Next.js 16', 'PostgreSQL 16 RLS', 'Multi-Tenant', 'Tauri / Flutter'],
+    category: 'Flagship Business Operating System',
+    tags: ['FastAPI', 'Next.js 16', 'PostgreSQL 16', 'Multi-Tenant', 'AWS Mumbai'],
     href: '/products/dhruvaos',
     year: '2026',
   },
