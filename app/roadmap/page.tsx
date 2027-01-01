@@ -27,26 +27,26 @@ import { getSiteUrl } from '@/lib/site-url'
 export const metadata: Metadata = createPageMetadata({
   title: 'Product & 2027–2030 Roadmap',
   description:
-    'Transparent engineering roadmap: DhruvaOS Education ERP (in QA -> MVP -> modular verticals), ToolVines platform iterations, and AI delivery.',
+    'Transparent engineering roadmap: the DhruvaOS launch and what follows, ToolVines platform iterations, and AI delivery.',
   path: '/roadmap',
   ogTitle: 'Product & Engineering Roadmap (2026–2030) | NeelStack',
   ogDescription:
-    'Track real development stages across DhruvaOS Education ERP QA, ToolVines product iterations, and IT/AI delivery capacity.',
+    'Track real development stages across the DhruvaOS launch, ToolVines product iterations, and IT/AI delivery capacity.',
   twitterDescription:
     'Track verified engineering milestones across DhruvaOS and ToolVines.',
 })
 
 const ROADMAP_ITEMS = [
   {
-    title: 'DhruvaOS · Stage 1 (Now): Education ERP in QA',
+    title: 'DhruvaOS · Now: Public launch',
     category: 'Pillar 01 · Flagship Modular Platform',
-    status: 'In QA · Pilot Onboarding',
+    status: 'Launching · 60 days free',
     statusBadge: 'bg-violet-500/10 text-violet-600 dark:text-violet-400 border-violet-500/25',
     icon: Zap,
-    desc: 'Active QA verification across EducationOS modules (admissions, GST-ready fee ledger, attendance, gradebooks, and tenant-isolated RAG copilot) ahead of full school MVP rollout and initial institutional pilots.',
+    desc: 'DhruvaOS opens to the public in January 2027 for schools, coaching centres, shops, restaurants, clinics and other businesses, with a 60-day free trial and a launch price until 31 January 2027.',
     features: [
-      'Now: Complete QA testing & stabilization across core EducationOS modules',
-      'Next (H1 2027): Release MVP & onboard initial pilot schools in UP / India',
+      'Now (January 2027): Public launch, onboarding from the week of 4 January',
+      'Next (H1 2027): Android app and more designs, chosen with the first customers',
       'After Validation (H2 2027–2028): Expand shared workflow & AI automation engine',
       'Long Term (2028–2030 Roadmap): Planned modular vertical apps (not live today)',
     ],

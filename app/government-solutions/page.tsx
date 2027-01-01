@@ -44,7 +44,7 @@ const ENGAGEMENT_TRACKS = [
     targets: 'Startup India (SISFS) · UP StartinUP · MeitY · Incubators',
     focus: 'Flagship DhruvaOS Product IP & Applied AI R&D',
     description:
-      'Product-led innovation proposals centered on DhruvaOS (EducationOS currently in QA), Indian institutional digitization, multi-tenant DPDP 2023 compliance engineering, and Tier-2 Uttar Pradesh deep-tech job creation.',
+      'Product-led innovation proposals centered on DhruvaOS (launching January 2027), Indian institutional digitization, multi-tenant DPDP 2023 compliance engineering, and Tier-2 Uttar Pradesh deep-tech job creation.',
     href: '/products/dhruvaos',
     ctaLabel: 'Review DhruvaOS Product Architecture',
   },
@@ -64,7 +64,7 @@ const ENGAGEMENT_TRACKS = [
     title: 'Education & Institutional Digitization',
     icon: GraduationCap,
     targets: 'K-12 Schools · Colleges · Educational Trusts · Boards',
-    focus: 'DhruvaOS EducationOS Pilot & Campus Workflows',
+    focus: 'DhruvaOS for Schools & Campus Workflows',
     description:
       'Structured school onboarding covering admissions workflows, GST-ready fee reconciliation, academic timetables, parent communication portals, and role-based campus analytics.',
     href: '/book-consultation?product=dhruvaos',

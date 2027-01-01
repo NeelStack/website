@@ -9,7 +9,7 @@ function buildMailtoSubject(payload: Record<string, string>): string {
   const sender = payload.name || 'Website Visitor'
   switch (payload.type) {
     case 'dhruvaos':
-      return `DhruvaOS Pilot Inquiry: ${payload.institutionName || sender}`
+      return `DhruvaOS Free Trial Request: ${payload.institutionName || sender}`
     case 'quote':
       return `NeelStack Quote Request: ${payload.projectType || sender}`
     case 'consultation':

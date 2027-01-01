@@ -46,7 +46,7 @@ const CASE_STUDIES: CaseStudy[] = [
     industry: 'Enterprise AI & Autonomous Operations',
     category: 'ai',
     categoryLabel: 'Agentic AI & Agent Systems',
-    timeframe: 'EducationOS ERP · In QA & Pilot Onboarding',
+    timeframe: 'DhruvaOS · Launching January 2027',
     blogUrl: '/blog/agentic-ai-in-dhruvaos-autonomous-enterprise-erp-agi',
     blogReadTime: '14 min read',
     metrics: [
@@ -76,7 +76,7 @@ const CASE_STUDIES: CaseStudy[] = [
     industry: 'Enterprise Cloud ERP',
     category: 'erp',
     categoryLabel: 'Enterprise ERP',
-    timeframe: 'Foundation Architecture · EducationOS QA',
+    timeframe: 'Foundation Architecture · DhruvaOS',
     blogUrl: '/blog/architecting-dhruvaos-foundation-schema-per-tenant-postgresql',
     blogReadTime: '13 min read',
     metrics: [

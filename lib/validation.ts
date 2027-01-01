@@ -223,7 +223,7 @@ export function validateContactForm(data: ContactValidationInput): {
   const messageError = getDetailsTextError(
     data.message,
     data.mode === 'dhruvaos'
-      ? 'Please provide campus requirements, current software, or migration questions.'
+      ? 'Please tell us how you work today and what you need.'
       : 'Please describe your project, timeline, or inquiries.'
   )
   if (messageError) errors.message = messageError
@@ -231,7 +231,7 @@ export function validateContactForm(data: ContactValidationInput): {
   if (data.mode === 'dhruvaos') {
     const instError = getOrganizationNameError(
       data.institutionName,
-      'School / College / Institution name',
+      'Business, school or institute name',
       true
     )
     if (instError) errors.institutionName = instError
@@ -240,9 +240,9 @@ export function validateContactForm(data: ContactValidationInput): {
     const phone = data.phone?.trim()
 
     if (!city) {
-      errors.city = 'Campus City & State / Location is required.'
+      errors.city = 'City and state are required.'
     } else if (city.split(/\s+/).some((token) => isLikelyKeyboardMashToken(token))) {
-      errors.city = 'Please enter a valid campus city or location.'
+      errors.city = 'Please enter a valid city and state.'
     }
 
     if (!phone) {
@@ -413,14 +413,14 @@ export function validateLeadSubmissionPayload(raw: Record<string, unknown>): {
   } else if (type === 'dhruvaos') {
     const instError = getOrganizationNameError(
       typeof raw.institutionName === 'string' ? raw.institutionName : '',
-      'School / College / Institution name',
+      'Business, school or institute name',
       true
     )
     if (instError) return { isValid: false, error: instError }
 
     const city = normalizeOptionalString(raw.city)
     if (!city || city.split(/\s+/).some((token) => isLikelyKeyboardMashToken(token))) {
-      return { isValid: false, error: 'Please enter a valid campus city or location.' }
+      return { isValid: false, error: 'Please enter a valid city and state.' }
     }
 
     if (!phone) {
@@ -429,7 +429,7 @@ export function validateLeadSubmissionPayload(raw: Record<string, unknown>): {
 
     const msgError = getDetailsTextError(
       typeof raw.message === 'string' ? raw.message : '',
-      'Please provide campus requirements, current software, or migration questions.'
+      'Please tell us how you work today and what you need.'
     )
     if (msgError) return { isValid: false, error: msgError }
   } else if (type === 'quote') {

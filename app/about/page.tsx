@@ -74,10 +74,10 @@ const WHY_NEELSTACK = [
 
 const JOURNEY = [
   {
-    name: 'DhruvaOS (dhruvaos.com) — Product Engineering & Platforms',
+    name: 'DhruvaOS — Product Engineering & Platforms',
     status: 'launching',
-    label: 'Education ERP · In QA & Pilot Access',
-    detail: "NeelStack's flagship modular operating platform. The first vertical — EducationOS (School ERP) — is currently in QA verification and accepting early-access school pilots across admissions, fee ledgers, attendance, exams, and AI campus workflows. Future business verticals remain strictly on our planned modular roadmap.",
+    label: 'Launching January 2027',
+    detail: "NeelStack's flagship platform: one app in which schools, coaching centres, shops, restaurants, clinics and other businesses run their daily work. It launches in January 2027 with a 60-day free trial, and onboarding of the first businesses starts the week of 4 January.",
   },
   {
     name: 'ToolVines (toolvines.com) — Digital Products & Developer Tools',

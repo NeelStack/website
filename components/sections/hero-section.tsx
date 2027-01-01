@@ -81,16 +81,16 @@ export const HERO_SLIDES: HeroSlide[] = [
   {
     id: 'dhruvaos',
     number: '03',
-    badgeText: 'FLAGSHIP PRODUCT · EDUCATION ERP IN QA & PILOT ACCESS',
+    badgeText: 'NOW LAUNCHING · DHRUVAOS · 60 DAYS FREE',
     badgeIcon: School,
     badgeStyle:
       'border-emerald-500/40 bg-emerald-500/10 text-emerald-600 dark:border-emerald-400/50 dark:bg-emerald-950/60 dark:text-emerald-300 shadow-[2px_2px_0px_#000] dark:shadow-[2px_2px_0px_rgba(16,185,129,0.6)]',
-    titlePrefix: 'DhruvaOS — Modular',
-    highlightText: 'Education Operating System',
+    titlePrefix: 'DhruvaOS: Your Whole Business',
+    highlightText: 'in One App',
     subtitleLine1:
-      'EducationOS ERP currently in QA testing & pilot school onboarding — unifying admissions, fees, and attendance',
+      'For schools, coaching centres, shops, restaurants and clinics: admissions and fees, billing and stock, GST and Tally files.',
     subtitleLine2:
-      'with tenant-isolated multi-campus AI workflows before expanding modularly on our long-term platform roadmap.',
+      'Start with 60 days free, no card. Launch price until 31 January 2027; onboarding starts the week of 4 January.',
     accentGradient:
       'from-emerald-700 via-teal-700 to-emerald-700 dark:from-emerald-300 dark:via-teal-300 dark:to-cyan-300',
     darkPalette: ['#34d399', '#2dd4bf', '#10b981', '#6ee7b7', '#ffffff'],
@@ -519,7 +519,7 @@ export function HeroSection() {
                   Flagship Product
                 </span>
                 <span className="text-xs font-bold text-foreground">
-                  DhruvaOS · EducationOS QA
+                  DhruvaOS · Now launching
                 </span>
               </Link>
               <Link
